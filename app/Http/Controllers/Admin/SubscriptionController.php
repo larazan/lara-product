@@ -36,8 +36,7 @@ class SubscriptionController extends Controller
                 $query->where('role', '!=', 'suspended')
                     ->when($request->q, function ($query, $q) {
                         $query->where(function ($query) use ($q) {
-                            $query->where('first_name', 'like', "%{$q}%")
-                                ->orWhere('last_name', 'like', "%{$q}%");
+                            $query->where('name', 'like', "%{$q}%");
                         });
                     });
             })
@@ -52,7 +51,7 @@ class SubscriptionController extends Controller
         $plans = Plan::all();
 
         return Inertia::render('Admin/Subscription/Index', [
-            'page' => $page,
+            'pageNumber' => $page,
             'subscriptions' => $subscriptions,
             'users' => $users,
             'orders' => $orders,

@@ -20,16 +20,17 @@ class AdCampaign extends Model
         'approved_at',
         'approved_by',
         'rejection_reason',
+        'priority',
     ];
 
     protected function casts(): array
     {
         return [
+            'starts_at' => 'datetime',
             'budget_tokens' => 'integer',
             'spent_tokens' => 'integer',
-            'starts_at' => 'datetime',
-            'ends_at' => 'datetime',
             'approved_at' => 'datetime',
+            'priority' => 'integer',
         ];
     }
 

@@ -9,6 +9,10 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Illuminate\Support\Str;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
 
 class LabelController extends Controller
 {
@@ -90,19 +94,50 @@ class LabelController extends Controller
         //
         $validated = $this->validateLabel($request);
 
-        Label::create($validated);
+        $request->validate([
+            'name' => 'required|array',
+        ]);
+
+        $label = new Label();
+        $label->label_group_id = $request->label_group_id;
+        $label->name = $request->name;
+        $label->description = $request->description;
+        $label->label_type = $request->label_type;
+        $label->severity = $request->severity;
+
+        // upload image
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $uniqueName = time() . '-' . Str::random(10) . '.' . $image->getClientOriginalExtension();
+            // $image->move('image', $uniqueName);
+
+            // WebP
+            // Initialize Intervention Image Manager with the desired driver
+            // GD is usually a safe bet, ensure it's installed on your server
+            $manager = new ImageManager(new Driver());
+
+            // Read the uploaded image from its temporary path
+            $img = $manager->read($image->getRealPath());
+
+            // Generate a unique filename for the WebP image
+            $fileName = $uniqueName . '.webp';
+            // Encode the image to WebP format with desired quality (e.g., 80%)
+            $encodedImage = $img->toWebp(quality: 80);
+
+            // Define the storage path (e.g., 'public/uploads')
+            $filePath = 'uploads/labels/' . $fileName;
+
+            // Store the WebP image using Laravel's Storage facade
+            Storage::disk('public')->put($filePath, $encodedImage);
+
+            $label->icon = $filePath;
+        }
+
+        $label->save();
 
         return redirect()
             ->route('admin.labels.index')
             ->with('success', 'Label created successfully.');
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
     }
 
     /**
@@ -121,16 +156,69 @@ class LabelController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Label $label)
+    public function update(Request $request, string $id)
     {
         //
-        $validated = $this->validateLabel($request, $label);
+        $request->validate([
+            'name' => 'required|array',
+        ]);
 
-        $label->update($validated);
+        $label = Label::findOrFail($id);
+        $label->label_group_id = $request->label_group_id;
+        $label->name = $request->name;
+        $label->description = $request->description;
+        $label->label_type = $request->label_type;
+        $label->severity = $request->severity;
+
+        // upload image
+        if ($request->hasFile('image')) {
+            // delete image
+            $this->deleteImage($id);
+
+            $image = $request->file('image');
+            $uniqueName = time() . '-' . Str::random(10) . '.' . $image->getClientOriginalExtension();
+            // $image->move('image', $uniqueName);
+
+            // WebP
+            // Initialize Intervention Image Manager with the desired driver
+            // GD is usually a safe bet, ensure it's installed on your server
+            $manager = new ImageManager(new Driver());
+
+            // Read the uploaded image from its temporary path
+            $img = $manager->read($image->getRealPath());
+
+            // Generate a unique filename for the WebP image
+            $fileName = $uniqueName . '.webp';
+            // Encode the image to WebP format with desired quality (e.g., 80%)
+            $encodedImage = $img->toWebp(quality: 80);
+
+            // Define the storage path (e.g., 'public/uploads')
+            $filePath = 'uploads/labels/' . $fileName;
+
+            // Store the WebP image using Laravel's Storage facade
+            Storage::disk('public')->put($filePath, $encodedImage);
+
+            $label->icon = $filePath;
+        }
+
+        $label->update();
 
         return redirect()
             ->route('admin.labels.index')
             ->with('success', 'Label updated successfully.');
+    }
+
+    public function deleteImage($id = null)
+    {
+        $image = Label::findOrFail($id);
+        $path = 'storage/';
+
+        // ORIGINAL 
+        if ($image->icon || File::exists(public_path($path . $image->icon))) {
+            File::delete(public_path($path . $image->icon));
+        }
+
+        return true;
     }
 
     /**

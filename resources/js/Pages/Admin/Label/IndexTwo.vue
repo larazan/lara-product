@@ -626,7 +626,7 @@ const typeClass = (type) => {
                                                 Description ({{ tab.label }})
                                             </label>
                                             <textarea :id="`label-description-${tab.id}`"
-                                                v-model="formLabel.description[tab.id]" type="text" required
+                                                v-model="formLabel.description[tab.id]" type="text" required rows="3"
                                                 :placeholder="`Enter label description in ${tab.label}`"
                                                 class="w-full resize-y rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
 
@@ -730,24 +730,13 @@ const typeClass = (type) => {
                                     </p>
                                 </div>
 
-                                <!-- Settings -->
-                                <section class="col-span-6">
-                                    <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">
-                                        Label Settings
-                                    </h4>
-                                    <label class="flex items-start gap-3">
+                                <div class="">
+                                    <label class="flex items-center gap-2 text-sm text-gray-700">
                                         <input v-model="formLabel.is_active" type="checkbox"
-                                            class="mt-1 rounded border-gray-300 text-primary-600 focus:ring-primary-500" />
-                                        <span>
-                                            <span class="block text-sm font-medium text-gray-900 dark:text-white">
-                                                Active
-                                            </span>
-                                            <span class="text-sm text-gray-500">
-                                                Set this label to be actived.
-                                            </span>
-                                        </span>
+                                            class="rounded border-gray-300 text-indigo-600" />
+                                        Active
                                     </label>
-                                </section>
+                                </div>
 
                             </div>
                         </div>
@@ -841,7 +830,7 @@ const typeClass = (type) => {
                                                 Description ({{ tab.label }})
                                             </label>
                                             <textarea :id="`label-description-${tab.id}`"
-                                                v-model="formLabel.description[tab.id]" type="text" required
+                                                v-model="formLabel.description[tab.id]" type="text" required rows="3"
                                                 :placeholder="`Enter label description in ${tab.label}`"
                                                 class="w-full resize-y rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
 
@@ -945,24 +934,13 @@ const typeClass = (type) => {
                                     </p>
                                 </div>
 
-                                <!-- Settings -->
-                                <section class="col-span-6">
-                                    <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">
-                                        Label Settings
-                                    </h4>
-                                    <label class="flex items-start gap-3">
+                                <div class="">
+                                    <label class="flex items-center gap-2 text-sm text-gray-700">
                                         <input v-model="formLabel.is_active" type="checkbox"
-                                            class="mt-1 rounded border-gray-300 text-primary-600 focus:ring-primary-500" />
-                                        <span>
-                                            <span class="block text-sm font-medium text-gray-900 dark:text-white">
-                                                Active
-                                            </span>
-                                            <span class="text-sm text-gray-500">
-                                                Set this label to be actived.
-                                            </span>
-                                        </span>
+                                            class="rounded border-gray-300 text-indigo-600" />
+                                        Active
                                     </label>
-                                </section>
+                                </div>
 
                             </div>
                         </div>

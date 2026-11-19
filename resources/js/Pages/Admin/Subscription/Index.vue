@@ -15,7 +15,7 @@ import { limitChars } from '@/Utils/text';
 import CancelSubscriptionModal from '../Components/CancelSubscriptionModal.vue';
 
 const props = defineProps({
-    page: Number,
+    pageNumber: Number,
     subscriptions: Object,
     users: Object,
     orders: Object,
@@ -195,6 +195,17 @@ const openCancelModal = (subscription) => {
     showCancelModal.value = true;
 };
 
+const expandedRows = ref([]);
+
+const toggleExpand = (id) => {
+    const index = expandedRows.value.indexOf(id);
+    if (index > -1) {
+        expandedRows.value.splice(index, 1); // Tutup jika sudah terbuka
+    } else {
+        expandedRows.value.push(id); // Buka jika tertutup
+    }
+};
+
 </script>
 
 <template>
@@ -269,7 +280,7 @@ const openCancelModal = (subscription) => {
             <div class="overflow-x-auto">
                 <div class="inline-block min-w-full align-middle">
                     <div class="overflow-hidden shadow">
-                        <table class="min-w-full divide-y divide-gray-200 table-fixed dark:divide-gray-600">
+                        <table class=" hidden min-w-full divide-y divide-gray-200 table-fixed dark:divide-gray-600">
                             <thead class="bg-gray-100 dark:bg-gray-700">
                                 <tr>
                                     <th scope="col" class="p-4">
@@ -426,12 +437,224 @@ const openCancelModal = (subscription) => {
 
                             </tbody>
                         </table>
+
+                        <!-- NEW TABLE -->
+                        <table class="min-w-full divide-y divide-gray-200 table-fixed dark:divide-gray-600">
+                            <thead class="bg-gray-100 dark:bg-gray-700">
+                                <tr>
+                                    <th scope="col" class="w-10 p-4"></th> <!-- Kolom untuk tombol expand -->
+                                    <th scope="col" class="p-4">
+                                        <div class="flex items-center">
+                                            <input :checked="allSelected" @change="toggleAll" id="checkbox-all"
+                                                type="checkbox"
+                                                class="w-4 h-4 border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-primary-300 dark:focus:ring-primary-600 dark:ring-offset-gray-800 dark:bg-gray-700 dark:border-gray-600">
+                                            <label for="checkbox-all" class="sr-only">checkbox</label>
+                                        </div>
+                                    </th>
+                                    <th scope="col"
+                                        class="p-4 text-xs font-medium text-left text-gray-500 uppercase dark:text-gray-400">
+                                        User
+                                    </th>
+                                    <th scope="col"
+                                        class="p-4 text-xs font-medium text-left text-gray-500 uppercase dark:text-gray-400">
+                                        Plan
+                                    </th>
+                                    <th scope="col"
+                                        class="p-4 text-xs font-medium text-left text-gray-500 uppercase dark:text-gray-400">
+                                        Payment Method
+                                    </th>
+                                    <th scope="col"
+                                        class="p-4 text-xs font-medium text-left text-gray-500 uppercase dark:text-gray-400">
+                                        Order
+                                    </th>
+                                    <th scope="col"
+                                        class="p-4 text-xs font-medium text-left text-gray-500 uppercase dark:text-gray-400">
+                                        Duration
+                                    </th>
+                                    <th scope="col"
+                                        class="p-4 text-xs font-medium text-left text-gray-500 uppercase dark:text-gray-400">
+                                        Payment
+                                    </th>
+                                    <th scope="col"
+                                        class="p-4 text-xs font-medium text-left text-gray-500 uppercase dark:text-gray-400">
+                                        Paid At
+                                    </th>
+                                    <th scope="col"
+                                        class="p-4 text-xs font-medium text-left text-gray-500 uppercase dark:text-gray-400">
+                                        Verified At
+                                    </th>
+                                    <th scope="col"
+                                        class="p-4 text-xs font-medium text-left text-gray-500 uppercase dark:text-gray-400">
+                                        Status
+                                    </th>
+                                    <th scope="col"
+                                        class="p-4 text-xs font-medium text-left text-gray-500 uppercase dark:text-gray-400">
+                                        Date
+                                    </th>
+                                    <th scope="col"
+                                        class="p-4 text-xs font-medium text-left text-gray-500 uppercase dark:text-gray-400">
+                                        Actions
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200 dark:bg-gray-800 dark:divide-gray-700">
+
+                                <!-- Gunakan template v-for untuk membungkus baris utama dan sub-baris riwayatnya -->
+                                <template v-for="(subscription, index) in props.subscriptions.data"
+                                    :key="subscription.id">
+
+                                    <!-- Baris Utama (Parent Row) -->
+                                    <tr class="hover:bg-gray-100 dark:hover:bg-gray-700">
+                                        <!-- Tombol Expand / Collapse -->
+                                        <td class="p-4 text-center">
+                                            <button
+                                                v-if="subscription.meta?.histories && subscription.meta.histories.length > 0"
+                                                @click="toggleExpand(subscription.id)" type="button"
+                                                class="text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
+                                                <svg class="w-5 h-5 transform transition-transform"
+                                                    :class="{ 'rotate-90': expandedRows.includes(subscription.id) }"
+                                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                                </svg>
+                                            </button>
+                                        </td>
+
+                                        <td class="w-4 p-4">
+                                            <div class="flex items-center">
+                                                <input :id="`checkbox-${subscription.id}`" :value="subscription.id"
+                                                    v-model="selected" type="checkbox"
+                                                    class="w-4 h-4 border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-primary-300 dark:focus:ring-primary-600 dark:ring-offset-gray-800 dark:bg-gray-700 dark:border-gray-600">
+                                                <label :for="`checkbox-${subscription.id}`"
+                                                    class="sr-only">checkbox</label>
+                                                <div class="px-2 text-sm font-semibold text-gray-600">
+                                                    {{ ((props.subscriptions.current_page - 1) *
+                                                        props.subscriptions.per_page) + index + 1 }}
+                                                </div>
+                                            </div>
+                                        </td>
+
+                                        <td class="flex items-center p-4 mr-2 space-x-2 whitespace-nowrap">
+                                            <div class="text-sm font-normal text-gray-500 dark:text-gray-400">
+                                                <div class="text-base font-semibold text-gray-900 dark:text-white">
+                                                    {{ subscription.user.name }}
+                                                </div>
+                                                <div class="text-sm text-gray-700 font-medium">@{{
+                                                    subscription.user.username }}</div>
+                                                <div class="text-sm font-normal text-gray-500 dark:text-gray-400">{{
+                                                    subscription.user.email }}</div>
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="p-4 text-sm font-medium text-gray-700 whitespace-nowrap dark:text-white">
+                                            {{ subscription.plan.name }}
+                                        </td>
+                                        <td
+                                            class="p-4 text-sm font-medium text-gray-700 whitespace-nowrap dark:text-white">
+                                            {{ subscription.order.payment_method }}
+                                        </td>
+                                        <td
+                                            class="max-w-sm p-4 overflow-hidden text-sm font-semibold text-gray-700 truncate xl:max-w-xs dark:text-gray-400">
+                                            <div>{{ subscription.order.invoice_number }}</div>
+                                            <div>{{ subscription.order.midtrans_order_id }}</div>
+                                        </td>
+                                        <td
+                                            class="max-w-sm p-4 overflow-hidden text-sm text-center font-semibold text-gray-700 truncate xl:max-w-xs dark:text-gray-400">
+                                            <div class="text-base">Akumulasi Aktif</div>
+                                            <div>{{ formatUS(subscription.start_date) }} - {{
+                                                formatUS(subscription.end_date) }}</div>
+                                        </td>
+                                        <td
+                                            class="p-4 text-base font-normal text-gray-900 whitespace-nowrap dark:text-white">
+                                            <div>Rp. {{ subscription.order.amount }}</div>
+                                        </td>
+                                        <td
+                                            class="max-w-sm p-4 overflow-hidden text-sm font-semibold text-gray-600 truncate xl:max-w-xs dark:text-gray-400">
+                                            {{ formatUS(subscription.order.paid_at) }}
+                                        </td>
+                                        <td
+                                            class="p-4 text-sm font-medium text-gray-700 whitespace-nowrap dark:text-white">
+                                            {{ formatUS(subscription.order.verified_at) }}
+                                        </td>
+                                        <td
+                                            class="p-4 text-base font-normal text-gray-900 whitespace-nowrap dark:text-white">
+                                            <span class="px-2 py-1 rounded-lg text-xs text-white" :class="{
+                                                'bg-green-600': subscription.status === 'active',
+                                                'bg-red-600': subscription.status === 'inactive',
+                                            }">{{ subscription.status }}</span>
+                                        </td>
+                                        <td
+                                            class="max-w-sm p-4 overflow-hidden text-sm font-semibold text-gray-600 truncate xl:max-w-xs dark:text-gray-400">
+                                            {{ formatUS(subscription.created_at) }}
+                                        </td>
+                                        <td class="p-4 space-x-2 whitespace-nowrap">
+                                            <button @click="openCancelModal(subscription)" type="button"
+                                                class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-red-600 rounded-lg hover:bg-red-800">
+                                                Hentikan
+                                            </button>
+                                            <button @click="openEditModal(subscription)" type="button"
+                                                class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white rounded-lg bg-primary-700 hover:bg-primary-800">
+                                                Edit
+                                            </button>
+                                            <button @click="openDeleteModal(subscription.id)" type="button"
+                                                class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-red-600 rounded-lg hover:bg-red-800">
+                                                Delete
+                                            </button>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Baris Detail / Sub-Row (Expanded Row untuk Riwayat Paket Sebelumnya) -->
+                                    <tr v-if="expandedRows.includes(subscription.id)"
+                                        class="bg-gray-50 dark:bg-gray-900">
+                                        <td colspan="13" class="p-4">
+                                            <div
+                                                class="p-3 bg-white rounded-lg border border-gray-200 shadow-inner dark:bg-gray-800 dark:border-gray-700">
+                                                <h4
+                                                    class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
+                                                    Riwayat Pembelian Paket Sebelumnya (Stacking History):
+                                                </h4>
+                                                <table
+                                                    class="w-full text-xs text-left text-gray-500 dark:text-gray-400">
+                                                    <thead
+                                                        class="text-xs uppercase bg-gray-100 dark:bg-gray-700 dark:text-gray-300">
+                                                        <tr>
+                                                            <th class="p-2">No Order / Ref</th>
+                                                            <th class="p-2">Periode Mulai - Selesai</th>
+                                                            <th class="p-2">Status Riwayat</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr v-for="(history, hIndex) in subscription.meta.histories"
+                                                            :key="hIndex" class="border-b dark:border-gray-700">
+                                                            <td class="p-2 font-semibold text-gray-800 dark:text-white">
+                                                                Order ID: {{ history.order_id }}
+                                                            </td>
+                                                            <td class="p-2">
+                                                                {{ formatUS(history.start_date) }} s/d {{
+                                                                    formatUS(history.end_date) }}
+                                                            </td>
+                                                            <td class="p-2">
+                                                                <span
+                                                                    class="px-2 py-0.5 bg-gray-400 text-white rounded text-[10px]">Selesai
+                                                                    / Terakumulasi</span>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                </template>
+
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
         </div>
 
-        <PaginationMod :meta="props.subscriptions" :query="{ search: search }" :limit="props.page" />
+        <PaginationMod :meta="props.subscriptions" :query="{ search: search }" :limit="props.pageNumber" />
 
         <!-- Edit Subscription Modal -->
         <Modal :show="showEditModal" maxWidth="xl">
@@ -465,8 +688,9 @@ const openCancelModal = (subscription) => {
                                     <select v-model="formSubscription.planId" id="plan"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                         <option disabled value="">Select plan</option>
-                                        <option v-for="plan in props.plans" :key="plan.id" :value="plan.id">{{ plan.name
-                                            }}</option>
+                                        <option v-for="plan in props.plans" :key="plan.id" :value="plan.id">{{
+                                            plan.name
+                                        }}</option>
                                     </select>
                                 </div>
                                 <div class="col-span-6 sm:col-span-3">
@@ -552,8 +776,9 @@ const openCancelModal = (subscription) => {
                                     <select v-model="formSubscription.planId" id="plan"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                         <option disabled value="">Select plan</option>
-                                        <option v-for="plan in props.plans" :key="plan.id" :value="plan.id">{{ plan.name
-                                            }}</option>
+                                        <option v-for="plan in props.plans" :key="plan.id" :value="plan.id">{{
+                                            plan.name
+                                        }}</option>
                                     </select>
                                 </div>
                                 <div class="col-span-6 sm:col-span-3">

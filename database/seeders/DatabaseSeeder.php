@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // User::factory(30)->create();
-        // Contact::factory(40)->create();
+        // Contact::factory(20)->create();
         // Report::factory(20)->create();
         // Article::factory(30)->create();
 
@@ -37,8 +37,12 @@ class DatabaseSeeder extends Seeder
             // NewIngredientSeeder::class,
             // RoleSeeder::class,
             // GlobalLabelSeeder::class,
-            AdPackageSeeder::class,
-            AdPlacementSeeder::class,
+            // AdPackageSeeder::class,
+            // AdPlacementSeeder::class,
+            // PlanSeeder::class,
+            // OrderSeeder::class,
+            // SubscriptionSeeder::class,
+            RolesAndPermissionsSeeder::class,
         ]);
     }
 }

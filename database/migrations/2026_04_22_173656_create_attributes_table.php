@@ -50,10 +50,10 @@ return new class extends Migration
             ])->default('text');
 
             // Pilihan untuk select / multiselect
-            $table->json('options')->nullable()->after('type');
+            $table->json('options')->nullable();
 
             // Aturan validasi tambahan
-            $table->json('validation_rules')->nullable()->after('options');
+            $table->json('validation_rules')->nullable();
 
             // Pengaturan tampilan dan pencarian
             $table->boolean('is_filterable')->default(false);

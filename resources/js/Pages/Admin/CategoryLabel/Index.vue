@@ -146,7 +146,7 @@ const groupedLabels = computed(() => {
 })
 
 const selectedLabel = computed(() =>
-    props.labels.find(
+    props.availableLabels.find(
         item => Number(item.id) === Number(formCatLabel.label_id)
     )
 )
@@ -384,7 +384,7 @@ const severityClass = (severity) => {
             <div class="w-full mb-1">
                 <div class="mb-4">
                     <!-- breadcrumb -->
-                    <!-- <pre>{{ props.categories }}</pre> -->
+                    <!-- <pre>{{ props.availableLabels }}</pre> -->
 
                     <!-- end breadcrumb -->
                     <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">All Category labels

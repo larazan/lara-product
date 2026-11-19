@@ -44,7 +44,7 @@ return new class extends Migration
 
             $table->unique(['product_id', 'slug']);
             $table->index(['product_id', 'is_active']);
-            $table->index(['country_id', 'is_active']);
+            // $table->index(['country_id', 'is_active']);
         });
     }
 

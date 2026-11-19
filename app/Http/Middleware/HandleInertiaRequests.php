@@ -38,8 +38,13 @@ class HandleInertiaRequests extends Middleware
             // ],
             'auth' => [
                 'user' => $request->user()
-                    ? $request->user()->only('username', 'name', 'role', 'email', 'bio', 'image')
-                    : null,
+                    ? array_merge(
+                        $request->user()->only('username', 'name', 'role', 'email', 'bio', 'image'),
+                        [
+                            'roles' => $request->user()->getRoleNames(),
+                            'permissions' => $request->user()->getAllPermissions()->pluck('name'),
+                        ]
+                    ) : null,
                 // Mengambil 10 notifikasi belum dibaca milik user
                 // 'unreadNotifications' => $request->user()
                 //     ? $request->user()->unreadNotifications()->take(10)->get()

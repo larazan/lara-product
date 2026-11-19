@@ -407,7 +407,7 @@ function setRandomInvoice() {
                                     <td class="flex items-center p-4 mr-2 space-x-2 whitespace-nowrap">
                                         <div class="text-sm font-normal text-gray-500 dark:text-gray-400">
                                             <div class="text-base font-semibold text-gray-900 dark:text-white">{{
-                                                order.user.first_name }} {{ order.user.last_name }}</div>
+                                                order.user.name }}</div>
                                             <div class="text-sm text-gray-700 font-medium">@{{ order.user.username }}
                                             </div>
                                             <div class="text-sm font-normal text-gray-500 dark:text-gray-400">{{
@@ -521,7 +521,7 @@ function setRandomInvoice() {
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                         <option disabled value="">Select plan</option>
                                         <option v-for="plan in props.plans" :key="plan.id" :value="plan.id">{{ plan.name
-                                        }}</option>
+                                            }}</option>
                                     </select>
                                 </div>
                                 <div class="col-span-6 sm:col-span-3">
@@ -688,7 +688,7 @@ function setRandomInvoice() {
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                         <option disabled value="">Select plan</option>
                                         <option v-for="plan in props.plans" :key="plan.id" :value="plan.id">{{ plan.name
-                                        }}</option>
+                                            }}</option>
                                     </select>
                                 </div>
                                 <div class="col-span-6 sm:col-span-3">

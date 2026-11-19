@@ -23,7 +23,7 @@ class RoleSeeder extends Seeder
             'username' => 'mimin2',
             'bio' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
             'role' => 'admin',
-            'email' => 'superadmin2@gmail.com',
+            'email' => 'superadmin@gmail.com',
             'email_verified_at' => now(),
             'password' => Hash::make('admin1234'),
             'remember_token' => Str::random(10),

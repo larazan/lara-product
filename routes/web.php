@@ -20,6 +20,9 @@ use App\Http\Controllers\Admin\IngredientController;
 use App\Http\Controllers\Admin\LabelController;
 use App\Http\Controllers\Admin\LabelGroupController;
 use App\Http\Controllers\Admin\CategoryLabelController;
+use App\Http\Controllers\Admin\PlanController;
+use App\Http\Controllers\Admin\OrderController as OrderAdminController;
+use App\Http\Controllers\Admin\SubscriptionController as SubscriptionAdminController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\ProductController as ProductAdminController;
@@ -27,6 +30,10 @@ use App\Http\Controllers\Admin\ProductLabelController;
 use App\Http\Controllers\Admin\ReportController as ReportAdminController;
 use App\Http\Controllers\Admin\SettingController as SettingAdminController;
 use App\Http\Controllers\Admin\UserController as UserAdminController;
+// ADV
+use App\Http\Controllers\Admin\AdPackageController;
+use App\Http\Controllers\Admin\AdPlacementController;
+use App\Http\Controllers\Admin\AdPlacementRateController;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -197,6 +204,28 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
 
     Route::put('/products/{product}/labels', [ProductLabelController::class, 'update'])->name('products.labels.update');
 
+    // plan
+    Route::get('/plans', [PlanController::class, 'index'])->name('admin.plan.index');
+    Route::post('/plan/create', [PlanController::class, 'store'])->name('admin.plan.create');
+    Route::patch('/plan/update/{id}', [PlanController::class, 'update'])->name('admin.plan.update');
+    Route::delete('/plan/delete/{id}', [PlanController::class, 'destroy'])->name('admin.plan.destroy');
+    Route::put('/plans/{plan}/toggle', [PlanController::class, 'toggle'])->name('admin.plan.toggle');
+
+    // subscription 
+    Route::get('/subscriptions', [SubscriptionAdminController::class, 'index'])->name('admin.subscription.index');
+    Route::post('/subscription/create', [SubscriptionAdminController::class, 'store'])->name('admin.subscription.create');
+    Route::patch('/subscription/update/{id}', [SubscriptionAdminController::class, 'update'])->name('admin.subscription.update');
+    Route::delete('/subscription/delete/{id}', [SubscriptionAdminController::class, 'destroy'])->name('admin.subscription.destroy');
+    Route::post('/subscriptions/{subscription}/cancel', [SubscriptionAdminController::class, 'cancel'])->name('admin.subscriptions.cancel');
+
+    // order 
+    Route::get('/orders', [OrderAdminController::class, 'index'])->name('admin.order.index');
+    Route::post('/order/create', [OrderAdminController::class, 'store'])->name('admin.order.create');
+    Route::patch('/order/update/{id}', [OrderAdminController::class, 'update'])->name('admin.order.update');
+    Route::delete('/order/delete/{id}', [OrderAdminController::class, 'destroy'])->name('admin.order.destroy');
+    Route::post('/orders/{order}/approve', [OrderAdminController::class, 'approve'])->name('admin.order.approve');
+    Route::post('/orders/{order}/reject', [OrderAdminController::class, 'reject'])->name('admin.order.reject');
+
     // report
     Route::get('/reports', [ReportAdminController::class, 'index'])->name('admin.report.index');
     Route::delete('/report/delete/{id}', [ReportAdminController::class, 'destroy'])->name('admin.report.destroy');
@@ -205,6 +234,31 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     // setting
     Route::get('/settings', [SettingAdminController::class, 'index'])->name('settings.index');
     Route::put('/settings', [SettingAdminController::class, 'update'])->name('settings.update');
+
+    // ad package
+    Route::get('/ad-packages', [AdPackageController::class, 'index'])->name('admin.ad-packages.index');
+    Route::post('/ad-package/create', [AdPackageController::class, 'store'])->name('admin.ad-package.create');
+    Route::put('/ad-package/update/{id}', [AdPackageController::class, 'update'])->name('admin.ad-package.update');
+    Route::delete('/ad-package/delete/{id}', [AdPackageController::class, 'destroy'])->name('admin.ad-package.destroy');
+    Route::put('/ad-packages/{package}/toggle', [AdPackageController::class, 'toggle'])->name('admin.ad-packages.toggle');
+    Route::delete('/ad-packages/bulk-delete', [AdPackageController::class, 'bulkDelete'])->name('admin.ad-packages.bulk-delete');
+
+    // ad placement
+    Route::get('/ad-placements', [AdPlacementController::class, 'index'])->name('admin.ad-placements.index');
+    Route::post('/ad-placement/create', [AdPlacementController::class, 'store'])->name('admin.ad-placement.create');
+    Route::put('/ad-placement/update/{id}', [AdPlacementController::class, 'update'])->name('admin.ad-placement.update');
+    Route::delete('/ad-placement/delete/{id}', [AdPlacementController::class, 'destroy'])->name('admin.ad-placement.destroy');
+    Route::put('/ad-placements/{placement}/toggle', [AdPlacementController::class, 'toggle'])->name('admin.ad-placements.toggle');
+    Route::delete('/ad-placements/bulk-delete', [AdPlacementController::class, 'bulkDelete'])->name('admin.ad-placements.bulk-delete');
+
+    // ad placement rate
+    Route::get('/ad-placement-rates', [AdPlacementRateController::class, 'index'])->name('admin.ad-placement-rates.index');
+    Route::post('/ad-placement-rate/create', [AdPlacementRateController::class, 'store'])->name('admin.ad-placement-rate.create');
+    Route::put('/ad-placement-rate/update/{id}', [AdPlacementRateController::class, 'update'])->name('admin.ad-placement-rate.update');
+    Route::delete('/ad-placement-rate/delete/{id}', [AdPlacementRateController::class, 'destroy'])->name('admin.ad-placement-rate.destroy');
+    Route::put('/ad-placement-rates/{placement}/toggle', [AdPlacementRateController::class, 'toggle'])->name('admin.ad-placement-rates.toggle');
+    Route::delete('/ad-placement-rates/bulk-delete', [AdPlacementRateController::class, 'bulkDelete'])->name('admin.ad-placement-rates.bulk-delete');
+
 
     // role & permission
     Route::resource('roles', RoleController::class);
