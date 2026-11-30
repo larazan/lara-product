@@ -1,11 +1,15 @@
 <script setup>
 import Navbar from '@/Pages/Front/Components/Navbar.vue';
 import Sidebar from '@/Pages/Front/Components/Sidebar.vue';
-import Footer from '@/Pages/Front/Components/Footer.vue';
 
-import { onMounted } from 'vue'
+import { computed, onMounted } from 'vue'
+import { usePage } from '@inertiajs/vue3'
 import { initFlowbite } from 'flowbite'
 import ScrollToTop from '@/Components/ScrollToTop.vue';
+
+const page = usePage()
+
+const categories = computed(() => page.props.categories ?? [])
 
 // // initialize components based on data attribute selectors
 onMounted(() => {
@@ -46,7 +50,7 @@ onMounted(() => {
     if (
         localStorage.getItem('color-theme') === 'dark' ||
         (!('color-theme' in localStorage) &&
-        window.matchMedia('(prefers-color-scheme: dark)').matches)
+            window.matchMedia('(prefers-color-scheme: dark)').matches)
     ) {
         themeToggleLightIcon?.classList.remove('hidden');
     } else {
@@ -86,9 +90,10 @@ onMounted(() => {
 <template>
     <div class="flex flex-col min-h-screen bg-white dark:bg-gray-900">
         <Navbar />
-        <Sidebar />
+        <Sidebar :categories="categories" />
         <div class="flex pt-14 md:pt-14 overflow-hidden min-h-screen bg-gray-50 dark:bg-gray-900">
-            <div id="main-content" class="relative w-full h-full overflow-x-hidden overflow-y-auto bg-[#F6F7FB]  dark:bg-gray-900">
+            <div id="main-content"
+                class="relative w-full h-full overflow-x-hidden overflow-y-auto bg-[#F6F7FB]  dark:bg-gray-900">
                 <main>
 
                     <slot />
@@ -96,6 +101,5 @@ onMounted(() => {
             </div>
         </div>
         <ScrollToTop />
-        <Footer />
     </div>
 </template>

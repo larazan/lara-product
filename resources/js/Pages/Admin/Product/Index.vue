@@ -262,7 +262,7 @@ const deleteSelected = () => {
             <div class="w-full mb-1">
                 <div class="mb-4">
                     <!-- breadcrumb -->
-
+                    <!-- <pre>{{ props.products }}</pre> -->
                     <!-- end breadcrumb -->
                     <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">All products</h1>
                 </div>
@@ -317,7 +317,7 @@ const deleteSelected = () => {
                         </div>
                     </div>
                     <div class="flex items-center ml-auto space-x-2 sm:space-x-3">
-                        <Link :href="route('admin.product.create')"
+                        <Link :href="route('admin.products.create')"
                             class="inline-flex items-center justify-center w-1/2 px-3 py-2 text-sm font-medium text-center text-white rounded-lg bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 sm:w-auto dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
                             <svg class="w-5 h-5 mr-2 -ml-1" fill="currentColor" viewBox="0 0 20 20"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -417,17 +417,17 @@ const deleteSelected = () => {
                                         <div class="font-semibold text-sm text-gray-800">
                                             <p>{{ product.name }}</p>
                                             <p class="text-xs text-gray-500">{{ product.slug }}</p>
+                                            <p class="text-xs font-medium text-gray-600">{{ product.country.name }}</p>
                                         </div>
                                     </td>
                                     <td class="p-4 text-sm font-medium text-gray-700 whitespace-nowrap dark:text-white">
-                                        {{ product.category.name }}</td>
+                                        {{ product.category.name.en }}</td>
                                     <td
                                         class="max-w-sm p-4 overflow-hidden text-sm font-semibold text-gray-700 truncate xl:max-w-xs dark:text-gray-400">
                                         {{ product.brand.name }}</td>
                                     <td
                                         class="max-w-sm p-4 overflow-hidden text-sm font-semibold text-gray-700 truncate xl:max-w-xs dark:text-gray-400">
-                                        <div>{{ product.company.name }}</div>
-                                        <div>{{ product.country.name }}</div>
+                                        <div class="font-semibold text-sm">{{ product.company.name }}</div>
                                     </td>
                                     <td
                                         class="p-4 text-base font-normal text-gray-900 whitespace-nowrap dark:text-white">
@@ -437,7 +437,7 @@ const deleteSelected = () => {
 
                                     </td>
                                     <td class="p-4 space-x-2 whitespace-nowrap">
-                                        <button @click="openEditModal(product)" type="button"
+                                        <Link :href="route('admin.products.edit', { product: product.id })"
                                             class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white rounded-lg bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
                                             <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"
                                                 xmlns="http://www.w3.org/2000/svg">
@@ -449,7 +449,7 @@ const deleteSelected = () => {
                                                     clip-rule="evenodd"></path>
                                             </svg>
                                             Edit
-                                        </button>
+                                        </Link>
                                         <button @click="openDeleteModal(product.id)" type="button"
                                             class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-red-600 rounded-lg hover:bg-red-800 focus:ring-4 focus:ring-red-300 dark:focus:ring-red-900">
                                             <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"

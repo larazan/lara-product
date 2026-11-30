@@ -145,31 +145,9 @@ ProductNutrition
 ProductSafetyInstruction
 
 
-Dashboard Admin
-Categories
-Attributes
-Attribute Group
-Category Attribute
+Label
 
-Brands
-Companies
-Products
-
-Articles
-Category Article
-
-Faqs
-Settings
-
-User
-
-Advertisings
-
-Report
-
-Contacts
-
-Frontend
-
-
-Dashboard User
+keep-out-of-reach-of-children
+irritant
+corrosive
+otc

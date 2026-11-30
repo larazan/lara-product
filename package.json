@@ -31,6 +31,7 @@
         "@vuepic/vue-datepicker": "^14.0.0",
         "chart.js": "^4.5.1",
         "cropperjs": "^2.1.1",
+        "dayjs": "^1.11.23",
         "flowbite": "^4.0.1",
         "flowbite-datepicker": "^2.0.0",
         "flowbite-vue": "^0.2.3",

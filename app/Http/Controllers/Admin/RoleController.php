@@ -55,7 +55,7 @@ class RoleController extends Controller
             ->values();
 
         // 👤 For "Attach Users to Role"
-        $users = User::orderBy('first_name')->get(['id', 'first_name', 'last_name', 'email']);
+        $users = User::orderBy('name')->get(['id', 'name', 'email']);
 
         return Inertia::render('Admin/Role/Index', [
             'roles' => $roles,

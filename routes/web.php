@@ -35,14 +35,10 @@ use App\Http\Controllers\Admin\AdPackageController;
 use App\Http\Controllers\Admin\AdPlacementController;
 use App\Http\Controllers\Admin\AdPlacementRateController;
 
-Route::get('/', function () {
-    return Inertia::render('Welcome', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-});
+use App\Http\Controllers\HomeController;
+
+
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
@@ -190,18 +186,40 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
 
     // product
     Route::get('/products', [ProductAdminController::class, 'index'])->name('admin.products.index');
-    Route::get('/product/create', [ProductAdminController::class, 'create'])->name('admin.product.create');
-    Route::post('/product/store', [ProductAdminController::class, 'store'])->name('admin.product.store');
-    Route::post('/product/store-brand', [ProductAdminController::class, 'storeBrand'])->name('admin.product.store-brand');
-    Route::post('/product/store-category', [ProductAdminController::class, 'storeCategory'])->name('admin.product.store-category');
-    Route::put('/product/update/{id}', [ProductAdminController::class, 'update'])->name('admin.product.update');
+    // 
+    Route::prefix('/products')
+        ->name('admin.products.')
+        ->group(function () {
+
+            // Route::get('/', [ProductAdminController::class, 'index'])->name('index');
+            // Create draft
+            Route::get('/create', [ProductAdminController::class, 'create'])->name('create');
+            // Membuat draft
+            Route::post('/', [ProductAdminController::class, 'store'])->name('store');
+
+            // Save individual steps
+            Route::post('{product}/basic-info', [ProductAdminController::class, 'storeBasicInfo'])->name('basic-info.store');
+
+            Route::post('{product}/attributes', [ProductAdminController::class, 'storeAttributes'])->name('attributes.store');
+
+            Route::post('{product}/variants', [ProductAdminController::class, 'storeVariants'])->name('variants.store');
+
+            Route::post('{product}/media', [ProductAdminController::class, 'storeMedia'])->name('media.store');
+
+            Route::post('{product}/additional', [ProductAdminController::class, 'storeAdditional'])->name('additional.store');
+
+            // Publish
+            Route::post('{product}/publish', [ProductAdminController::class, 'publish'])->name('publish');
+
+            Route::get('/{product}/edit', [ProductAdminController::class, 'edit'])->name('edit');
+        });
+
     Route::delete('/product/delete/{id}', [ProductAdminController::class, 'destroy'])->name('admin.product.destroy');
-    Route::put('/products/{company}/toggle', [ProductAdminController::class, 'toggle'])->name('admin.products.toggle');
+    Route::put('/products/{product}/toggle', [ProductAdminController::class, 'toggle'])->name('admin.products.toggle');
     Route::delete('/products/bulk-delete', [ProductAdminController::class, 'bulkDelete'])->name('admin.products.bulk-delete');
     Route::get('/products/attributes', [ProductAdminController::class, 'attributes'])->name('admin.products.attributes');
 
     Route::get('/products/{product}/labels', [ProductLabelController::class, 'edit'])->name('products.labels.edit');
-
     Route::put('/products/{product}/labels', [ProductLabelController::class, 'update'])->name('products.labels.update');
 
     // plan

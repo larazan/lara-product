@@ -2,6 +2,8 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Category;
+use Illuminate\Support\Facades\Cache;
 use App\Models\Setting;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -50,6 +52,19 @@ class HandleInertiaRequests extends Middleware
                 //     ? $request->user()->unreadNotifications()->take(10)->get()
                 //     : [],
             ],
+            'categories' => fn() => Cache::remember(
+                'navigation_categories',
+                now()->addHours(6),
+                function () {
+                    $categories = Category::query()
+                        ->where('is_active', true)
+                        ->orderBy('sort_order')
+                        ->orderBy('id')
+                        ->get();
+
+                    return $this->buildCategoryTree($categories);
+                }
+            ),
             'locale' => app()->getLocale(),
             'flash' => [
                 'success' => fn() => $request->session()->get('success'),
@@ -70,5 +85,28 @@ class HandleInertiaRequests extends Middleware
                 }
             ),
         ];
+    }
+
+    private function buildCategoryTree(
+        $categories,
+        ?int $parentId = null
+    ): array {
+        return $categories
+            ->where('parent_id', $parentId)
+            ->map(function ($category) use ($categories) {
+                return [
+                    'id' => $category->id,
+                    'name' => $category->getTranslations('name'),
+                    'slug' => $category->slug,
+                    'icon_svg' => $category->icon_svg,
+
+                    'children' => $this->buildCategoryTree(
+                        $categories,
+                        $category->id
+                    ),
+                ];
+            })
+            ->values()
+            ->all();
     }
 }

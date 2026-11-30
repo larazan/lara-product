@@ -1,130 +1,67 @@
 <script setup>
 const props = defineProps({
-    currentStep: {
-        type: Number,
-        default: 1,
-    },
-    completedSteps: {
+    steps: {
         type: Array,
         default: () => [],
+    },
+    currentStep: {
+        type: String,
+        default: 'basic_info',
+    },
+    stepProgress: {
+        type: Object,
+        default: () => ({}),
     },
 })
 
 const emit = defineEmits(['change'])
 
-const steps = [
-    {
-        number: 1,
-        title: 'Informasi Dasar',
-        description: 'Nama, kategori, brand',
-        icon: '📝',
-    },
-    {
-        number: 2,
-        title: 'Attribute / Spesifikasi',
-        description: 'Detail spesifikasi produk',
-        icon: '⚙️',
-    },
-    {
-        number: 3,
-        title: 'Varian Produk',
-        description: 'Pilihan varian produk',
-        icon: '📦',
-    },
-    {
-        number: 4,
-        title: 'Media',
-        description: 'Gambar dan video',
-        icon: '🖼️',
-    },
-    {
-        number: 5,
-        title: 'Informasi Tambahan',
-        description: 'Affiliate, FAQ, dll',
-        icon: '📋',
-    },
-]
+function statusOf(key) {
+    return props.stepProgress?.[key] ?? 'pending'
+}
 
-function goToStep(step) {
-    // Tahap aktif dan tahap sebelumnya dapat dibuka.
-    // Tahap berikutnya hanya dapat dibuka setelah selesai.
-    if (
-        step.number <= props.currentStep ||
-        props.completedSteps.includes(step.number)
-    ) {
-        emit('change', step.number)
-    }
+function statusText(key) {
+    return {
+        completed: 'Selesai',
+        incomplete: 'Belum lengkap',
+        pending: 'Belum diisi',
+    }[statusOf(key)]
+}
+
+function statusClass(key) {
+    return {
+        completed: 'bg-green-100 text-green-700',
+        incomplete: 'bg-amber-100 text-amber-700',
+        pending: 'bg-gray-100 text-gray-500',
+    }[statusOf(key)]
 }
 </script>
 
 <template>
-    <div class="w-full">
-        <!-- Desktop progress -->
-        <div class="hidden md:block">
-            <div class="flex items-start">
-                <template v-for="(step, index) in steps" :key="step.number">
-                    <button type="button" class="group flex min-w-0 flex-1 flex-col items-center" :disabled="step.number > currentStep &&
-                        !completedSteps.includes(step.number)
-                        " @click="goToStep(step)">
-                        <div class="flex w-full items-center">
-                            <div class="flex size-10 shrink-0 items-center
-                                       justify-center rounded-full border-2
-                                       text-sm font-semibold transition" :class="{
-                                        'border-blue-600 bg-blue-600 text-white':
-                                            step.number === currentStep,
-                                        'border-green-500 bg-green-500 text-white':
-                                            completedSteps.includes(step.number),
-                                        'border-gray-200 bg-white text-gray-400':
-                                            step.number !== currentStep &&
-                                            !completedSteps.includes(step.number),
-                                    }">
-                                <span v-if="completedSteps.includes(step.number)">
-                                    ✓
-                                </span>
-                                <span v-else>{{ step.number }}</span>
-                            </div>
-
-                            <div v-if="index < steps.length - 1" class="h-0.5 flex-1" :class="completedSteps.includes(step.number)
-                                    ? 'bg-green-500'
-                                    : 'bg-gray-200'
-                                " />
-                        </div>
-
-                        <div class="mt-3 w-full pr-3 text-left">
-                            <p class="text-sm font-semibold" :class="step.number === currentStep
-                                    ? 'text-blue-700'
-                                    : 'text-gray-700'
-                                ">
-                                {{ step.title }}
-                            </p>
-
-                            <p class="mt-1 text-xs text-gray-500">
-                                {{ step.description }}
-                            </p>
-                        </div>
-                    </button>
-                </template>
+    <div class="flex flex-wrap gap-3">
+        <button v-for="(step, index) in steps" :key="step.key" type="button" @click="emit('change', step.key)" class="flex min-w-[180px] flex-1 items-center gap-3 rounded-lg
+                border p-3 text-left transition" :class="currentStep === step.key
+                    ? 'border-blue-500 bg-blue-50'
+                    : 'border-gray-200 hover:bg-gray-50'">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center
+                    rounded-full text-sm font-semibold" :class="{
+                        'bg-green-100 text-green-700': statusOf(step.key) === 'completed',
+                        'bg-amber-100 text-amber-700': statusOf(step.key) === 'incomplete',
+                        'bg-gray-100 text-gray-500': statusOf(step.key) === 'pending',
+                    }">
+                <span v-if="statusOf(step.key) === 'completed'">✓</span>
+                <span v-else>{{ index + 1 }}</span>
             </div>
-        </div>
 
-        <!-- Mobile progress -->
-        <div class="md:hidden">
-            <div class="mb-3 flex items-center justify-between">
-                <span class="text-sm font-medium text-gray-600">
-                    Tahap {{ currentStep }} dari {{ steps.length }}
-                </span>
+            <div class="min-w-0">
+                <p class="text-sm font-medium text-gray-800">
+                    {{ step.label }}
+                </p>
 
-                <span class="text-sm font-semibold text-blue-700">
-                    {{ steps[currentStep - 1]?.title }}
+                <span class="mt-1 inline-flex rounded-full px-2 py-0.5 text-xs" :class="statusClass(step.key)">
+                    {{ statusText(step.key) }}
                 </span>
             </div>
-
-            <div class="flex gap-1.5">
-                <div v-for="step in steps" :key="step.number" class="h-1.5 flex-1 rounded-full" :class="step.number <= currentStep
-                        ? 'bg-blue-600'
-                        : 'bg-gray-200'
-                    " />
-            </div>
-        </div>
+        </button>
     </div>
 </template>

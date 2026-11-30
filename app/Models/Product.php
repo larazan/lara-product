@@ -38,9 +38,11 @@ class Product extends Model
 
     protected $casts = [
         'year'         => 'integer',
+        'metadata'         => 'array',
         'is_featured'  => 'boolean',
         'is_active'    => 'boolean',
         'published_at' => 'datetime',
+        'deleted_at' => 'datetime',
     ];
 
     /*
@@ -146,6 +148,11 @@ class Product extends Model
         return $this->hasMany(ProductInstruction::class)->orderBy('step_number', 'asc');
     }
 
+    public function safetyInstructions(): HasMany
+    {
+        return $this->hasMany(ProductSafetyInstruction::class);
+    }
+
     /**
      * Relasi ke Ingredients (Bahan-bahan Komposisi Produk)
      */
@@ -220,6 +227,11 @@ class Product extends Model
     public function registrations(): HasMany
     {
         return $this->hasMany(ProductRegistration::class);
+    }
+
+    public function formSteps()
+    {
+        return $this->hasMany(ProductFormStep::class);
     }
     
     /*

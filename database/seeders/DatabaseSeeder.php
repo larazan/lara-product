@@ -42,7 +42,9 @@ class DatabaseSeeder extends Seeder
             // PlanSeeder::class,
             // OrderSeeder::class,
             // SubscriptionSeeder::class,
-            RolesAndPermissionsSeeder::class,
+            // CategoryLabelSeeder::class,
+            // RolesAndPermissionsSeeder::class,
+            ProductSeeder::class,
         ]);
     }
 }

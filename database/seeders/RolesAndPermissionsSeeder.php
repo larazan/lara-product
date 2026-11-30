@@ -21,126 +21,141 @@ class RolesAndPermissionsSeeder extends Seeder
         // 2. Daftar semua permission lengkap sesuai menu CRUD Sidebar
         $permissions = [
             // Dashboard
-            'view-dashboard',
+            'view dashboard',
 
-            // Quizzes & Children
-            'view-quizzes',
-            'create-quizzes',
-            'edit-quizzes',
-            'delete-quizzes',
-            'view-questions',
-            'create-questions',
-            'edit-questions',
-            'delete-questions',
-            'view-categories',
-            'create-categories',
-            'edit-categories',
-            'delete-categories',
-            'view-types',
-            'create-types',
-            'edit-types',
-            'delete-types',
+            // Attributes & Groups Category Attributes
+            'view attributes',
+            'create attributes',
+            'edit attributes',
+            'delete attributes',
+            'view attribute groups',
+            'create attribute groups',
+            'edit attribute groups',
+            'delete attribute groups',
+            'view category attributes',
+            'create category attributes',
+            'edit category attributes',
+            'delete category attributes',
+
+            // Categories
+            'view categories',
+            'create categories',
+            'edit categories',
+            'delete categories',
+
+            // Labels & Groups Category Labels
+            'view labels',
+            'create labels',
+            'edit labels',
+            'delete labels',
+            'view label groups',
+            'create label groups',
+            'edit label groups',
+            'delete label groups',
+            'view category labels',
+            'create category labels',
+            'edit category labels',
+            'delete category labels',
+
+            // Brands
+            'view brands',
+            'create brands',
+            'edit brands',
+            'delete brands',
+
+            // Companies
+            'view companies',
+            'create companies',
+            'edit companies',
+            'delete companies',
+
+            // Products
+            'view products',
+            'create products',
+            'edit products',
+            'delete products',
+
+            // Ingredients
+            'view ingredients',
+            'create ingredients',
+            'edit ingredients',
+            'delete ingredients',
 
             // Articles & Children
-            'view-articles',
-            'create-articles',
-            'edit-articles',
-            'delete-articles',
-            'view-category-articles',
-            'create-category-articles',
-            'edit-category-articles',
-            'delete-category-articles',
+            'view articles',
+            'create articles',
+            'edit articles',
+            'delete articles',
+            'view category articles',
+            'create category articles',
+            'edit category articles',
+            'delete category articles',
 
             // Pages / Faqs
-            'view-faqs',
-            'create-faqs',
-            'edit-faqs',
-            'delete-faqs',
+            'view faqs',
+            'create faqs',
+            'edit faqs',
+            'delete faqs',
 
             // Users & Roles (Sesuai permission lama Anda + tambahan)
             'view users',
-            'view user',
             'add user',
             'edit user',
             'delete user',
             'manage user roles',
             'view roles',
-            'view role',
             'add role',
             'edit role',
             'delete role',
             'view permissions',
-            'view permission',
             'add permission',
             'edit permission',
             'delete permission',
 
             // Plan
-            'view-plans',
-            'create-plans',
-            'edit-plans',
-            'delete-plans',
+            'view plans',
+            'create plans',
+            'edit plans',
+            'delete plans',
 
             // Order
-            'view-orders',
-            'edit-orders',
-            'delete-orders',
+            'view orders',
+            'create orders',
+            'edit orders',
+            'delete orders',
 
             // Subscription
-            'view-subscriptions',
-            'create-subscriptions',
-            'edit-subscriptions',
-            'delete-subscriptions',
-
-            // Advertising
-            'view-advertisings',
-            'create-advertisings',
-            'edit-advertisings',
-            'delete-advertisings',
+            'view subscriptions',
+            'create subscriptions',
+            'edit subscriptions',
+            'delete subscriptions',
 
             // Settings
-            'view-settings',
-            'edit-settings',
+            'view settings',
+            'edit settings',
 
             // Report & Contact
-            'view-reports',
-            'export-reports',
-            'view-contacts',
-            'delete-contacts',
-
-
-
-
-            // Dashboard & General
-            'view dashboard',
             'view reports',
+            'export reports',
             'view contacts',
-
-            // Attributes
-            'view categories',
-            'view attribute groups',
-            'view attributes',
-            'view category attributes',
-
-            // Labels
-            'view labels',
-            'view label groups',
-            'view category labels',
-
-            // Products
-            'view products',
-            'view brands',
-            'view companies',
-            'view ingredients',
-
-            // Articles
-            'view articles',
-            'view article categories',
+            'delete contacts',
 
             // Advertising
             'view ad packages',
+            'create ad packages',
+            'edit ad packages',
+            'delete ad packages',
+
             'view ad placements',
+            'create ad placements',
+            'edit ad placements',
+            'delete ad placements',
+
             'view ad placement rates',
+            'create ad placement rates',
+            'edit ad placement rates',
+            'delete ad placement rates',
+
             'view advertiser wallets',
             'view advertiser transactions',
             'view ad campaigns',
@@ -150,20 +165,6 @@ class RolesAndPermissionsSeeder extends Seeder
             'view ad click stats',
             'view ad impression events',
 
-            // Pages
-            'view faqs',
-            'view settings',
-
-            // Users, Roles & Permissions
-            'view users',
-            'create users',
-            'view roles',
-            'view permissions',
-
-            // Billing / Plans / Orders / Subscriptions
-            'view plans',
-            'view orders',
-            'view subscriptions',
         ];
 
         // 3. Masukkan ke database secara aman (tidak duplikat)
@@ -182,43 +183,92 @@ class RolesAndPermissionsSeeder extends Seeder
         // 6. Sinkronkan permission untuk role 'admin'
         // Anda bisa sesuaikan daftar permission di bawah ini sesuai hak akses admin Anda
         $adminRole->syncPermissions([
-            'view-dashboard',
-            'view-quizzes',
-            'create-quizzes',
-            'edit-quizzes',
-            'view-articles',
-            'create-articles',
-            'edit-articles',
-            'view-orders',
-            'view-subscriptions',
-            'create-subscriptions',
-            'edit-subscriptions',
-            'view-plans',
-            'view users',
-            'view user',
-            'add user',
-            'edit user',
-
-
+            // Dashboard
             'view dashboard',
-            'view reports',
-            'view contacts',
-            'view categories',
-            'view attribute groups',
+
             'view attributes',
+            'create attributes',
+            'edit attributes',
+            'view attribute groups',
+            'create attribute groups',
+            'edit attribute groups',
             'view category attributes',
+            'create category attributes',
+            'edit category attributes',
+
+            'view categories',
+            'create categories',
+            'edit categories',
+
             'view labels',
+            'create labels',
+            'edit labels',
             'view label groups',
+            'create label groups',
+            'edit label groups',
             'view category labels',
-            'view products',
+            'create category labels',
+            'edit category labels',
+
             'view brands',
+            'create brands',
+            'edit brands',
+
             'view companies',
+            'create companies',
+            'edit companies',
+
+            'view products',
+            'create products',
+            'edit products',
+
             'view ingredients',
+            'create ingredients',
+            'edit ingredients',
+
             'view articles',
-            'view article categories',
+            'create articles',
+            'edit articles',
+            'view category articles',
+            'create category articles',
+            'edit category articles',
+
+            'view faqs',
+            'create faqs',
+            'edit faqs',
+
+            'view users',
+            'add user',
+            'view roles',
+            'view permissions',
+
+            'view plans',
+            'create plans',
+            'edit plans',
+
+            'view orders',
+            'create orders',
+
+            'view subscriptions',
+
+            'view settings',
+
+            'view reports',
+            'export reports',
+            'view contacts',
+
             'view ad packages',
+            'create ad packages',
+            'edit ad packages',
+
             'view ad placements',
+            'create ad placements',
+            'edit ad placements',
+
             'view ad placement rates',
+            'create ad placement rates',
+            'edit ad placement rates',
+
             'view advertiser wallets',
             'view advertiser transactions',
             'view ad campaigns',
@@ -227,11 +277,6 @@ class RolesAndPermissionsSeeder extends Seeder
             'view ad impression stats',
             'view ad click stats',
             'view ad impression events',
-            'view faqs',
-            'view users',
-            'view plans',
-            'view orders',
-            'view subscriptions',
         ]);
 
         $this->command->info('Roles and Permissions successfully updated!');

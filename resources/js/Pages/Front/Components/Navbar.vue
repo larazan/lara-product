@@ -4,8 +4,7 @@ import { computed, ref, onMounted } from "vue";
 import { initFlowbite } from 'flowbite';
 import SearchModalMod from "./SearchModalMod.vue";
 import LocaleSelector from "./LocaleSelector.vue";
-import MenuBar from "./MenuBar.vue";
-import NotificationModal from "@/Pages/User/Components/NotificationModal.vue";
+// import NotificationModal from "@/Pages/User/Components/NotificationModal.vue";
 import dayjs from 'dayjs'
 
 const page = usePage();
@@ -59,10 +58,8 @@ onMounted(() => {
 
                     </button>
                     <Link :href="route('home')" class="flex items-center md:ml-2 md:mr-24">
-                        <img src="/frontend/images/logo.png" class="h-8 md:h-8 mr-3" alt="Kuiszy Logo" />
-                        <div class="hidden md:flex flex-col leading-4">
-                            <span class="font-extrabold text-indigo-600 uppercase">Kuiszy</span>
-                        </div>
+                        <img src="/frontend/images/versus.svg" class="h-8 md:h-8 mr-3" alt="Kuiszy Logo" />
+
                     </Link>
 
                 </div>
@@ -85,8 +82,6 @@ onMounted(() => {
                 </div>
                 <div class="flex items-center">
 
-                    <MenuBar />
-
                     <button id="theme-toggle" data-tooltip-target="tooltip-toggle" type="button"
                         class="hidden text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5">
                         <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"
@@ -105,7 +100,7 @@ onMounted(() => {
                         Toggle dark mode
                         <div class="tooltip-arrow" data-popper-arrow></div>
                     </div>
-                    <NotificationModal v-if="user" :notifications="page.props.auth.unreadNotifications" />
+                    <!-- <NotificationModal v-if="user" :notifications="page.props.auth.unreadNotifications" /> -->
                     <LocaleSelector />
 
                     <!-- Profile -->
@@ -130,7 +125,7 @@ onMounted(() => {
                             <div class="px-3 py-1.5 md:px-3 md:py-2" role="none">
                                 <p class="text-base text-gray-900 dark:text-white capitalize font-medium truncate"
                                     role="none">
-                                    <span>{{ user.first_name }} {{ user.last_name }}</span>
+                                    <span>{{ user.name }}</span>
                                 </p>
                                 <p class="text-[13px] font-medium text-gray-500 truncate dark:text-gray-300"
                                     role="none">
@@ -146,9 +141,9 @@ onMounted(() => {
                                             {{ remainingDays }} days
                                         </span>
                                     </div>
-                                    <Link v-else :href="route('subscription.plans')"
+                                    <!-- <Link v-else :href="route('subscription.plans')"
                                         class="flex items-center px-2 py-.5 rounded-2xl bg-green-500 hover:bg-green-600 border text-white font-medium tracking-wide text-[10px]">
-                                        Upgrade</Link>
+                                        Upgrade</Link> -->
                                 </div>
                             </div>
                             <ul class="py-1" role="none">
@@ -157,7 +152,7 @@ onMounted(() => {
                                         class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white"
                                         role="menuitem">Dashboard</Link>
                                 </li>
-                                <li>
+                                <!-- <li>
                                     <Link :href="route('profile', user.username)"
                                         class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white"
                                         role="menuitem">Profile</Link>
@@ -166,7 +161,7 @@ onMounted(() => {
                                     <Link :href="route('setting.edit')"
                                         class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white"
                                         role="menuitem">Settings</Link>
-                                </li>
+                                </li> -->
                                 <li>
                                     <a href="#"
                                         class="hidden px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white"

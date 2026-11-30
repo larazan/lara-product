@@ -36,32 +36,60 @@ class CategoryLabelController extends Controller
             ? Category::find($categoryId)
             : null;
 
-        $categoryLabels = $selectedCategory
-            ? CategoryLabel::query()
-            ->with(['label.group'])
-            ->where('category_id', $selectedCategory->id)
+        // $categoryLabels = $selectedCategory
+        //     ? CategoryLabel::query()
+        //     ->with(['label.group'])
+        //     ->where('category_id', $selectedCategory->id)
+        //     ->orderBy('sort_order')
+        //     ->orderBy('id')
+        //     ->get()
+        //     ->map(fn($item) => [
+        //         'id' => $item->id,
+        //         'label_id' => $item->label_id,
+        //         'label' => [
+        //             'id' => $item->label->id,
+        //             'name' => $item->label->getTranslations('name'),
+        //             'slug' => $item->label->slug,
+        //             'icon' => $item->label->icon,
+        //             'label_type' => $item->label->label_type,
+        //             'severity' => $item->label->severity,
+        //             'group' => $item->label->group
+        //                 ? $item->label->group->getTranslations('name')
+        //                 : null,
+        //         ],
+        //         'is_required' => $item->is_required,
+        //         'is_active' => $item->is_active,
+        //         'sort_order' => $item->sort_order,
+        //     ])
+        //     : collect();
+
+        $categoryLabels = CategoryLabel::query()
+            ->with(['label.group', 'category'])
             ->orderBy('sort_order')
             ->orderBy('id')
-            ->get()
-            ->map(fn($item) => [
-                'id' => $item->id,
-                'label_id' => $item->label_id,
-                'label' => [
-                    'id' => $item->label->id,
-                    'name' => $item->label->getTranslations('name'),
-                    'slug' => $item->label->slug,
-                    'icon' => $item->label->icon,
-                    'label_type' => $item->label->label_type,
-                    'severity' => $item->label->severity,
-                    'group' => $item->label->group
-                        ? $item->label->group->getTranslations('name')
-                        : null,
-                ],
-                'is_required' => $item->is_required,
-                'is_active' => $item->is_active,
-                'sort_order' => $item->sort_order,
-            ])
-            : collect();
+            ->paginate($page);
+        // ->map(fn($item) => [
+        //     'id' => $item->id,
+        //     'label_id' => $item->label_id,
+        //     'label' => [
+        //         'id' => $item->label->id,
+        //         'name' => $item->label->getTranslations('name'),
+        //         'slug' => $item->label->slug,
+        //         'icon' => $item->label->icon,
+        //         'label_type' => $item->label->label_type,
+        //         'severity' => $item->label->severity,
+        //         'group' => $item->label->group
+        //             ? $item->label->group->getTranslations('name')
+        //             : null,
+        //     ],
+        //     'category' => [
+        //         'id' => $item->category->id,
+        //         'name' => $item->category->getTranslations('name'),
+        //     ],
+        //     'is_required' => $item->is_required,
+        //     'is_active' => $item->is_active,
+        //     'sort_order' => $item->sort_order,
+        // ]);
 
         $availableLabels = Label::query()
             ->with('group')

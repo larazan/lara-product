@@ -384,7 +384,7 @@ const severityClass = (severity) => {
             <div class="w-full mb-1">
                 <div class="mb-4">
                     <!-- breadcrumb -->
-                    <!-- <pre>{{ props.availableLabels }}</pre> -->
+                    <!-- <pre>{{ props.categoryLabels }}</pre> -->
 
                     <!-- end breadcrumb -->
                     <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">All Category labels
@@ -567,7 +567,7 @@ const severityClass = (severity) => {
                                         </div>
                                     </td>
                                     <td class="p-4 text-sm font-medium text-gray-700 whitespace-nowrap dark:text-white">
-                                        {{ groupName(item.label.group) }}
+                                        {{ groupName(item.label.group.name) }}
                                     </td>
                                     <td
                                         class="max-w-sm p-4 overflow-hidden text-sm font-semibold text-gray-700 truncate xl:max-w-xs dark:text-gray-400">
@@ -582,17 +582,17 @@ const severityClass = (severity) => {
                                     </td>
                                     <td
                                         class="p-4 text-base font-normal text-gray-900 whitespace-nowrap dark:text-white">
-                                        <span :class="item.is_required
-                                            ? 'text-red-600'
-                                            : 'text-gray-400'">
+                                        <span class="rounded-full px-2.5 py-1 text-xs font-medium" :class="item.is_required
+                                            ? 'text-red-600 bg-red-300'
+                                            : 'text-gray-500 bg-gray-200'">
                                             {{ item.is_required ? 'Required' : 'Optional' }}
                                         </span>
                                     </td>
                                     <td
                                         class="p-4 text-base font-normal text-gray-900 whitespace-nowrap dark:text-white">
-                                        <span :class="item.is_active
-                                            ? 'text-green-600'
-                                            : 'text-gray-400'">
+                                        <span class="rounded-full px-2.5 py-1 text-xs font-medium" :class="item.is_active
+                                            ? 'text-green-600 bg-green-300'
+                                            : 'text-gray-500 bg-gray-200'">
                                             {{ item.is_active ? 'Active' : 'Inactive' }}
                                         </span>
                                     </td>
