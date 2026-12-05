@@ -510,6 +510,10 @@ const severityClass = (severity) => {
                                     </th>
                                     <th scope="col"
                                         class="p-4 text-xs font-medium text-left text-gray-500 uppercase dark:text-gray-400">
+                                        Category
+                                    </th>
+                                    <th scope="col"
+                                        class="p-4 text-xs font-medium text-left text-gray-500 uppercase dark:text-gray-400">
                                         Group
                                     </th>
                                     <th scope="col"
@@ -555,16 +559,21 @@ const severityClass = (severity) => {
 
                                     <td class="flex items-center p-4 mr-2 space-x-2 whitespace-nowrap">
 
-                                        <div class="font-semibold text-sm text-gray-800">
+                                        <div class="font-semibold text-sm text-gray-900">
                                             <div class="flex flex-col">
                                                 <p>{{ item.label?.name.en }}</p>
-                                                <p>{{ item.label?.name.id }}</p>
-                                                <div class="mt-1 text-xs text-gray-500">
+                                                <p class="text-xs font-medium text-gray-700">{{ item.label?.name.id }}
+                                                </p>
+                                                <!-- <div class="mt-1 text-xs text-gray-500">
                                                     <p>{{ item.label?.slug }}</p>
-                                                </div>
+                                                </div> -->
                                             </div>
 
                                         </div>
+                                    </td>
+                                    <td class="p-4 text-sm font-medium text-gray-700 whitespace-nowrap dark:text-white">
+                                        <p class=" text-gray-900 font-semibold">{{ item.category.name.en }}</p>
+                                        <p class="text-xs">{{ item.category.name.id }}</p>
                                     </td>
                                     <td class="p-4 text-sm font-medium text-gray-700 whitespace-nowrap dark:text-white">
                                         {{ groupName(item.label.group.name) }}

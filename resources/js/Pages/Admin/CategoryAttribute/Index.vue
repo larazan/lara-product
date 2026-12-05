@@ -395,7 +395,7 @@ const deleteSelected = () => {
             <div class="w-full mb-1">
                 <div class="mb-4">
                     <!-- breadcrumb -->
-                    <!-- <pre>{{ props.categories }}</pre> -->
+                    <!-- <pre>{{ props.attributes }}</pre> -->
 
                     <!-- end breadcrumb -->
                     <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">All Category attributes

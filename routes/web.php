@@ -30,6 +30,14 @@ use App\Http\Controllers\Admin\ProductLabelController;
 use App\Http\Controllers\Admin\ReportController as ReportAdminController;
 use App\Http\Controllers\Admin\SettingController as SettingAdminController;
 use App\Http\Controllers\Admin\UserController as UserAdminController;
+
+use App\Http\Controllers\Admin\Product\ProductAffiliateController;
+use App\Http\Controllers\Admin\Product\ProductFaqController;
+use App\Http\Controllers\Admin\Product\ProductIngredientController;
+use App\Http\Controllers\Admin\Product\ProductInstructionController;
+use App\Http\Controllers\Admin\Product\ProductNutritionController;
+use App\Http\Controllers\Admin\Product\ProductSafetyInstructionController;
+
 // ADV
 use App\Http\Controllers\Admin\AdPackageController;
 use App\Http\Controllers\Admin\AdPlacementController;
@@ -213,6 +221,37 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
 
             Route::get('/{product}/edit', [ProductAdminController::class, 'edit'])->name('edit');
         });
+
+    Route::prefix('products/{product}')->name('products.')->group(function () {
+        Route::post('affiliates', [ProductAffiliateController::class, 'store'])->name('affiliates.store');
+        Route::put('affiliates/{affiliate}', [ProductAffiliateController::class, 'update'])->name('affiliates.update');
+        Route::delete('affiliates/{affiliate}', [ProductAffiliateController::class, 'destroy'])->name('affiliates.destroy');
+
+        Route::post('faqs', [ProductFaqController::class, 'store'])->name('faqs.store');
+        Route::put('faqs/{faq}', [ProductFaqController::class, 'update'])->name('faqs.update');
+        Route::delete('faqs/{faq}', [ProductFaqController::class, 'destroy'])->name('faqs.destroy');
+
+        Route::post('instructions', [ProductInstructionController::class, 'store'])->name('instructions.store');
+        Route::put('instructions/{instruction}', [ProductInstructionController::class, 'update'])->name('instructions.update');
+        Route::delete('instructions/{instruction}', [ProductInstructionController::class, 'destroy'])->name('instructions.destroy');
+
+        Route::post('ingredients', [ProductIngredientController::class, 'store'])->name('ingredients.store');
+        Route::put('ingredients/{productIngredient}', [ProductIngredientController::class, 'update'])->name('ingredients.update');
+        Route::delete('ingredients/{productIngredient}', [ProductIngredientController::class, 'destroy'])->name('ingredients.destroy');
+
+        Route::post('nutritions', [ProductNutritionController::class, 'store'])->name('nutritions.store');
+        Route::put('nutritions/{nutrition}', [ProductNutritionController::class, 'update'])->name('nutritions.update');
+        Route::delete('nutritions/{nutrition}', [ProductNutritionController::class, 'destroy'])->name('nutritions.destroy');
+
+        Route::post('safety-instructions', [ProductSafetyInstructionController::class, 'store'])->name('safety-instructions.store');
+        Route::put('safety-instructions/{safetyInstruction}', [ProductSafetyInstructionController::class, 'update'])->name('safety-instructions.update');
+        Route::delete('safety-instructions/{safetyInstruction}', [ProductSafetyInstructionController::class, 'destroy'])->name('safety-instructions.destroy');
+
+        Route::get('labels', [ProductLabelController::class, 'index'])->name('labels.index');
+        Route::post('labels', [ProductLabelController::class, 'store'])->name('labels.store');
+        Route::put('labels/{label}', [ProductLabelController::class, 'update'])->name('labels.update');
+        Route::delete('labels/{label}', [ProductLabelController::class, 'destroy'])->name('labels.destroy');
+    });
 
     Route::delete('/product/delete/{id}', [ProductAdminController::class, 'destroy'])->name('admin.product.destroy');
     Route::put('/products/{product}/toggle', [ProductAdminController::class, 'toggle'])->name('admin.products.toggle');

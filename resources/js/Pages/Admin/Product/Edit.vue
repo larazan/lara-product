@@ -9,11 +9,18 @@ import ProductAttributesStep from './Components/ProductAttributesStep.vue'
 import ProductVariantsStep from './Components/ProductVariantsStep.vue'
 import ProductMediaStep from './Components/ProductMediaStep.vue'
 import ProductAdditionalStep from './Components/ProductAdditionalStep.vue'
+import ProductAdditionalStepFixed from './Fix/ProductAdditionalStepFixed.vue'
+import ProductIngredientsStep from './Components/ProductIngredientsStep.vue'
+import ProductLabelsStep from './Components/ProductLabelsStep.vue'
 
 const props = defineProps({
     product: {
         type: Object,
         required: true,
+    },
+    categoryLabels: {
+        type: Array,
+        default: () => [],
     },
     stepProgress: {
         type: Object,
@@ -24,6 +31,8 @@ const props = defineProps({
     brands: Array,
     companies: Array,
     countries: Array,
+    ingredients: Object,
+    productIngredients: Object,
     attributes: Array,
     variantAttributes: Array,
     images: Array,
@@ -57,6 +66,8 @@ const steps = [
     { key: 'attributes', label: 'Spesifikasi' },
     { key: 'variants', label: 'Varian Produk' },
     { key: 'media', label: 'Media' },
+    { key: 'ingredients', label: 'Komposisi' },
+    { key: 'labels', label: 'Label' },
     { key: 'additional', label: 'Informasi Tambahan' },
 ]
 
@@ -84,6 +95,14 @@ function changeStep(key) {
     }
 }
 
+// Dipanggil ketika child berhasil menyimpan form
+function handleSaved() {
+    router.reload({
+        only: ['product', 'stepProgress', 'images'],
+        preserveScroll: true,
+    })
+}
+
 function publishProduct() {
     if (!confirm('Apakah Anda yakin ingin mempublikasikan produk ini?')) {
         return
@@ -101,7 +120,7 @@ function publishProduct() {
 
 <template>
 
-    <Head :title="`Edit Produk - ${product.name?.en ?? ''}`" />
+    <Head :title="`Edit Produk - ${product.name ?? ''}`" />
 
     <AdminLayout>
         <div class="mx-auto max-w-screen-2xl space-y-6 p-4 md:p-6">
@@ -157,20 +176,27 @@ function publishProduct() {
                     </p>
                 </div>
 
-                <BasicInfoStep v-if="currentStep === 'basic_info'" :form="form" :product="product"
-                    :categories="categories" :parent-option="parentOption" :brands="brands" :companies="companies"
-                    :countries="countries" :locales="locales" />
+                <BasicInfoStep v-if="currentStep === 'basic_info'" :product="product" :categories="categories"
+                    :parent-option="parentOption" :brands="brands" :companies="companies" :countries="countries"
+                    :locales="locales" @saved="handleSaved" />
 
                 <ProductAttributesStep v-else-if="currentStep === 'attributes'" :product="product"
-                    :attributes="attributes" />
+                    :attributes="attributes" @saved="handleSaved" />
 
                 <ProductVariantsStep v-else-if="currentStep === 'variants'" :product="product"
-                    :attributes="variantAttributes" />
+                    :attributes="variantAttributes" @saved="handleSaved" />
 
                 <ProductMediaStep v-else-if="currentStep === 'media'" :product="product" :existing-images="images"
-                    :existing-videos="videos" />
+                    :existing-videos="videos" @saved="handleSaved" />
 
-                <ProductAdditionalStep v-else-if="currentStep === 'additional'" :product="product" />
+                <ProductIngredientsStep v-else-if="currentStep === 'ingredients'" :product="product"
+                    :ingredients="ingredients" :product-ingredients="productIngredients" @saved="handleSaved" />
+
+                <ProductLabelsStep v-else-if="currentStep === 'labels'" :product="product"
+                    :category-labels="categoryLabels" :locales="locales" @saved="handleSaved" />
+
+                <ProductAdditionalStepFixed v-else-if="currentStep === 'additional'" :product="product"
+                    @saved="handleSaved" />
             </div>
             <!-- Publish -->
             <div class="flex justify-end">

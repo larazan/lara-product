@@ -44,7 +44,8 @@ class DatabaseSeeder extends Seeder
             // SubscriptionSeeder::class,
             // CategoryLabelSeeder::class,
             // RolesAndPermissionsSeeder::class,
-            ProductSeeder::class,
+            // ProductSeeder::class,
+            FormStepSeeder::class,
         ]);
     }
 }

@@ -6,6 +6,7 @@ import { computed, onMounted } from 'vue'
 import { usePage } from '@inertiajs/vue3'
 import { initFlowbite } from 'flowbite'
 import ScrollToTop from '@/Components/ScrollToTop.vue';
+import PageLoading from '@/Pages/Front/Components/PageLoading.vue';
 
 const page = usePage()
 
@@ -100,6 +101,7 @@ onMounted(() => {
                 </main>
             </div>
         </div>
+        <PageLoading />
         <ScrollToTop />
     </div>
 </template>

@@ -163,6 +163,11 @@ class Product extends Model
             ->withTimestamps();
     }
 
+    public function productIngredients(): HasMany
+    {
+        return $this->hasMany(ProductIngredient::class);
+    }
+
     /**
      * Relasi ke Affiliates 
      */

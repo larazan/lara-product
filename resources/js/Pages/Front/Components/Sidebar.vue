@@ -144,14 +144,14 @@ onUnmounted(() => {
         class="fixed top-0 left-0 z-40 flex lg:hidden flex-col flex-shrink-0 hidden w-72 h-full pt-0 font-normal duration-300 lg:flex transition-width"
         aria-label="Sidebar">
         <div
-            class="relative flex flex-col flex-1 min-h-0 pt-0 bg-white border-r border-gray-200 dark:bg-gray-800 dark:border-gray-700">
+            class="relative flex flex-col flex-1 min-h-0 pt-0 bg-black border-r border-gray-200 dark:bg-gray-800 dark:border-gray-700">
             <div class="flex flex-col flex-1 pt-0 pb-1 overflow-y-auto">
-                <div class="flex justify-between py-2 px-3">
+                <div class="flex justify-between py-4 px-3">
                     <Link :href="route('home')" class="flex items-center ml-2 md:mr-24">
-                        <img src="/frontend/images/versus.svg" class="h-8 mr-3" alt="" />
+                        <img src="/frontend/images/versus.svg" class="h-5 mr-3" alt="" />
                     </Link>
                     <button @click="toggleSidebar" id="toggleSidebar" aria-expanded="true" aria-controls="sidebar"
-                        class="p-2 text-indigo-500 rounded-full cursor-pointer lg:hidden hover:text-indigo-700 bg-gray-100 hover:bg-gray-200 focus:bg-gray-100 dark:focus:bg-gray-700 focus:ring-2 focus:ring-gray-100 dark:focus:ring-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
+                        class="p-1 text-indigo-500 rounded-full cursor-pointer lg:hidden hover:text-indigo-700 bg-gray-100 hover:bg-gray-200 focus:bg-gray-100 dark:focus:bg-gray-700 focus:ring-2 focus:ring-gray-100 dark:focus:ring-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
 
                         <svg id="toggleSidebarMobileClose" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"
                             xmlns="http://www.w3.org/2000/svg">
@@ -164,7 +164,7 @@ onUnmounted(() => {
                 </div>
 
                 <!-- Navigation -->
-                <div class="flex-1 overflow-y-auto">
+                <div class="flex-1 overflow-y-auto bg-white">
 
                     <!-- Breadcrumb -->
                     <div class="flex flex-wrap items-center gap-1

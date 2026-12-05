@@ -18,11 +18,11 @@ onMounted(() => {
 
 <template>
   <nav class="fixed z-30 w-full bg-teal-600">
-    <div class="px-3 py-3 lg:px-5 lg:pl-3">
+    <div class="px-3 py-2 lg:px-5 lg:pl-3">
       <div class="flex items-center justify-between">
         <div class="flex items-center justify-start">
           <button id="toggleSidebarMobile" aria-expanded="true" aria-controls="sidebar"
-            class="p-2 text-white rounded cursor-pointer lg:hidden hover:text-gray-900 hover:bg-gray-100 focus:text-gray-600 focus:bg-gray-100 dark:focus:bg-gray-700 focus:ring-2 focus:ring-gray-100 dark:focus:ring-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
+            class="p-1.5 text-white rounded cursor-pointer lg:hidden hover:text-gray-900 hover:bg-gray-100 focus:text-gray-600 focus:bg-gray-100 dark:focus:bg-gray-700 focus:ring-2 focus:ring-gray-100 dark:focus:ring-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
             <svg id="toggleSidebarMobileHamburger" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"
               xmlns="http://www.w3.org/2000/svg">
               <path fill-rule="evenodd"
@@ -340,13 +340,13 @@ onMounted(() => {
           <div class="flex items-center ml-3">
             <div>
               <button type="button"
-                class="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600"
+                class="flex text-sm bg-gray-800 rounded-full focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600"
                 id="user-menu-button-2" aria-expanded="false" data-dropdown-toggle="dropdown-2">
                 <span class="sr-only">Open user menu</span>
-                <div class="w-10 h-10 ">
-                  <img v-if="user.image" :src="`/storage/${user.image}`" class="w-10 h-10 rounded-full" />
+                <div class="w-9 h-9 ">
+                  <img v-if="user.image" :src="`/storage/${user.image}`" class="w-9 h-9 rounded-full" />
                   <img v-else :src="`https://ui-avatars.com/api/?name=${user.username}&background=random&color=fff`"
-                    class="w-10 h-10 rounded-full" />
+                    class="w-9 h-9 rounded-full" />
                 </div>
               </button>
             </div>

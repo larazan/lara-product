@@ -20,6 +20,11 @@ class ProductIngredient extends Model
         'percentage',
     ];
 
+    protected $casts = [
+        'is_active_ingredient' => 'boolean',
+        'percentage' => 'decimal:2',
+    ];
+
     public function ingredient(): BelongsTo
     {
         return $this->belongsTo(Ingredient::class);

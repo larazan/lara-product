@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { useForm } from '@inertiajs/vue3'
 
 const props = defineProps({
     form: {
@@ -32,6 +33,8 @@ const props = defineProps({
     },
 })
 
+const emit = defineEmits(['saved'])
+
 const imageInput = ref(null)
 const videoInput = ref(null)
 const imageErrors = ref([])
@@ -39,13 +42,30 @@ const videoErrors = ref([])
 const imagePreviews = ref([])
 const videoPreviews = ref([])
 const mainImageIndex = ref(0)
+const removedImageIds = ref([])
+const removedVideoIds = ref([])
+
+const form = useForm({
+    images: [],
+    videos: [],
+    main_image_id: props.existingImages.find(image => image.is_primary)?.id ?? null,
+    main_image_index: null,
+    remove_image_ids: [],
+    remove_video_ids: [],
+})
 
 const imageFiles = computed(() => Array.isArray(props.form.images) ? props.form.images : [])
 const videoFiles = computed(() => Array.isArray(props.form.videos) ? props.form.videos : [])
 
-const existingImageCount = computed(() => props.existingImages.length)
-const totalImageCount = computed(() => existingImageCount.value + imageFiles.value.length)
-const totalVideoCount = computed(() => props.existingVideos.length + videoFiles.value.length)
+const visibleExistingImages = computed(() =>
+    props.existingImages.filter(image => !removedImageIds.value.includes(image.id))
+)
+const visibleExistingVideos = computed(() =>
+    props.existingVideos.filter(video => !removedVideoIds.value.includes(video.id))
+)
+const totalImageCount = computed(() => visibleExistingImages.value.length + form.images.length)
+const totalVideoCount = computed(() => visibleExistingVideos.value.length + form.videos.length)
+const isSaving = computed(() => form.processing)
 
 function formatBytes(bytes) {
     if (!Number.isFinite(bytes) || bytes < 0) return '0 B'
@@ -62,11 +82,15 @@ function makePreview(file) {
     }
 }
 
-function addImages(event) {
-    const selected = Array.from(event.target.files || [])
-    imageErrors.value = []
+function revokePreview(preview) {
+    if (preview?.url) URL.revokeObjectURL(preview.url)
+}
 
+function addImages(event) {
+    imageErrors.value = []
+    const selected = Array.from(event.target.files || [])
     const accepted = []
+
     for (const file of selected) {
         if (!['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type)) {
             imageErrors.value.push(`${file.name}: format harus JPG, PNG, WebP, atau GIF.`)
@@ -83,18 +107,17 @@ function addImages(event) {
         accepted.push(file)
     }
 
-    props.form.images = [...imageFiles.value, ...accepted]
+    form.images = [...form.images, ...accepted]
     imagePreviews.value = [...imagePreviews.value, ...accepted.map(makePreview)]
 
-    // Reset so the same file can be selected again after removal.
     if (imageInput.value) imageInput.value.value = ''
 }
 
 function addVideos(event) {
-    const selected = Array.from(event.target.files || [])
     videoErrors.value = []
-
+    const selected = Array.from(event.target.files || [])
     const accepted = []
+
     for (const file of selected) {
         if (!['video/mp4', 'video/webm', 'video/quicktime'].includes(file.type)) {
             videoErrors.value.push(`${file.name}: format harus MP4, WebM, atau MOV.`)
@@ -111,84 +134,129 @@ function addVideos(event) {
         accepted.push(file)
     }
 
-    props.form.videos = [...videoFiles.value, ...accepted]
+    form.videos = [...form.videos, ...accepted]
     videoPreviews.value = [...videoPreviews.value, ...accepted.map(makePreview)]
 
     if (videoInput.value) videoInput.value.value = ''
 }
 
-function removeImage(index) {
-    const preview = imagePreviews.value[index]
-    if (preview?.url) URL.revokeObjectURL(preview.url)
-
+function removeNewImage(index) {
+    revokePreview(imagePreviews.value[index])
     imagePreviews.value.splice(index, 1)
-    props.form.images = imageFiles.value.filter((_, fileIndex) => fileIndex !== index)
+    form.images = form.images.filter((_, fileIndex) => fileIndex !== index)
 
-    if (mainImageIndex.value === index) {
-        mainImageIndex.value = 0
-    } else if (mainImageIndex.value > index) {
-        mainImageIndex.value -= 1
+    if (form.main_image_index === index) {
+        form.main_image_index = null
+        form.main_image_id = visibleExistingImages.value.find(image => image.is_primary)?.id ?? null
+    } else if (form.main_image_index > index) {
+        form.main_image_index -= 1
     }
 }
 
-function removeVideo(index) {
-    const preview = videoPreviews.value[index]
-    if (preview?.url) URL.revokeObjectURL(preview.url)
+function removeExistingImage(image) {
+    if (image.id != null && !removedImageIds.value.includes(image.id)) {
+        removedImageIds.value.push(image.id)
+        form.remove_image_ids = [...removedImageIds.value]
+    }
 
+    if (form.main_image_id === image.id) {
+        form.main_image_id = visibleExistingImages.value.find(item => item.id !== image.id)?.id ?? null
+    }
+}
+
+function removeNewVideo(index) {
+    revokePreview(videoPreviews.value[index])
     videoPreviews.value.splice(index, 1)
-    props.form.videos = videoFiles.value.filter((_, fileIndex) => fileIndex !== index)
+    form.videos = form.videos.filter((_, fileIndex) => fileIndex !== index)
+}
+
+function removeExistingVideo(video) {
+    if (video.id != null && !removedVideoIds.value.includes(video.id)) {
+        removedVideoIds.value.push(video.id)
+        form.remove_video_ids = [...removedVideoIds.value]
+    }
 }
 
 function moveImage(index, direction) {
     const target = index + direction
-    if (target < 0 || target >= imageFiles.value.length) return
+    if (target < 0 || target >= form.images.length) return
 
-    const files = [...imageFiles.value]
+    const files = [...form.images]
     const previews = [...imagePreviews.value]
         ;[files[index], files[target]] = [files[target], files[index]]
         ;[previews[index], previews[target]] = [previews[target], previews[index]]
 
-    props.form.images = files
+    form.images = files
     imagePreviews.value = previews
 
-    if (mainImageIndex.value === index) mainImageIndex.value = target
-    else if (mainImageIndex.value === target) mainImageIndex.value = index
+    if (form.main_image_index === index) form.main_image_index = target
+    else if (form.main_image_index === target) form.main_image_index = index
 }
 
-function setMainImage(index) {
-    mainImageIndex.value = index
-    // The backend can use this index to mark the primary image.
-    props.form.main_image_index = index
+function setExistingMainImage(image) {
+    form.main_image_id = image.id
+    form.main_image_index = null
 }
 
-watch(mainImageIndex, (index) => {
-    props.form.main_image_index = index
-}, { immediate: true })
+function setNewMainImage(index) {
+    form.main_image_id = null
+    form.main_image_index = index
+}
+
+function submit() {
+    form.remove_image_ids = [...removedImageIds.value]
+    form.remove_video_ids = [...removedVideoIds.value]
+
+    form.transform(data => ({
+        ...data,
+        _method: 'put',
+    })).post(route('admin.products.media.update', props.product.id), {
+        forceFormData: true,
+        preserveScroll: true,
+        onSuccess: () => {
+            imagePreviews.value.forEach(revokePreview)
+            videoPreviews.value.forEach(revokePreview)
+            imagePreviews.value = []
+            videoPreviews.value = []
+            removedImageIds.value = []
+            removedVideoIds.value = []
+            form.reset()
+            emit('saved')
+        },
+    })
+}
+
+watch(
+    () => props.existingImages,
+    images => {
+        if (!form.isDirty) {
+            form.main_image_id = images.find(image => image.is_primary)?.id ?? null
+        }
+    },
+    { deep: true }
+)
 
 onBeforeUnmount(() => {
-    imagePreviews.value.forEach((preview) => URL.revokeObjectURL(preview.url))
-    videoPreviews.value.forEach((preview) => URL.revokeObjectURL(preview.url))
+    imagePreviews.value.forEach(revokePreview)
+    videoPreviews.value.forEach(revokePreview)
 })
 </script>
 
 <template>
-    <div class="space-y-8">
+    <form class="space-y-8" @submit.prevent="submit">
         <!-- Images -->
         <section class="space-y-4">
             <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h3 class="text-base font-semibold text-gray-900">Foto Produk</h3>
                     <p class="mt-1 text-sm text-gray-500">
-                        Unggah foto produk. Foto utama akan menjadi gambar representatif produk.
+                        Unggah foto produk dan tentukan foto utama yang mewakili produk.
                     </p>
                 </div>
-                <span class="text-sm text-gray-500">
-                    {{ totalImageCount }} / {{ maxImages }} gambar
-                </span>
+                <span class="text-sm text-gray-500">{{ totalImageCount }} / {{ maxImages }} gambar</span>
             </div>
 
-            <div
-                class="rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 p-6 text-center transition hover:border-indigo-400">
+            <div class="rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 p-6 text-center">
                 <input ref="imageInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple
                     class="hidden" @change="addImages" />
                 <div
@@ -203,8 +271,8 @@ onBeforeUnmount(() => {
                 <p class="mt-1 text-xs text-gray-500">JPG, PNG, WebP, GIF · Maksimal {{ maxImageSizeMb }} MB per file
                 </p>
                 <button type="button"
-                    class="mt-4 inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
-                    :disabled="totalImageCount >= maxImages" @click="imageInput?.click()">
+                    class="mt-4 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    :disabled="totalImageCount >= maxImages || isSaving" @click="imageInput?.click()">
                     Pilih Foto
                 </button>
             </div>
@@ -212,25 +280,35 @@ onBeforeUnmount(() => {
             <ul v-if="imageErrors.length" class="space-y-1 rounded-lg bg-red-50 p-3 text-sm text-red-700">
                 <li v-for="(error, index) in imageErrors" :key="index">{{ error }}</li>
             </ul>
+            <p v-if="form.errors.images" class="text-sm text-red-600">{{ form.errors.images }}</p>
 
-            <div v-if="existingImages.length || imagePreviews.length"
+            <div v-if="totalImageCount || imagePreviews.length"
                 class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-                <article v-for="(image, index) in existingImages" :key="`existing-image-${image.id ?? index}`"
+                <article v-for="(image, index) in visibleExistingImages" :key="`existing-image-${image.id ?? index}`"
                     class="overflow-hidden rounded-xl border border-gray-200 bg-white">
                     <div class="relative aspect-square bg-gray-100">
                         <img :src="image.url || image.image_url || image.image_path"
                             :alt="image.alt || image.name || `Foto produk ${index + 1}`"
                             class="h-full w-full object-cover" />
-                        <span v-if="image.is_primary"
-                            class="absolute left-2 top-2 rounded-full bg-indigo-600 px-2 py-1 text-xs font-semibold text-white">
-                            Foto utama
-                        </span>
+                        <span v-if="form.main_image_id === image.id"
+                            class="absolute left-2 top-2 rounded-full bg-indigo-600 px-2 py-1 text-xs font-semibold text-white">Foto
+                            utama</span>
+                        <button type="button" :disabled="isSaving"
+                            class="absolute right-2 top-2 rounded-full bg-black/70 p-1.5 text-white hover:bg-red-600"
+                            :aria-label="`Hapus foto tersimpan ${index + 1}`" @click="removeExistingImage(image)">
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 6 6 18M6 6l12 12" />
+                            </svg>
+                        </button>
                     </div>
-                    <div class="p-3">
-                        <p class="truncate text-sm font-medium text-gray-800">
-                            {{ image.name || `Foto tersimpan ${index + 1}` }}
-                        </p>
-                        <p class="mt-1 text-xs text-gray-500">Foto yang sudah tersimpan</p>
+                    <div class="space-y-2 p-3">
+                        <p class="truncate text-sm font-medium text-gray-800">{{ image.name || `Foto tersimpan ${index +
+                            1}` }}</p>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs text-gray-500">Foto tersimpan</span>
+                            <button type="button" class="text-xs font-medium text-indigo-600 hover:text-indigo-800"
+                                :disabled="isSaving" @click="setExistingMainImage(image)">Jadikan utama</button>
+                        </div>
                     </div>
                 </article>
 
@@ -238,13 +316,12 @@ onBeforeUnmount(() => {
                     class="overflow-hidden rounded-xl border border-gray-200 bg-white">
                     <div class="relative aspect-square bg-gray-100">
                         <img :src="preview.url" :alt="preview.name" class="h-full w-full object-cover" />
-                        <span v-if="mainImageIndex === index"
-                            class="absolute left-2 top-2 rounded-full bg-indigo-600 px-2 py-1 text-xs font-semibold text-white">
-                            Foto utama
-                        </span>
-                        <button type="button"
+                        <span v-if="form.main_image_index === index"
+                            class="absolute left-2 top-2 rounded-full bg-indigo-600 px-2 py-1 text-xs font-semibold text-white">Foto
+                            utama</span>
+                        <button type="button" :disabled="isSaving"
                             class="absolute right-2 top-2 rounded-full bg-black/70 p-1.5 text-white hover:bg-red-600"
-                            :aria-label="`Hapus ${preview.name}`" @click="removeImage(index)">
+                            :aria-label="`Hapus ${preview.name}`" @click="removeNewImage(index)">
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M18 6 6 18M6 6l12 12" />
                             </svg>
@@ -256,23 +333,24 @@ onBeforeUnmount(() => {
                         <p class="text-xs text-gray-500">{{ preview.size }}</p>
                         <div class="flex items-center justify-between gap-2">
                             <button type="button" class="text-xs font-medium text-indigo-600 hover:text-indigo-800"
-                                @click="setMainImage(index)">
-                                Jadikan utama
-                            </button>
+                                :disabled="isSaving" @click="setNewMainImage(index)">Jadikan utama</button>
                             <div class="flex gap-1">
                                 <button type="button"
                                     class="rounded border px-2 py-1 text-xs text-gray-600 disabled:opacity-30"
-                                    :disabled="index === 0" aria-label="Geser foto ke kiri"
+                                    :disabled="index === 0 || isSaving" aria-label="Geser foto ke kiri"
                                     @click="moveImage(index, -1)">←</button>
                                 <button type="button"
                                     class="rounded border px-2 py-1 text-xs text-gray-600 disabled:opacity-30"
-                                    :disabled="index === imagePreviews.length - 1" aria-label="Geser foto ke kanan"
-                                    @click="moveImage(index, 1)">→</button>
+                                    :disabled="index === imagePreviews.length - 1 || isSaving"
+                                    aria-label="Geser foto ke kanan" @click="moveImage(index, 1)">→</button>
                             </div>
                         </div>
                     </div>
                 </article>
             </div>
+            <p v-if="form.errors.main_image_id || form.errors.main_image_index" class="text-sm text-red-600">
+                {{ form.errors.main_image_id || form.errors.main_image_index }}
+            </p>
         </section>
 
         <div class="border-t border-gray-200"></div>
@@ -282,9 +360,7 @@ onBeforeUnmount(() => {
             <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h3 class="text-base font-semibold text-gray-900">Video Produk (Opsional)</h3>
-                    <p class="mt-1 text-sm text-gray-500">
-                        Tambahkan video demonstrasi atau ulasan singkat produk.
-                    </p>
+                    <p class="mt-1 text-sm text-gray-500">Tambahkan video demonstrasi atau ulasan singkat produk.</p>
                 </div>
                 <span class="text-sm text-gray-500">{{ totalVideoCount }} / {{ maxVideos }} video</span>
             </div>
@@ -302,8 +378,8 @@ onBeforeUnmount(() => {
                 <p class="mt-3 text-sm font-medium text-gray-800">Pilih video produk</p>
                 <p class="mt-1 text-xs text-gray-500">MP4, WebM, MOV · Maksimal {{ maxVideoSizeMb }} MB per file</p>
                 <button type="button"
-                    class="mt-4 inline-flex items-center rounded-lg bg-gray-800 px-4 py-2 text-sm font-medium text-white hover:bg-gray-900 disabled:cursor-not-allowed disabled:opacity-50"
-                    :disabled="totalVideoCount >= maxVideos" @click="videoInput?.click()">
+                    class="mt-4 rounded-lg bg-gray-800 px-4 py-2 text-sm font-medium text-white hover:bg-gray-900 disabled:cursor-not-allowed disabled:opacity-50"
+                    :disabled="totalVideoCount >= maxVideos || isSaving" @click="videoInput?.click()">
                     Pilih Video
                 </button>
             </div>
@@ -311,8 +387,26 @@ onBeforeUnmount(() => {
             <ul v-if="videoErrors.length" class="space-y-1 rounded-lg bg-red-50 p-3 text-sm text-red-700">
                 <li v-for="(error, index) in videoErrors" :key="index">{{ error }}</li>
             </ul>
+            <p v-if="form.errors.videos" class="text-sm text-red-600">{{ form.errors.videos }}</p>
 
-            <div v-if="videoPreviews.length" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div v-if="totalVideoCount" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <article v-for="(video, index) in visibleExistingVideos" :key="`existing-video-${video.id ?? index}`"
+                    class="overflow-hidden rounded-xl border border-gray-200 bg-white">
+                    <video v-if="video.url || video.video_url || video.video_path"
+                        :src="video.url || video.video_url || video.video_path" controls preload="metadata"
+                        class="aspect-video w-full bg-black"></video>
+                    <div class="flex items-start justify-between gap-3 p-3">
+                        <div class="min-w-0">
+                            <p class="truncate text-sm font-medium text-gray-800">{{ video.name || `Video tersimpan
+                                ${index + 1}` }}</p>
+                            <p class="mt-1 text-xs text-gray-500">Video tersimpan</p>
+                        </div>
+                        <button type="button" :disabled="isSaving"
+                            class="shrink-0 rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50"
+                            @click="removeExistingVideo(video)">Hapus</button>
+                    </div>
+                </article>
+
                 <article v-for="(preview, index) in videoPreviews" :key="`${preview.name}-${index}`"
                     class="overflow-hidden rounded-xl border border-gray-200 bg-white">
                     <video :src="preview.url" controls preload="metadata" class="aspect-video w-full bg-black"></video>
@@ -322,19 +416,35 @@ onBeforeUnmount(() => {
                                 }}</p>
                             <p class="mt-1 text-xs text-gray-500">{{ preview.size }}</p>
                         </div>
-                        <button type="button"
+                        <button type="button" :disabled="isSaving"
                             class="shrink-0 rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50"
-                            @click="removeVideo(index)">
-                            Hapus
-                        </button>
+                            @click="removeNewVideo(index)">Hapus</button>
                     </div>
                 </article>
             </div>
         </section>
 
-        <p class="text-xs leading-relaxed text-gray-500">
-            Catatan: validasi di browser hanya membantu pengguna. Validasi tipe dan ukuran file tetap wajib dilakukan di
-            Laravel.
-        </p>
-    </div>
+        <div class="border-t border-gray-200 pt-5">
+            <p class="mb-4 text-xs leading-relaxed text-gray-500">
+                Validasi browser hanya membantu pengguna. Validasi tipe, ukuran, dan jumlah file tetap wajib dilakukan
+                di Laravel.
+            </p>
+            <div class="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <p v-if="form.hasErrors" class="text-sm text-red-600">
+                    Periksa kembali file atau data media yang belum valid.
+                </p>
+                <span v-else class="text-sm text-gray-500">
+                    Perubahan media belum disimpan sampai tombol ditekan.
+                </span>
+                <button type="submit" :disabled="isSaving"
+                    class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60">
+                    <svg v-if="isSaving" class="mr-2 h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+                    </svg>
+                    {{ isSaving ? 'Menyimpan...' : 'Simpan Media' }}
+                </button>
+            </div>
+        </div>
+    </form>
 </template>

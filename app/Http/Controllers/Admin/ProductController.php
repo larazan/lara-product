@@ -6,9 +6,11 @@ use App\Models\Attribute;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\CategoryAttribute;
+use App\Models\CategoryLabel;
 use App\Models\Company;
 use App\Models\Country;
 use App\Models\Product;
+use App\Models\Ingredient;
 use App\Models\ProductAffiliate;
 use App\Models\ProductAttributeValue;
 use App\Models\ProductFaq;
@@ -138,8 +140,10 @@ class ProductController extends Controller
             'affiliates',
             'faqs',
             'usageInstructions',
+            'productIngredients.ingredient',
             'nutrition',
             'safetyInstructions',
+            'labels.group',
             'formSteps',
         ]);
 
@@ -154,18 +158,87 @@ class ProductController extends Controller
                 'parent_id' => $category->parent_id,
             ]);
 
+        $ingredients = Ingredient::query()
+            // ->where('is_active', true)
+            ->orderBy('name')
+            ->get(['id', 'name', 'inci_name']);
+
+        $productIngredients = $product->productIngredients;
+
         $attributes = $this->getProductAttributes(
             $product->category_id,
             $locale
         );
 
+        /*
+    |--------------------------------------------------------------------------
+    | Product Labels
+    |--------------------------------------------------------------------------
+    */
+
+        $categoryLabels = CategoryLabel::query()
+            ->with(['label.group'])
+            ->where('category_id', $product->category_id)
+            ->where('is_active', true)
+            ->whereHas('label', function ($query) {
+                $query->where('is_active', true);
+            })
+            ->orderBy('sort_order')
+            ->get();
+
+        $productLabels = $product->labels()
+            ->get()
+            ->keyBy('id');
+
+        $labels = $categoryLabels->map(function ($categoryLabel) use ($productLabels) {
+            $label = $categoryLabel->label;
+            $existing = $productLabels->get($label->id);
+
+            return [
+                'label_id' => $label->id,
+                'name' => $label->getTranslations('name'),
+                'slug' => $label->slug,
+                'icon' => $label->icon,
+                'label_type' => $label->label_type,
+                'severity' => $label->severity,
+
+                'group' => $label->group
+                    ? $label->group->getTranslations('name')
+                    : null,
+
+                'is_required' => $categoryLabel->is_required,
+
+                'selected' => $categoryLabel->is_required
+                    || (bool) $existing,
+
+                'is_reviewed' => (bool) $existing,
+
+                'is_present' => $existing
+                    ? (bool) $existing->pivot->is_present
+                    : false,
+
+                'value' => $existing?->pivot->value ?? '',
+                'notes' => $existing?->pivot->notes ?? '',
+                'source' => $existing?->pivot->source ?? '',
+
+                'is_verified' => $existing
+                    ? (bool) $existing->pivot->is_verified
+                    : false,
+            ];
+        })->values();
+
         return Inertia::render('Admin/Product/Edit', [
             'product' => $product,
             'categories' => $categories,
+            // Product Labels
+            'categoryLabels' => $labels,
             'parentOption' => Category::orderBy('name')->get(),
             'brands' => Brand::where('is_active', true)->orderBy('name')->get(),
             'companies' => Company::where('is_active', true)->orderBy('name')->get(),
             'countries' => Country::where('is_active', true)->orderBy('name')->get(),
+
+            'ingredients' => $ingredients,
+            'productIngredients' => $productIngredients,
 
             'attributes' => $attributes,
             'variantAttributes' => $this->getVariantAttributes(
@@ -1191,4 +1264,7 @@ class ProductController extends Controller
             ->route('admin.products.index')
             ->with('success', 'Produk berhasil dipublikasikan.');
     }
+
+    // Ingredients
+    public function storeIngredient(Request $request, Product $product) {}
 }

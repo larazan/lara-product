@@ -7,14 +7,15 @@ import ImageUploadMod from '../../Components/ImageUploadMod.vue';
 import MyEditor from '../../Components/MyEditor.vue';
 
 const props = defineProps({
-    form: {
-        type: Object,
-        required: true,
-    },
-    // product: {
+    // formBasic: {
     //     type: Object,
     //     required: true,
     // },
+    product: {
+        type: Object,
+        required: true,
+        default: () => [],
+    },
     categories: {
         type: Array,
         default: () => [],
@@ -38,23 +39,8 @@ const props = defineProps({
     },
 })
 
+const emit = defineEmits(['saved'])
 const page = usePage()
-
-// const form = useForm({
-//     name: props.product.name ?? '',
-//     slug: props.product.slug ?? '',
-//     category_id: props.product.category_id ?? null,
-//     brand_id: props.product.brand_id ?? null,
-//     company_id: props.product.company_id ?? null,
-//     country_id: props.product.country_id ?? null,
-//     model_number: props.product.model_number ?? '',
-//     description: props.product.description ?? '',
-//     year: props.product.year ?? null,
-//     meta_title: props.product.meta_title ?? '',
-//     meta_description: props.product.meta_description ?? '',
-//     metadata: props.product.metadata ?? null,
-//     is_featured: props.product.is_featured ?? false,
-// })
 
 // Helper untuk label bahasa
 const localeLabels = {
@@ -75,7 +61,6 @@ const localeTabs = computed(() => {
 
 // Tab & Locale aktif yang disatukan
 const activeTab = ref(page.props.locale || localeTabs.value[0]?.id || 'en');
-
 
 // Mendukung nama biasa maupun nama JSON hasil Laravel.
 function localizedName(value) {
@@ -106,17 +91,33 @@ function localizedName(value) {
     return String(value)
 }
 
+// Form dimiliki komponen ini dan diinisialisasi dari product yang dikirim EditTwo.
+const form = useForm({
+    name: props.product.name ?? '',
+    slug: props.product.slug ?? '',
+    category_id: props.product.category_id ?? null,
+    brand_id: props.product.brand_id ?? null,
+    company_id: props.product.company_id ?? null,
+    country_id: props.product.country_id ?? null,
+    model_number: props.product.model_number ?? '',
+    description: props.product.description ?? '',
+    year: props.product.year ?? null,
+    meta_title: props.product.meta_title ?? '',
+    meta_description: props.product.meta_description ?? '',
+    metadata: props.product.metadata ?? null,
+    is_featured: Boolean(props.product.is_featured),
+    is_active: props.product.is_active ?? true,
+})
+
 function optionName(item) {
     return localizedName(item.name)
 }
 
 // Membuat slug otomatis dari nama produk.
 // Slug yang sudah diedit manual tidak akan ditimpa.
-const slugManuallyEdited = { value: false }
 
 function makeSlug(value) {
-    return value
-        .toString()
+    return String(value ?? '')
         .normalize('NFKD')
         .replace(/[\u0300-\u036f]/g, '')
         .toLowerCase()
@@ -125,12 +126,12 @@ function makeSlug(value) {
         .replace(/^-+|-+$/g, '')
 }
 
+const slugManuallyEdited = ref(Boolean(props.product.slug))
+
 watch(
-    () => props.form.name,
+    () => form.name,
     (name) => {
-        if (!slugManuallyEdited.value) {
-            props.form.slug = makeSlug(name || '')
-        }
+        if (!slugManuallyEdited.value) form.slug = makeSlug(name)
     }
 )
 
@@ -140,7 +141,7 @@ function editSlug() {
 
 function resetSlug() {
     slugManuallyEdited.value = false
-    props.form.slug = makeSlug(props.form.name || '')
+    form.slug = makeSlug(form.name || '')
 }
 
 // Mendukung kategori parent-child.
@@ -288,22 +289,22 @@ const addBrand = () => {
 const addProduct = () => {
     form.post(route('admin.products.basic-info.store', props.product.id),
         {
+            forceFormData: true,
             preserveScroll: true,
             preserveState: true,
-        }, {
-        forceFormData: true,
-        onSuccess: (page) => {
-            Swal.fire({
-                toast: true,
-                icon: 'success',
-                position: 'top-end',
-                showConfirmButton: false,
-                title: page.props.flash.success
-            })
-            closeModal()
-            resetForm()
-        },
-    })
+            onSuccess: (page) => {
+                Swal.fire({
+                    toast: true,
+                    icon: 'success',
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    title: page.props.flash.success
+                })
+                closeModal()
+                resetForm()
+                emit('saved')
+            },
+        })
 }
 
 </script>

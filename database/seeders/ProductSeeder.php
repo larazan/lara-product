@@ -29,7 +29,7 @@ class ProductSeeder extends Seeder
 
         $products = [
             [
-                'category' => 2,
+                'category' => 3,
                 'brand' => 1,
                 'company' => 1,
                 'name' => 'iPhone 17 Pro Max',
@@ -47,7 +47,7 @@ class ProductSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'category' => 2,
+                'category' => 3,
                 'brand' => 2,
                 'company' => 2,
                 'name' => 'Samsung Galaxy S25 Ultra',
@@ -65,7 +65,7 @@ class ProductSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'category' => 2,
+                'category' => 3,
                 'brand' => 3,
                 'company' => 3,
                 'name' => 'Xiaomi 15 Ultra',
@@ -83,7 +83,7 @@ class ProductSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'category' => 2,
+                'category' => 3,
                 'brand' => 9,
                 'company' => 7,
                 'name' => 'Google Pixel 10 Pro',

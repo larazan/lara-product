@@ -65,7 +65,7 @@ watch(
   <div ref="dropdownRef" class="relative inline-block text-left">
     <!-- Trigger -->
     <button @click="open = !open"
-      class="flex items-center gap-1 rounded-md  px-1 md:px-3 py-1.5 mr-1 text-xs md:text-sm text-gray-800 font-semibold hover:bg-gray-100">
+      class="flex items-center gap-1 rounded-md  px-1 md:px-3 py-1.5 mr-1 text-xs md:text-sm text-white font-semibold">
       {{ currentLabel }}
       <svg xmlns="http://www.w3.org/2000/svg" :class="open ? 'rotate-180' : ''" class="size-3" fill="none"
         viewBox="0 0 24 24" stroke="currentColor">

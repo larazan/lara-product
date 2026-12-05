@@ -25,6 +25,10 @@ const steps = [
 const currentTitle = computed(() => steps[currentStep.value - 1])
 
 const props = defineProps({
+    // product: {
+    //     type: Object,
+    //     default: () => [],
+    // },
     categories: {
         type: Array,
         default: () => [],
@@ -170,7 +174,7 @@ function submit() {
                 </div>
 
                 <!-- Tahap 1: Informasi Dasar -->
-                <BasicInfoStep v-if="currentStep === 1" :form="form" :categories="categories"
+                <BasicInfoStep v-if="currentStep === 1" :form-basic="form" :categories="categories"
                     :parent-option="parentOption" :brands="brands" :companies="companies" :countries="countries"
                     :locales="locales" />
 
