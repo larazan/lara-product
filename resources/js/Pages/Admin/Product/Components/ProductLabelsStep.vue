@@ -117,10 +117,6 @@ const submit = () => {
                 </p>
             </div>
 
-            <Link :href="route('admin.products.edit', product.id)"
-                class="text-sm font-medium text-indigo-600 hover:text-indigo-700">
-                Back to Product
-            </Link>
         </div>
 
         <!-- Summary -->

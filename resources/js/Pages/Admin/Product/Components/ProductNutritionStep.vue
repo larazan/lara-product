@@ -98,6 +98,8 @@ function destroy() {
         onSuccess: () => emit('saved'),
     })
 }
+
+
 </script>
 
 <template>
@@ -111,13 +113,8 @@ function destroy() {
 
         <label class="block rounded-xl border border-gray-200 p-4">
             <span class="mb-1 block text-sm font-medium text-gray-700">Takaran saji</span>
-            <input
-                v-model="form.serving_size"
-                type="text"
-                maxlength="100"
-                placeholder="Contoh: 30 g, 1 sachet, 250 ml"
-                class="w-full rounded-lg border-gray-300 text-sm shadow-sm"
-            />
+            <input v-model="form.serving_size" type="text" maxlength="100" placeholder="Contoh: 30 g, 1 sachet, 250 ml"
+                class="w-full rounded-lg border-gray-300 text-sm shadow-sm" />
             <span v-if="form.errors.serving_size" class="mt-1 block text-xs text-red-600">
                 {{ form.errors.serving_size }}
             </span>
@@ -130,14 +127,8 @@ function destroy() {
                     <span class="mb-1 block text-sm font-medium text-gray-700">
                         {{ field.label }} <span class="font-normal text-gray-400">({{ field.unit }})</span>
                     </span>
-                    <input
-                        v-model="form[field.key]"
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        placeholder="0"
-                        class="w-full rounded-lg border-gray-300 text-sm shadow-sm"
-                    />
+                    <input v-model="form[field.key]" type="number" min="0" step="0.01" placeholder="0"
+                        class="w-full rounded-lg border-gray-300 text-sm shadow-sm" />
                     <span v-if="form.errors[field.key]" class="mt-1 block text-xs text-red-600">
                         {{ form.errors[field.key] }}
                     </span>
@@ -153,95 +144,62 @@ function destroy() {
                         Contoh: serat, kolesterol, vitamin, kalsium, zat besi.
                     </p>
                 </div>
-                <button
-                    type="button"
+                <button type="button"
                     class="rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium hover:bg-gray-50"
-                    @click="addNutrient"
-                >
+                    @click="addNutrient">
                     + Tambah nutrisi
                 </button>
             </div>
 
-            <div
-                v-for="(item, index) in form.additional_nutrients"
-                :key="index"
-                class="grid grid-cols-1 items-end gap-3 rounded-xl border border-gray-200 p-4 sm:grid-cols-[2fr_1fr_1fr_auto]"
-            >
+            <div v-for="(item, index) in form.additional_nutrients" :key="index"
+                class="grid grid-cols-1 items-end gap-3 rounded-xl border border-gray-200 p-4 sm:grid-cols-[2fr_1fr_1fr_auto]">
                 <label class="block">
                     <span class="mb-1 block text-sm font-medium text-gray-700">Nama nutrisi</span>
-                    <input
-                        v-model="item.name"
-                        type="text"
-                        maxlength="150"
-                        placeholder="Contoh: Serat"
-                        class="w-full rounded-lg border-gray-300 text-sm shadow-sm"
-                    />
-                    <span
-                        v-if="form.errors[`additional_nutrients.${index}.name`]"
-                        class="mt-1 block text-xs text-red-600"
-                    >
+                    <input v-model="item.name" type="text" maxlength="150" placeholder="Contoh: Serat"
+                        class="w-full rounded-lg border-gray-300 text-sm shadow-sm" />
+                    <span v-if="form.errors[`additional_nutrients.${index}.name`]"
+                        class="mt-1 block text-xs text-red-600">
                         {{ form.errors[`additional_nutrients.${index}.name`] }}
                     </span>
                 </label>
 
                 <label class="block">
                     <span class="mb-1 block text-sm font-medium text-gray-700">Nilai</span>
-                    <input
-                        v-model="item.value"
-                        type="text"
-                        maxlength="100"
-                        placeholder="Contoh: 3"
-                        class="w-full rounded-lg border-gray-300 text-sm shadow-sm"
-                    />
+                    <input v-model="item.value" type="text" maxlength="100" placeholder="Contoh: 3"
+                        class="w-full rounded-lg border-gray-300 text-sm shadow-sm" />
                 </label>
 
                 <label class="block">
                     <span class="mb-1 block text-sm font-medium text-gray-700">Satuan</span>
-                    <input
-                        v-model="item.unit"
-                        type="text"
-                        maxlength="50"
-                        placeholder="g, mg, %"
-                        class="w-full rounded-lg border-gray-300 text-sm shadow-sm"
-                    />
+                    <input v-model="item.unit" type="text" maxlength="50" placeholder="g, mg, %"
+                        class="w-full rounded-lg border-gray-300 text-sm shadow-sm" />
                 </label>
 
-                <button
-                    type="button"
+                <button type="button"
                     class="rounded-lg border border-red-200 px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50"
-                    @click="removeNutrient(index)"
-                >
+                    @click="removeNutrient(index)">
                     Hapus
                 </button>
             </div>
 
-            <p
-                v-if="!form.additional_nutrients.length"
-                class="rounded-xl border border-dashed border-gray-300 px-4 py-6 text-center text-sm text-gray-500"
-            >
+            <p v-if="!form.additional_nutrients.length"
+                class="rounded-xl border border-dashed border-gray-300 px-4 py-6 text-center text-sm text-gray-500">
                 Belum ada nutrisi tambahan.
             </p>
         </section>
 
         <div class="flex flex-col gap-3 border-t border-gray-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
-            <button
-                v-if="hasNutrition"
-                type="button"
-                :disabled="form.processing"
+            <button v-if="hasNutrition" type="button" :disabled="form.processing"
                 class="rounded-lg border border-red-200 px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 disabled:opacity-50"
-                @click="destroy"
-            >
+                @click="destroy">
                 Hapus nutrisi
             </button>
             <span v-else class="text-xs text-gray-500">
                 Informasi nutrisi bersifat opsional.
             </span>
 
-            <button
-                type="submit"
-                :disabled="form.processing"
-                class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
-            >
+            <button type="submit" :disabled="form.processing"
+                class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60">
                 {{ form.processing ? 'Menyimpan...' : 'Simpan Nutrisi' }}
             </button>
         </div>

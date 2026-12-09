@@ -299,31 +299,14 @@ const deleteSelected = () => {
                     <!-- <pre>{{ props.groups }}</pre> -->
 
                     <!-- end breadcrumb -->
-                    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">All Label groups</h1>
+                    <h1 class="text-2xl font-bold text-gray-900 sm:text-2xl dark:text-white">All Label groups</h1>
                 </div>
-                <div class="sm:flex">
+                <div class="flex">
                     <div
-                        class="items-center hidden mb-3 sm:flex sm:divide-x sm:divide-gray-100 sm:mb-0 dark:divide-gray-700">
-                        <div class="lg:pr-3">
-                            <label for="groups-search" class="sr-only">Search</label>
-                            <div class="relative mt-1 lg:w-64 xl:w-96">
-                                <input v-model="search" type="text" name="email" id="groups-search"
-                                    class="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    placeholder="Search for groups">
-                            </div>
-                        </div>
+                        class="w-2/6 items-center hidden2 mb-3 sm:flex sm:divide-x sm:divide-gray-100 sm:mb-0 dark:divide-gray-700">
                         <div class="flex pl-0 mt-3 space-x-1 sm:pl-2 sm:mt-0">
-                            <a href="#"
-                                class="inline-flex justify-center p-1 text-gray-500 rounded cursor-pointer hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
-                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path fill-rule="evenodd"
-                                        d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z"
-                                        clip-rule="evenodd"></path>
-                                </svg>
-                            </a>
-                            <button @click="deleteSelected" :disabled="!selected.length"
-                                class="inline-flex justify-center p-1 text-gray-500 rounded cursor-pointer hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
+                            <button v-if="selected.length" @click="deleteSelected" :disabled="!selected.length"
+                                class="inline-flex justify-center p-1 text-red-500 rounded cursor-pointer hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
                                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <path fill-rule="evenodd"
@@ -331,27 +314,9 @@ const deleteSelected = () => {
                                         clip-rule="evenodd"></path>
                                 </svg>
                             </button>
-                            <a href="#"
-                                class="inline-flex justify-center p-1 text-gray-500 rounded cursor-pointer hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
-                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path fill-rule="evenodd"
-                                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
-                                        clip-rule="evenodd"></path>
-                                </svg>
-                            </a>
-                            <a href="#"
-                                class="inline-flex justify-center p-1 text-gray-500 rounded cursor-pointer hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
-                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path
-                                        d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z">
-                                    </path>
-                                </svg>
-                            </a>
                         </div>
                     </div>
-                    <div class="flex items-center ml-auto space-x-2 sm:space-x-3">
+                    <div class="w-4/6 flex items-center justify-end ml-auto space-x-2 sm:space-x-3">
                         <button @click="openAddModal" type="button"
                             class="inline-flex items-center justify-center w-1/2 px-3 py-2 text-sm font-medium text-center text-white rounded-lg bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 sm:w-auto dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
                             <svg class="w-5 h-5 mr-2 -ml-1" fill="currentColor" viewBox="0 0 20 20"
@@ -362,18 +327,28 @@ const deleteSelected = () => {
                             </svg>
                             Add Group
                         </button>
-                        <a href="#"
+                        <Link :href="route('home')"
                             class="inline-flex items-center justify-center w-1/2 px-3 py-2 text-sm font-medium text-center text-gray-900 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 focus:ring-4 focus:ring-primary-300 sm:w-auto dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700 dark:focus:ring-gray-700">
-                            <svg class="w-5 h-5 mr-2 -ml-1" fill="currentColor" viewBox="0 0 20 20"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path fill-rule="evenodd"
-                                    d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z"
-                                    clip-rule="evenodd"></path>
-                            </svg>
-                            Export
-                        </a>
+                        <svg class="w-5 h-5 mr-2 -ml-1" fill="currentColor" viewBox="0 0 20 20"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd"
+                                d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z"
+                                clip-rule="evenodd"></path>
+                        </svg>
+                        Export
+                        </Link>
                     </div>
                 </div>
+                <div class="mt-2">
+                    <label for="search-form" class="sr-only">Search</label>
+                    <div class="relative mt-1 lg:w-64 xl:w-96">
+                        <input v-model="search" type="text" name="search" id="search-form"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 placeholder:text-gray-500 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                            placeholder="Search...">
+                    </div>
+                </div>
+
+
             </div>
         </div>
         <div class="flex flex-col">
@@ -510,8 +485,8 @@ const deleteSelected = () => {
                     </div>
                     <!-- Modal body -->
                     <form @submit.prevent="updateGroup">
-                        <div class="p-6 space-y-6">
-                            <div class="grid grid-cols-6 gap-6">
+                        <div class="p-6 space-y-4">
+                            <div class="grid grid-cols-6 gap-4">
 
                                 <!-- TABs -->
                                 <div class="col-span-6 p-0 flex w-full">
@@ -524,13 +499,13 @@ const deleteSelected = () => {
                                                 ? 'bg-gray-700 text-white shadow-md'
                                                 : 'text-gray-600 hover:bg-indigo-200'">
                                             <span class="whitespace-nowrap tracking-tighter text-[12px]">{{ tab.label
-                                            }}</span>
+                                                }}</span>
                                         </button>
                                     </div>
                                 </div>
 
                                 <!-- FORM SECTIONS (Dinamis menggunakan localeTabs) -->
-                                <div class="col-span-6 space-y-4 w-full">
+                                <div class="col-span-6 gap-4 w-full">
                                     <section v-for="tab in localeTabs" :key="tab.id" v-show="activeTab === tab.id"
                                         class="grid grid-cols-6 gap-6">
 
@@ -629,8 +604,8 @@ const deleteSelected = () => {
                     </div>
                     <!-- Modal body -->
                     <form @submit.prevent="addGroup">
-                        <div class="p-6 space-y-6">
-                            <div class="grid grid-cols-6 md:gap-6 gap-3">
+                        <div class="p-6 space-y-4">
+                            <div class="grid grid-cols-6 gap-4">
 
                                 <!-- TABs -->
                                 <div class="col-span-6 p-0 flex w-full">
@@ -643,13 +618,13 @@ const deleteSelected = () => {
                                                 ? 'bg-gray-700 text-white shadow-md'
                                                 : 'text-gray-600 hover:bg-indigo-200'">
                                             <span class="whitespace-nowrap tracking-tighter text-[12px]">{{ tab.label
-                                            }}</span>
+                                                }}</span>
                                         </button>
                                     </div>
                                 </div>
 
                                 <!-- FORM SECTIONS (Dinamis menggunakan localeTabs) -->
-                                <div class="col-span-6 space-y-4 w-full">
+                                <div class="col-span-6 gap-4 w-full">
                                     <section v-for="tab in localeTabs" :key="tab.id" v-show="activeTab === tab.id"
                                         class="grid grid-cols-6 md:gap-6 gap-3">
 

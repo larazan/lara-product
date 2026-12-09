@@ -6,7 +6,6 @@ const props = defineProps({
     product: { type: Object, required: true },
     maxFaqs: { type: Number, default: 20 },
     maxInstructions: { type: Number, default: 20 },
-    maxNutritionItems: { type: Number, default: 50 },
     maxSafetyInstructions: { type: Number, default: 20 },
 })
 
@@ -23,8 +22,6 @@ const form = useForm({
     affiliates: normalizeItems(relation('affiliates', 'affiliates')),
     faqs: normalizeItems(relation('faqs', 'faqs')),
     instructions: normalizeItems(relation('usageInstructions', 'usage_instructions')),
-    ingredient: normalizeItems(relation('ingredient', 'ingredient')),
-    nutrition: normalizeItems(relation('nutrition', 'nutrition')),
     safety_instructions: normalizeItems(relation('safetyInstructions', 'safety_instructions')),
 })
 
@@ -35,8 +32,6 @@ function syncFromProduct() {
         affiliates: normalizeItems(relation('affiliates', 'affiliates')),
         faqs: normalizeItems(relation('faqs', 'faqs')),
         instructions: normalizeItems(relation('usageInstructions', 'usage_instructions')),
-        ingredient: normalizeItems(relation('ingredient', 'ingredient')),
-        nutrition: normalizeItems(relation('nutrition', 'nutrition')),
         safety_instructions: normalizeItems(relation('safetyInstructions', 'safety_instructions')),
     }
 
@@ -55,16 +50,12 @@ watch(() => props.product, syncFromProduct, { deep: true })
 const affiliates = computed(() => form.affiliates)
 const faqs = computed(() => form.faqs)
 const instructions = computed(() => form.instructions)
-const ingredient = computed(() => form.ingredient)
-const nutrition = computed(() => form.nutrition)
 const safetyInstructions = computed(() => form.safety_instructions)
 
 const tabs = computed(() => [
     { id: 'affiliates', label: 'Affiliate', count: affiliates.value.length },
     { id: 'faqs', label: 'Faqs', count: faqs.value.length },
     { id: 'instructions', label: 'Petunjuk', count: instructions.value.length },
-    { id: 'ingredient', label: 'Komposisi', count: ingredient.value.length },
-    { id: 'nutrition', label: 'Nutrisi', count: nutrition.value.length },
     { id: 'safety', label: 'Keselamatan', count: safetyInstructions.value.length },
 ])
 
@@ -77,7 +68,6 @@ function getLimit(field) {
     return {
         faqs: props.maxFaqs,
         instructions: props.maxInstructions,
-        nutrition: props.maxNutritionItems,
         safety_instructions: props.maxSafetyInstructions,
         affiliates: 50,
     }[field] ?? 50
@@ -104,10 +94,6 @@ function addInstruction() {
     addItem('instructions', { title: '', content: '', sort_order: instructions.value.length })
 }
 
-function addNutrition() {
-    addItem('nutrition', { name: '', value: '', unit: '', sort_order: nutrition.value.length })
-}
-
 function addSafetyInstruction() {
     addItem('safety_instructions', { title: '', content: '', sort_order: safetyInstructions.value.length })
 }
@@ -123,7 +109,6 @@ function submit() {
         deleted_affiliate_ids: deletedIds('affiliates'),
         deleted_faq_ids: deletedIds('faqs'),
         deleted_instruction_ids: deletedIds('instructions'),
-        deleted_nutrition_ids: deletedIds('nutrition'),
         deleted_safety_instruction_ids: deletedIds('safety_instructions'),
     })).put(route('admin.products.additional.update', props.product.id), {
         preserveScroll: true,
@@ -295,44 +280,6 @@ function submit() {
             <p v-if="!instructions.length"
                 class="rounded-xl border border-dashed border-gray-300 px-4 py-6 text-center text-sm text-gray-500">
                 Belum ada petunjuk penggunaan.</p>
-        </section>
-
-
-
-        <!-- Nutrition / ingredients -->
-        <section v-if="activeTab === 'nutrition'" id="panel-nutrition" role="tabpanel" aria-labelledby="tab-nutrition"
-            class="space-y-4">
-            <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                    <h3 class="text-base font-semibold text-gray-900">Informasi Nutrisi / Komposisi</h3>
-                    <p class="mt-1 text-sm text-gray-500">Untuk makanan, minuman, suplemen, atau produk yang
-                        mencantumkan komposisi.</p>
-                </div>
-                <button type="button" :disabled="nutrition.length >= maxNutritionItems"
-                    class="rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium disabled:opacity-50"
-                    @click="addNutrition">+ Tambah item</button>
-            </div>
-            <article v-for="(item, index) in nutrition" :key="`nutrition-${index}`"
-                class="grid grid-cols-1 items-end gap-3 rounded-xl border border-gray-200 p-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
-                <label class="block"><span class="mb-1 block text-sm font-medium text-gray-700">Nama nutrisi /
-                        komposisi</span><input :value="item.name" type="text" placeholder="Contoh: Protein"
-                        class="w-full rounded-lg border-gray-300 text-sm shadow-sm"
-                        @input="updateItem('nutrition', index, 'name', $event.target.value)" /></label>
-                <label class="block"><span class="mb-1 block text-sm font-medium text-gray-700">Nilai</span><input
-                        :value="item.value" type="text" placeholder="Contoh: 12"
-                        class="w-full rounded-lg border-gray-300 text-sm shadow-sm"
-                        @input="updateItem('nutrition', index, 'value', $event.target.value)" /></label>
-                <label class="block"><span class="mb-1 block text-sm font-medium text-gray-700">Satuan</span><input
-                        :value="item.unit" type="text" placeholder="g, mg, kcal..."
-                        class="w-full rounded-lg border-gray-300 text-sm shadow-sm"
-                        @input="updateItem('nutrition', index, 'unit', $event.target.value)" /></label>
-                <button type="button"
-                    class="rounded-lg border border-red-200 px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50"
-                    @click="removeItem('nutrition', index)">Hapus</button>
-            </article>
-            <p v-if="!nutrition.length"
-                class="rounded-xl border border-dashed border-gray-300 px-4 py-6 text-center text-sm text-gray-500">
-                Belum ada informasi nutrisi atau komposisi.</p>
         </section>
 
 

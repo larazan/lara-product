@@ -12,6 +12,7 @@ import ProductAdditionalStep from './Components/ProductAdditionalStep.vue'
 import ProductAdditionalStepFixed from './Fix/ProductAdditionalStepFixed.vue'
 import ProductIngredientsStep from './Components/ProductIngredientsStep.vue'
 import ProductLabelsStep from './Components/ProductLabelsStep.vue'
+import ProductNutritionStep from './Components/ProductNutritionStep.vue'
 
 const props = defineProps({
     product: {
@@ -37,6 +38,10 @@ const props = defineProps({
     variantAttributes: Array,
     images: Array,
     videos: Array,
+    nutrition: {
+        type: Object,
+        default: null,
+    },
     locales: {
         type: Array,
         default: () => ['en', 'id'],
@@ -67,6 +72,7 @@ const steps = [
     { key: 'variants', label: 'Varian Produk' },
     { key: 'media', label: 'Media' },
     { key: 'ingredients', label: 'Komposisi' },
+    { key: 'nutritions', label: 'Nilai gizi' },
     { key: 'labels', label: 'Label' },
     { key: 'additional', label: 'Informasi Tambahan' },
 ]
@@ -192,10 +198,13 @@ function publishProduct() {
                 <ProductIngredientsStep v-else-if="currentStep === 'ingredients'" :product="product"
                     :ingredients="ingredients" :product-ingredients="productIngredients" @saved="handleSaved" />
 
+                <ProductNutritionStep v-else-if="currentStep === 'nutritions'" :product="product" :nutrition="nutrition"
+                    @saved="handleSaved" />
+
                 <ProductLabelsStep v-else-if="currentStep === 'labels'" :product="product"
                     :category-labels="categoryLabels" :locales="locales" @saved="handleSaved" />
 
-                <ProductAdditionalStepFixed v-else-if="currentStep === 'additional'" :product="product"
+                <ProductAdditionalStep v-else-if="currentStep === 'additional'" :product="product"
                     @saved="handleSaved" />
             </div>
             <!-- Publish -->

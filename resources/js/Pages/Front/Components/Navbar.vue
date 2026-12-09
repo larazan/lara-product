@@ -104,7 +104,7 @@ onMounted(() => {
                     <LocaleSelector />
 
                     <!-- Profile -->
-                    <div v-if="user" class="flex items-center md:ml-3">
+                    <div v-if="user" class="relative  ms-3 md:ml-3">
                         <div>
                             <button type="button"
                                 class="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600"
@@ -120,46 +120,50 @@ onMounted(() => {
                             </button>
                         </div>
                         <!-- Dropdown menu -->
-                        <div class="z-50 hidden my-4 text-base list-none bg-white min-w-40 divide-y divide-gray-100 rounded-2 shadow-md dark:bg-gray-700 dark:divide-gray-600"
-                            id="dropdown-2">
-                            <div class="px-3 py-1.5 md:px-3 md:py-2" role="none">
-                                <p class="text-base text-gray-900 dark:text-white capitalize font-medium truncate"
-                                    role="none">
-                                    <span>{{ user.name }}</span>
-                                </p>
-                                <p class="text-[13px] font-medium text-gray-500 truncate dark:text-gray-300"
-                                    role="none">
-                                    @{{ user.username }}
-                                </p>
-                                <div class="pt-1 flex items-center justify-between">
-                                    <div class="text-xs text-gray-500">
-                                        {{ isPremium ? 'Premium' : 'Free' }}
-                                    </div>
-                                    <div v-if="isPremium">
-                                        <span
-                                            class="bg-white text-orange-500 px-2 py-1 border rounded text-xs font-medium">
-                                            {{ remainingDays }} days
-                                        </span>
-                                    </div>
-                                    <!-- <Link v-else :href="route('subscription.plans')"
+                        <Transition enter-active-class="transition ease-out duration-200"
+                            enter-from-class="opacity-0 scale-95" enter-to-class="opacity-100 scale-100"
+                            leave-active-class="transition ease-in duration-75" leave-from-class="opacity-100 scale-100"
+                            leave-to-class="opacity-0 scale-95">
+                            <div class="absolute top-1 z-50  hidden my-4 text-base list-none bg-white min-w-40 divide-y divide-gray-100 rounded-2 shadow-md dark:bg-gray-700 dark:divide-gray-600"
+                                id="dropdown-2">
+                                <div class="px-3 py-1.5 md:px-3 md:py-2" role="none">
+                                    <p class="text-base text-gray-900 dark:text-white capitalize font-medium truncate"
+                                        role="none">
+                                        <span>{{ user.name }}</span>
+                                    </p>
+                                    <p class="text-[13px] font-medium text-gray-500 truncate dark:text-gray-300"
+                                        role="none">
+                                        @{{ user.username }}
+                                    </p>
+                                    <div class="pt-1 flex items-center justify-between">
+                                        <div class="text-xs text-gray-500">
+                                            {{ isPremium ? 'Premium' : 'Free' }}
+                                        </div>
+                                        <div v-if="isPremium">
+                                            <span
+                                                class="bg-white text-orange-500 px-2 py-1 border rounded text-xs font-medium">
+                                                {{ remainingDays }} days
+                                            </span>
+                                        </div>
+                                        <!-- <Link v-else :href="route('subscription.plans')"
                                         class="flex items-center px-2 py-.5 rounded-2xl bg-green-500 hover:bg-green-600 border text-white font-medium tracking-wide text-[10px]">
                                         Upgrade</Link> -->
+                                    </div>
                                 </div>
-                            </div>
-                            <ul class="py-1" role="none">
-                                <li v-if="user && user.role === 'admin'">
-                                    <Link :href="route('admin.dashboard')"
-                                        class="block2 flex space-x-1 items-center px-4 py-2 text-sm md:text-sm font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white"
-                                        role="menuitem">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                            stroke-width="2" stroke="currentColor" class="size-4">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
-                                        </svg>
-                                        <span>Dashboard</span>
-                                    </Link>
-                                </li>
-                                <!-- <li>
+                                <ul class="py-1" role="none">
+                                    <li v-if="user && user.role === 'admin'">
+                                        <Link :href="route('admin.dashboard')"
+                                            class="block2 flex space-x-1 items-center px-4 py-2 text-sm md:text-sm font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white"
+                                            role="menuitem">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke-width="2" stroke="currentColor" class="size-4">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                                            </svg>
+                                            <span>Dashboard</span>
+                                        </Link>
+                                    </li>
+                                    <!-- <li>
                                     <Link :href="route('profile', user.username)"
                                         class="block2 flex space-x-1 items-center px-4 py-2 text-sm md:text-sm font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white"
                                         role="menuitem">
@@ -185,20 +189,21 @@ onMounted(() => {
                                         <span>Settings</span>
                                     </Link>
                                 </li> -->
-                                <li>
-                                    <a href="#"
-                                        class="hidden px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white"
-                                        role="menuitem">Earnings</a>
-                                </li>
-                                <li>
-                                    <Link :href="route('logout')" method="post" as="button"
-                                        class="w-full text-left block cursor-pointer px-4 py-2 text-sm font-bold border-t text-red-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white"
-                                        role="menuitem">
-                                        Sign out
-                                    </Link>
-                                </li>
-                            </ul>
-                        </div>
+                                    <li>
+                                        <a href="#"
+                                            class="hidden px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white"
+                                            role="menuitem">Earnings</a>
+                                    </li>
+                                    <li>
+                                        <Link :href="route('logout')" method="post" as="button"
+                                            class="w-full text-left block cursor-pointer px-4 py-2 text-sm font-bold border-t text-red-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white"
+                                            role="menuitem">
+                                            Sign out
+                                        </Link>
+                                    </li>
+                                </ul>
+                            </div>
+                        </Transition>
                     </div>
 
                     <!-- login -->

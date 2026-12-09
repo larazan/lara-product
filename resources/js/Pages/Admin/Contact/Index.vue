@@ -110,7 +110,7 @@ const openDeleteModal = (id) => {
 // delete method
 const deleteContact = async () => {
     try {
-       await router.delete(`/admin/contact/delete/${idDeleteContact.value}`, {
+        await router.delete(`/admin/contact/delete/${idDeleteContact.value}`, {
             onSuccess: () => {
                 Swal.fire({
                     toast: true,
@@ -148,36 +148,36 @@ const selected = ref([])
 
 // Select all logic
 const allSelected = computed(() => {
-  if (!props.contacts?.data) return false
+    if (!props.contacts?.data) return false
 
-  return (
-    props.contacts.data.length > 0 &&
-    selected.value.length === props.contacts.data.length
-  )
+    return (
+        props.contacts.data.length > 0 &&
+        selected.value.length === props.contacts.data.length
+    )
 })
 
 
 const toggleAll = (e) => {
-  if (!props.contacts?.data) return
+    if (!props.contacts?.data) return
 
-  selected.value = e.target.checked
-    ? props.contacts.data.map(r => r.id)
-    : []
+    selected.value = e.target.checked
+        ? props.contacts.data.map(r => r.id)
+        : []
 }
 
 // Delete selected
 const deleteSelected = () => {
-  if (!selected.value.length) return
+    if (!selected.value.length) return
 
-  if (!confirm(`Delete ${selected.value.length} items?`)) return
+    if (!confirm(`Delete ${selected.value.length} items?`)) return
 
-  router.delete(route('admin.contact.bulk-delete'), {
-    data: { ids: selected.value },
-    preserveScroll: true,
-    onSuccess: () => {
-      selected.value = []
-    },
-  })
+    router.delete(route('admin.contact.bulk-delete'), {
+        data: { ids: selected.value },
+        preserveScroll: true,
+        onSuccess: () => {
+            selected.value = []
+        },
+    })
 }
 </script>
 
@@ -193,35 +193,16 @@ const deleteSelected = () => {
             <div class="w-full mb-1">
                 <!-- breadcrumb -->
                 <div class="mb-4">
-                    
-                    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">All contacts</h1>
+
+                    <h1 class="text-2xl font-bold text-gray-900 sm:text-2xl dark:text-white">All Contacts</h1>
                 </div>
                 <!-- end breadcrumb -->
-                <div class="sm:flex">
+                <div class="flex">
                     <div
-                        class="items-center hidden mb-3 sm:flex sm:divide-x sm:divide-gray-100 sm:mb-0 dark:divide-gray-700">
-                        <div class="lg:pr-3">
-                            <label for="contacts-search" class="sr-only">Search</label>
-                            <div class="relative mt-1 lg:w-64 xl:w-96">
-                                <input v-model="search" type="text" name="email" id="contacts-search"
-                                    class="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    placeholder="Search for contacts">
-                            </div>
-                        </div>
+                        class="w-2/6 items-center hidden2 mb-3 sm:flex sm:divide-x sm:divide-gray-100 sm:mb-0 dark:divide-gray-700">
                         <div class="flex pl-0 mt-3 space-x-1 sm:pl-2 sm:mt-0">
-                            <a href="#"
-                                class="inline-flex justify-center p-1 text-gray-500 rounded cursor-pointer hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
-                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path fill-rule="evenodd"
-                                        d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z"
-                                        clip-rule="evenodd"></path>
-                                </svg>
-                            </a>
-                            <button
-                                @click="deleteSelected"
-                                :disabled="!selected.length"
-                                class="inline-flex justify-center p-1 text-gray-500 rounded cursor-pointer hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
+                            <button v-if="selected.length" @click="deleteSelected" :disabled="!selected.length"
+                                class="inline-flex justify-center p-1 text-red-500 rounded cursor-pointer hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
                                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <path fill-rule="evenodd"
@@ -229,27 +210,9 @@ const deleteSelected = () => {
                                         clip-rule="evenodd"></path>
                                 </svg>
                             </button>
-                            <a href="#"
-                                class="inline-flex justify-center p-1 text-gray-500 rounded cursor-pointer hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
-                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path fill-rule="evenodd"
-                                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
-                                        clip-rule="evenodd"></path>
-                                </svg>
-                            </a>
-                            <a href="#"
-                                class="inline-flex justify-center p-1 text-gray-500 rounded cursor-pointer hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
-                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path
-                                        d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z">
-                                    </path>
-                                </svg>
-                            </a>
                         </div>
                     </div>
-                    <div class="flex items-center ml-auto space-x-2 sm:space-x-3">
+                    <div class="w-4/6 flex items-center justify-end ml-auto space-x-2 sm:space-x-3">
                         <button @click="openAddModal" type="button"
                             class="inline-flex items-center justify-center w-1/2 px-3 py-2 text-sm font-medium text-center text-white rounded-lg bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 sm:w-auto dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
                             <svg class="w-5 h-5 mr-2 -ml-1" fill="currentColor" viewBox="0 0 20 20"
@@ -258,9 +221,9 @@ const deleteSelected = () => {
                                     d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"
                                     clip-rule="evenodd"></path>
                             </svg>
-                            Add contact
+                            Add Contact
                         </button>
-                        <a href="#"
+                        <Link :href="route('home')"
                             class="inline-flex items-center justify-center w-1/2 px-3 py-2 text-sm font-medium text-center text-gray-900 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 focus:ring-4 focus:ring-primary-300 sm:w-auto dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700 dark:focus:ring-gray-700">
                             <svg class="w-5 h-5 mr-2 -ml-1" fill="currentColor" viewBox="0 0 20 20"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -269,7 +232,15 @@ const deleteSelected = () => {
                                     clip-rule="evenodd"></path>
                             </svg>
                             Export
-                        </a>
+                        </Link>
+                    </div>
+                </div>
+                <div class="mt-2">
+                    <label for="search-form" class="sr-only">Search</label>
+                    <div class="relative mt-1 lg:w-64 xl:w-96">
+                        <input v-model="search" type="text" name="search" id="search-form"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 placeholder:text-gray-500 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                            placeholder="Search...">
                     </div>
                 </div>
             </div>
@@ -283,8 +254,8 @@ const deleteSelected = () => {
                                 <tr>
                                     <th scope="col" class="p-4">
                                         <div class="flex items-center">
-                                            <input :checked="allSelected"
-                                            @change="toggleAll" id="checkbox-all"  type="checkbox"
+                                            <input :checked="allSelected" @change="toggleAll" id="checkbox-all"
+                                                type="checkbox"
                                                 class="w-4 h-4 border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-primary-300 dark:focus:ring-primary-600 dark:ring-offset-gray-800 dark:bg-gray-700 dark:border-gray-600">
                                             <label for="checkbox-all" class="sr-only">checkbox</label>
                                         </div>
@@ -318,16 +289,14 @@ const deleteSelected = () => {
                                     class="hover:bg-gray-100 dark:hover:bg-gray-700">
                                     <td class="w-4 p-4">
                                         <div class="flex items-center">
-                                            <input  
-                                                :id="`checkbox-${contact.id}`"
-                                                :value="contact.id"
-                                                v-model="selected"
+                                            <input :id="`checkbox-${contact.id}`" :value="contact.id" v-model="selected"
                                                 type="checkbox"
-                                            class="w-4 h-4 border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-primary-300 dark:focus:ring-primary-600 dark:ring-offset-gray-800 dark:bg-gray-700 dark:border-gray-600">
+                                                class="w-4 h-4 border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-primary-300 dark:focus:ring-primary-600 dark:ring-offset-gray-800 dark:bg-gray-700 dark:border-gray-600">
                                             <label :for="`checkbox-${contact.id}`" class="sr-only">checkbox</label>
                                             <div class="px-2 text-sm font-semibold text-gray-600">
-                                            {{ ((props.contacts.current_page - 1) * props.contacts.per_page) + index + 1 }}
-                                            </div>    
+                                                {{ ((props.contacts.current_page - 1) * props.contacts.per_page) + index
+                                                + 1 }}
+                                            </div>
                                         </div>
                                     </td>
                                     <td class="flex items-center p-4 mr-12 space-x-6 whitespace-nowrap">
@@ -345,8 +314,7 @@ const deleteSelected = () => {
                                     <td
                                         class="p-4 text-sm font-medium max-w-sm overflow-hidden truncate text-gray-800 whitespace-nowrap dark:text-white">
                                         {{ limitWords(contact.message, 10) }}</td>
-                                    <td
-                                        class="p-4 text-sm font-normal text-gray-700 whitespace-nowrap dark:text-white">
+                                    <td class="p-4 text-sm font-normal text-gray-700 whitespace-nowrap dark:text-white">
                                         <div class="flex items-center">
                                             <div class="h-2.5 w-2.5 rounded-full bg-green-400 mr-2"></div> Active
                                         </div>
@@ -410,8 +378,8 @@ const deleteSelected = () => {
                     </div>
                     <!-- Modal body -->
                     <form @submit.prevent="updateContact">
-                        <div class="p-6 space-y-6">
-                            <div class="grid grid-cols-6 gap-6">
+                        <div class="p-6 space-y-4">
+                            <div class="grid grid-cols-6 gap-4">
                                 <div class="col-span-6 sm:col-span-3">
                                     <label for="name"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
@@ -485,8 +453,8 @@ const deleteSelected = () => {
                     </div>
                     <!-- Modal body -->
                     <form action="#" @submit.prevent="addContact">
-                        <div class="p-6 space-y-6">
-                            <div class="grid grid-cols-6 gap-6">
+                        <div class="p-6 space-y-4">
+                            <div class="grid grid-cols-6 gap-4">
                                 <div class="col-span-6 sm:col-span-3">
                                     <label for="name"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">

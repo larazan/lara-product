@@ -3,7 +3,7 @@ import AdminLayout from '@/Layouts/AdminLayout.vue';
 import Modal from '@/Components/Modal.vue';
 import Pagination from '../Components/Pagination.vue';
 import { limitWords } from '@/Utils/text.js'
-import { ref, reactive, watch } from 'vue';
+import { ref, reactive, watch, computed } from 'vue';
 import { router, Head, usePage, useForm } from '@inertiajs/vue3';
 import draggable from 'vuedraggable';
 import PaginationMod from '../Components/PaginationMod.vue';
@@ -16,26 +16,76 @@ const props = defineProps({
     page: Number,
     faqs: Array,
     search: Object,
-    locales: Array,
+    locales: {
+        type: Array,
+        default: () => ['en', 'id'],
+    },
 });
 
 const page = usePage();
 
+// Helper untuk label bahasa
+const localeLabels = {
+    en: { label: 'English', shortLabel: 'En' },
+    id: { label: 'Indonesia', shortLabel: 'Id' },
+    ar: { label: 'Arabic', shortLabel: 'Ar' },
+};
+
+// Daftar tab dinamis berdasarkan props.locales
+const localeTabs = computed(() => {
+    const activeLocales = props.locales?.length ? props.locales : ['en', 'id'];
+    return activeLocales.map(loc => ({
+        id: loc,
+        label: localeLabels[loc]?.label || loc.toUpperCase(),
+        shortLabel: localeLabels[loc]?.shortLabel || loc.toUpperCase(),
+    }));
+});
+
+// Tab & Locale aktif yang disatukan
+const activeTab = ref(page.props.locale || localeTabs.value[0]?.id || 'en');
+
+// Fungsi untuk membuat objek nama kosong sesuai locales
+const createEmptyItems = () => {
+    const activeLocales = props.locales?.length ? props.locales : ['en', 'id'];
+    return Object.fromEntries(
+        activeLocales.map(locale => [locale, ''])
+    );
+};
+const createEmptyLocales = () => {
+    const activeLocales = props.locales?.length ? props.locales : ['en', 'id'];
+    return Object.fromEntries(
+        activeLocales.map(locale => [locale, ''])
+    );
+};
+
 // const faqs = ref(page.props.faqs)
 const faqs = ref(props.faqs.data ?? props.faqs ?? [])
 
-const currentLocale = ref('en')
-const locales = ['en', 'id']
-
 const formFaq = useForm({
-    question: {},
-    answer: {},
+    question: createEmptyItems(),
+    answer: createEmptyItems()
 });
 
 const resetForm = () => {
-    formFaq.question = null;
-    formFaq.answer = null;
+    formFaq.reset()
+    formFaq.clearErrors()
+
+    formFaq.question = createEmptyItems();
+    formFaq.answer = createEmptyItems();
 }
+
+// Error handling dinamis berdasarkan tab bahasa yang sedang aktif
+const currentQuestionError = computed(() => {
+    return formFaq.errors[`question.${activeTab.value}`]
+        || formFaq.errors.question
+        || '';
+});
+
+const currentAnswerError = computed(() => {
+    return formFaq.errors[`answer.${activeTab.value}`]
+        || formFaq.errors.answer
+        || '';
+});
 
 const idFaq = ref('');
 const idDeleteFaq = ref('');
@@ -48,20 +98,48 @@ const closeModal = () => {
     if (showEditModal.value) showEditModal.value = false;
     if (showCreateModal.value) showCreateModal.value = false;
     if (showDeleteModal.value) showDeleteModal.value = false;
+
+    activeTab.value = page.props.locale || localeTabs.value[0]?.id || 'en';
 }
+
+/// Helper universal untuk mem-parsing data translatable (name, label, dll)
+const parseTranslations = (value) => {
+    let parsed = {};
+    if (value) {
+        if (typeof value === 'string') {
+            try {
+                parsed = JSON.parse(value);
+            } catch {
+                // Gunakan id dari tab pertama sebagai fallback
+                parsed = { [localeTabs.value[0]?.id || 'en']: value };
+            }
+        } else if (typeof value === 'object') {
+            parsed = value;
+        }
+    }
+
+    return {
+        ...createEmptyItems(),
+        ...parsed,
+    };
+};
 
 // open edit modal
 const openEditModal = (faq) => {
     showEditModal.value = true;
-    formFaq.question = faq.question;
-    formFaq.answer = faq.answer;
     idFaq.value = faq.id;
+
+    // Gunakan parseTranslations untuk name field (mendukung JSON string / object)
+    formFaq.question = parseTranslations(faq.question);
+    formFaq.answer = parseTranslations(faq.answer);
+
+    activeTab.value = page.props.locale || localeTabs.value[0]?.id || 'en';
 }
 
 // update method
-const updateFaq = async () => {
+const updateFaq = () => {
     try {
-        await router.put('/admin/faq/update/' + idFaq.value, formFaq, {
+        router.put('/admin/faq/update/' + idFaq.value, formFaq, {
             onSuccess: page => {
                 Swal.fire({
                     toast: true,
@@ -116,9 +194,9 @@ const openDeleteModal = (id) => {
 }
 
 // delete method
-const deleteFaq = async () => {
+const deleteFaq = () => {
     try {
-        await router.delete('/admin/faq/delete/' + idDeleteFaq.value, {
+        router.delete('/admin/faq/delete/' + idDeleteFaq.value, {
             onSuccess: page => {
                 Swal.fire({
                     toast: true,
@@ -393,34 +471,70 @@ const onDragEnd = async () => {
                     <form @submit.prevent="updateFaq">
                         <div class="p-6 space-y-6">
                             <div class="grid grid-cols-6 gap-6">
-                                <div class="col-span-6 sm:col-span-3">
-                                    <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                        Locale
-                                    </label>
-                                    <select v-model="currentLocale"
-                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
-                                        <option v-for="locale in locales" :key="locale" :value="locale">
-                                            {{ locale.toUpperCase() }}
-                                        </option>
-                                    </select>
+
+                                <!-- TABs -->
+                                <div class="col-span-6 p-0 flex w-full">
+                                    <div class="flex gap-1 items-center overflow-x-auto scrollbar-hide" role="tablist"
+                                        aria-label="locale tabs">
+                                        <button v-for="tab in localeTabs" :key="tab.id" type="button" role="tab"
+                                            :aria-selected="activeTab === tab.id" @click="activeTab = tab.id"
+                                            class="flex flex-1 flex-col items-center justify-center gap-1 rounded-lg px-3 py-1 text-[10px] font-medium transition-all duration-200 sm:flex-row sm:gap-2 sm:text-sm"
+                                            :class="activeTab === tab.id
+                                                ? 'bg-gray-700 text-white shadow-md'
+                                                : 'text-gray-600 hover:bg-indigo-200'">
+                                            <span class="whitespace-nowrap tracking-tighter text-[12px]">{{ tab.label
+                                                }}</span>
+                                        </button>
+                                    </div>
                                 </div>
-                                <div class="col-span-6">
-                                    <label for="question"
-                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                        Question ({{ currentLocale.toUpperCase() }})
-                                    </label>
-                                    <textarea v-model="formFaq.question[currentLocale]" id="question" rows="4"
-                                        class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        placeholder="Enter Question here"></textarea>
-                                </div>
-                                <div class="col-span-6">
-                                    <label for="answer"
-                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                        Answer ({{ currentLocale.toUpperCase() }})
-                                    </label>
-                                    <textarea v-model="formFaq.answer[currentLocale]" id="answer" rows="4"
-                                        class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        placeholder="Enter Answer here"></textarea>
+
+                                <!-- FORM SECTIONS (Dinamis menggunakan localeTabs) -->
+                                <div class="col-span-6 gap-4 w-full">
+                                    <section v-for="tab in localeTabs" :key="tab.id" v-show="activeTab === tab.id"
+                                        class="grid grid-cols-6 gap-6">
+
+                                        <!-- Question -->
+                                        <div class="col-span-6 ">
+                                            <label :for="`question-${tab.id}`"
+                                                class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">
+                                                Question ({{ tab.label }})
+                                            </label>
+
+                                            <textarea :id="`question-${tab.id}`" v-model="formFaq.question[tab.id]"
+                                                rows="4"
+                                                :class="{ 'border-red-500 focus:border-red-500 focus:ring-red-500': currentQuestionError }"
+                                                class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                                :placeholder="`Enter question in ${tab.label}`"></textarea>
+                                            <p v-if="currentQuestionError"
+                                                class="mt-1 text-sm text-red-600 dark:text-red-400">
+                                                {{ currentQuestionError }}
+                                            </p>
+                                            <p v-else class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                                                Enter the question for this language.
+                                            </p>
+                                        </div>
+
+                                        <!-- Answer -->
+                                        <div class="col-span-6 ">
+                                            <label :for="`answer-${tab.id}`"
+                                                class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">
+                                                Answer ({{ tab.label }})
+                                            </label>
+
+                                            <textarea :id="`answer-${tab.id}`" v-model="formFaq.answer[tab.id]" rows="4"
+                                                :class="{ 'border-red-500 focus:border-red-500 focus:ring-red-500': currentAnswerError }"
+                                                class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                                :placeholder="`Enter answer in ${tab.label}`"></textarea>
+                                            <p v-if="currentAnswerError"
+                                                class="mt-1 text-sm text-red-600 dark:text-red-400">
+                                                {{ currentAnswerError }}
+                                            </p>
+                                            <p v-else class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                                                Enter the answer for this language.
+                                            </p>
+                                        </div>
+
+                                    </section>
                                 </div>
 
                             </div>
@@ -465,34 +579,69 @@ const onDragEnd = async () => {
                     <form action="#" @submit.prevent="addFaq">
                         <div class="p-6 space-y-6">
                             <div class="grid grid-cols-6 gap-6">
-                                <div class="col-span-6 sm:col-span-3">
-                                    <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                        Locale
-                                    </label>
-                                    <select v-model="currentLocale"
-                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
-                                        <option v-for="locale in locales" :key="locale" :value="locale">
-                                            {{ locale.toUpperCase() }}
-                                        </option>
-                                    </select>
+                                <!-- TABs -->
+                                <div class="col-span-6 p-0 flex w-full">
+                                    <div class="flex gap-1 items-center overflow-x-auto scrollbar-hide" role="tablist"
+                                        aria-label="locale tabs">
+                                        <button v-for="tab in localeTabs" :key="tab.id" type="button" role="tab"
+                                            :aria-selected="activeTab === tab.id" @click="activeTab = tab.id"
+                                            class="flex flex-1 flex-col items-center justify-center gap-1 rounded-lg px-3 py-1 text-[10px] font-medium transition-all duration-200 sm:flex-row sm:gap-2 sm:text-sm"
+                                            :class="activeTab === tab.id
+                                                ? 'bg-gray-700 text-white shadow-md'
+                                                : 'text-gray-600 hover:bg-indigo-200'">
+                                            <span class="whitespace-nowrap tracking-tighter text-[12px]">{{ tab.label
+                                                }}</span>
+                                        </button>
+                                    </div>
                                 </div>
-                                <div class="col-span-6">
-                                    <label for="question"
-                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                        Question ({{ currentLocale.toUpperCase() }})
-                                    </label>
-                                    <textarea v-model="formFaq.question" id="question" rows="4"
-                                        class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        placeholder="Enter Question here"></textarea>
-                                </div>
-                                <div class="col-span-6">
-                                    <label for="answer"
-                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                        Answer ({{ currentLocale.toUpperCase() }})
-                                    </label>
-                                    <textarea v-model="formFaq.answer" id="answer" rows="4"
-                                        class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        placeholder="Enter Answer here"></textarea>
+
+                                <!-- FORM SECTIONS (Dinamis menggunakan localeTabs) -->
+                                <div class="col-span-6 gap-4 w-full">
+                                    <section v-for="tab in localeTabs" :key="tab.id" v-show="activeTab === tab.id"
+                                        class="grid grid-cols-6 gap-6">
+
+                                        <!-- Question -->
+                                        <div class="col-span-6">
+                                            <label :for="`question-${tab.id}`"
+                                                class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">
+                                                Question ({{ tab.label }})
+                                            </label>
+
+                                            <textarea :id="`question-${tab.id}`" v-model="formFaq.question[tab.id]"
+                                                rows="4"
+                                                :class="{ 'border-red-500 focus:border-red-500 focus:ring-red-500': currentQuestionError }"
+                                                class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                                :placeholder="`Enter question in ${tab.label}`"></textarea>
+                                            <p v-if="currentQuestionError"
+                                                class="mt-1 text-sm text-red-600 dark:text-red-400">
+                                                {{ currentQuestionError }}
+                                            </p>
+                                            <p v-else class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                                                Enter the question for this language.
+                                            </p>
+                                        </div>
+
+                                        <!-- Answer -->
+                                        <div class="col-span-6">
+                                            <label :for="`answer-${tab.id}`"
+                                                class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">
+                                                Answer ({{ tab.label }})
+                                            </label>
+
+                                            <textarea :id="`answer-${tab.id}`" v-model="formFaq.answer[tab.id]" rows="4"
+                                                :class="{ 'border-red-500 focus:border-red-500 focus:ring-red-500': currentAnswerError }"
+                                                class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                                :placeholder="`Enter answer in ${tab.label}`"></textarea>
+                                            <p v-if="currentAnswerError"
+                                                class="mt-1 text-sm text-red-600 dark:text-red-400">
+                                                {{ currentAnswerError }}
+                                            </p>
+                                            <p v-else class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                                                Enter the answer for this language.
+                                            </p>
+                                        </div>
+
+                                    </section>
                                 </div>
                             </div>
                         </div>
@@ -512,8 +661,8 @@ const onDragEnd = async () => {
         </Modal>
 
         <!-- Delete Faq Modal -->
-        <ConfirmModal :show="showDeleteModal" message="Are you sure you want to delete this contact?"
-            @confirm="deleteFaq" @close="closeModal" />
+        <ConfirmModal :show="showDeleteModal" message="Are you sure you want to delete this faq?" @confirm="deleteFaq"
+            @close="closeModal" />
 
     </AdminLayout>
 </template>

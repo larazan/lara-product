@@ -16,10 +16,10 @@ class ProductSafetyInstruction extends Model
     protected $fillable = [
         'product_id',
         'instruction_type',
-        'step_order',
         'title',
         'content',
         'icon_code',
+        'step_order',
     ];
 
     protected $casts = [

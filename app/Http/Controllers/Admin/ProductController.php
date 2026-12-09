@@ -133,6 +133,12 @@ class ProductController extends Controller
 
     public function edit(Product $product)
     {
+        /*
+        |--------------------------------------------------------------------------
+        | Load Product Relationships
+        |--------------------------------------------------------------------------
+        */
+
         $product->load([
             'attributeValues',
             'variants.attributeValues.attribute',
@@ -149,7 +155,14 @@ class ProductController extends Controller
 
         $locale = app()->getLocale();
 
-        $categories = Category::where('is_active', true)
+        /*
+        |--------------------------------------------------------------------------
+        | Categories
+        |--------------------------------------------------------------------------
+        */
+
+        $categories = Category::query()
+            ->where('is_active', true)
             ->orderBy('slug')
             ->get()
             ->map(fn($category) => [
@@ -158,6 +171,12 @@ class ProductController extends Controller
                 'parent_id' => $category->parent_id,
             ]);
 
+        /*
+        |--------------------------------------------------------------------------
+        | Ingredients
+        |--------------------------------------------------------------------------
+        */
+
         $ingredients = Ingredient::query()
             // ->where('is_active', true)
             ->orderBy('name')
@@ -165,16 +184,27 @@ class ProductController extends Controller
 
         $productIngredients = $product->productIngredients;
 
+        /*
+        |--------------------------------------------------------------------------
+        | Product Attributes
+        |--------------------------------------------------------------------------
+        */
+
         $attributes = $this->getProductAttributes(
             $product->category_id,
             $locale
         );
 
+        $variantAttributes =  $this->getVariantAttributes(
+            $product->category_id,
+            $locale
+        );
+
         /*
-    |--------------------------------------------------------------------------
-    | Product Labels
-    |--------------------------------------------------------------------------
-    */
+        |--------------------------------------------------------------------------
+        | Product Labels
+        |--------------------------------------------------------------------------
+        */
 
         $categoryLabels = CategoryLabel::query()
             ->with(['label.group'])
@@ -227,27 +257,52 @@ class ProductController extends Controller
             ];
         })->values();
 
+        /*
+        |--------------------------------------------------------------------------
+        | Nutrition
+        |--------------------------------------------------------------------------
+        */
+
+        $nutrition = $product->nutrition;
+
+        /*
+        |--------------------------------------------------------------------------
+        | Media
+        |--------------------------------------------------------------------------
+        */
+
+        $images = $product->images;
+
+        // Jika tabel ProductVideo sudah tersedia,
+        // ganti dengan relasi videos milik Product.
+
+        $videos = [];
+
         return Inertia::render('Admin/Product/Edit', [
             'product' => $product,
             'categories' => $categories,
-            // Product Labels
-            'categoryLabels' => $labels,
             'parentOption' => Category::orderBy('name')->get(),
             'brands' => Brand::where('is_active', true)->orderBy('name')->get(),
             'companies' => Company::where('is_active', true)->orderBy('name')->get(),
             'countries' => Country::where('is_active', true)->orderBy('name')->get(),
 
+            // Product Ingredients
             'ingredients' => $ingredients,
             'productIngredients' => $productIngredients,
 
+            // Product attributes
             'attributes' => $attributes,
-            'variantAttributes' => $this->getVariantAttributes(
-                $product->category_id,
-                $locale
-            ),
+            'variantAttributes' => $variantAttributes,
 
+            // media
             'images' => $product->images,
             'videos' => [], // Ganti dengan relasi video jika tabel terpisah.
+
+            // Product Labels
+            'categoryLabels' => $labels,
+
+            // Product Nutrition
+            'nutrition' => $nutrition,
 
             'stepProgress' => $this->getProductStepProgress($product),
 

@@ -167,7 +167,7 @@ onUnmounted(() => {
                 <div class="flex-1 overflow-y-auto bg-white">
 
                     <!-- Breadcrumb -->
-                    <div class="flex flex-wrap items-center gap-1
+                    <div class="flex2 hidden flex-wrap items-center gap-1
                                         border-b border-gray-100 px-0 py-0
                                         text-xs dark:border-gray-800">
 
@@ -185,20 +185,21 @@ onUnmounted(() => {
 
                     <!-- Back -->
                     <button v-if="currentCategory" @click="goBack" class="flex w-full items-center gap-3
-                                       border-b border-gray-100 px-5 py-4
+                                       border-b border-gray-100 px-5 py-3
                                        text-sm font-semibold
-                                       hover:bg-gray-50
+                                       hover:bg-gray-200
                                        dark:border-gray-800
                                        dark:hover:bg-gray-800">
-                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path d="m15 18-6-6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="size-4">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
                         </svg>
-
                         Back
                     </button>
 
                     <!-- Current category -->
-                    <div v-if="currentCategory && !search" class="border-b border-gray-100 p-4
+                    <div v-if="currentCategory && !search" class="border-b border-gray-100 px-4 py-3
                                        dark:border-gray-800">
                         <button @click="viewCurrentCategory" class="text-sm font-semibold
                                            text-gray-900 hover:text-blue-600
@@ -215,7 +216,7 @@ onUnmounted(() => {
                             @click="openCategory(category)" class="flex w-full items-center
                                            justify-between gap-3 px-3 py-3
                                            text-left transition
-                                           hover:bg-gray-50
+                                           hover:bg-gray-200
                                            dark:hover:bg-gray-800">
                             <span class="flex min-w-0 items-center
                                                  gap-1">

@@ -59,7 +59,7 @@ class LabelController extends Controller
             ->paginate($page)
             ->withQueryString();
 
-        return Inertia::render('Admin/Label/IndexTwo', [
+        return Inertia::render('Admin/Label/Index', [
             'labels' => $labels,
             'pageNumber' => $page,
             'groups' => LabelGroup::query()
