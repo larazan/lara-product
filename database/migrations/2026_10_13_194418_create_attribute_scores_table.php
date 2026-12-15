@@ -25,6 +25,14 @@ return new class extends Migration
             // Contoh: range, threshold, benchmark, manual
             $table->string('scoring_method')->default('range');
 
+            // Method	Kegunaan
+            // range	Penilaian berdasarkan rentang minimum dan maksimum
+            // threshold	Penilaian berdasarkan batas tertentu
+            // benchmark	Penilaian berdasarkan nilai benchmark
+            // boolean	Penilaian Ya/Tidak
+            // manual	Penilaian manual oleh admin
+            // options	Penilaian berdasarkan pilihan kategori
+
             // Batas atau parameter normalisasi
             $table->json('scoring_config')->nullable();
             $table->timestamps();

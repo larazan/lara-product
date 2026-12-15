@@ -18,8 +18,9 @@ class CategoryAttributeController extends Controller
     /**
      * Menampilkan seluruh konfigurasi kategori dan atribut.
      */
-    public function index(Request $request)
+    public function indexTwo(Request $request)
     {
+        $page = 10;
         $categoryAttributes = CategoryAttribute::query()
             ->with([
                 'category:id,name',
@@ -48,11 +49,93 @@ class CategoryAttributeController extends Controller
             )
             ->orderBy('category_id')
             ->orderBy('sort_order')
-            ->paginate(10)
+            ->paginate($page)
             ->withQueryString();
 
         return Inertia::render('Admin/CategoryAttribute/Index', [
+            'pageNumber' => $page,
             'categoryAttributes' => $categoryAttributes,
+            'categories' => Category::query()
+                ->select('id', 'name')
+                ->orderBy('name')
+                ->get(),
+            'attributes' => Attribute::query()
+                ->with([
+                    'group:id,name',
+                ])
+                ->orderBy('name')
+                ->get(),
+            'filters' => $request->only([
+                'category_id',
+                'search',
+            ]),
+        ]);
+    }
+
+    public function index(Request $request)
+    {
+        $page = 10;
+        $query = CategoryAttribute::query()
+            ->with([
+                'category:id,name',
+                'attribute:id,name,group_id,type,unit',
+                'attribute.group:id,name',
+                'attributeScore',
+            ])
+            ->when(
+                $request->filled('category_id'),
+                fn($q) => $q->where('category_id', $request->integer('category_id'))
+            )
+            ->when(
+                $request->filled('search'),
+                function ($q) use ($request) {
+                    $search = $request->string('search')->toString();
+
+                    $q->where(function ($sub) use ($search) {
+                        $sub->whereHas('category', function ($catQuery) use ($search) {
+                            $catQuery->where('name', 'like', "%{$search}%");
+                        })->orWhereHas('attribute', function ($attrQuery) use ($search) {
+                            $attrQuery->where('name', 'like', "%{$search}%");
+                        });
+                    });
+                }
+            )
+            ->orderBy('category_id')
+            ->orderBy('sort_order')
+            ->orderBy('id');
+
+        $paginator = $query->paginate($page)->withQueryString();
+
+        // Kelompokkan item pada halaman aktif berdasarkan category_id
+        $groupedItems = $paginator->getCollection()
+            ->groupBy('category_id')
+            ->map(function ($items, $categoryId) {
+                $firstItem = $items->first();
+
+                return [
+                    'category_id' => (int) $categoryId,
+                    'category' => $firstItem?->category,
+                    'items' => $items->values(),
+                ];
+            })
+            ->values();
+
+        return Inertia::render('Admin/CategoryAttribute/Index', [
+            'pageNumber' => $page,
+            'categoryAttributes' => [
+                'data' => $groupedItems,
+                'raw_items' => $paginator->getCollection()->values(),
+                'meta' => [
+                    'current_page' => $paginator->currentPage(),
+                    'last_page' => $paginator->lastPage(),
+                    'per_page' => $paginator->perPage(),
+                    'total' => $paginator->total(),
+                    'from' => $paginator->firstItem(),
+                    'to' => $paginator->lastItem(),
+                    'path' => $paginator->path(),
+                ],
+                'links' => $paginator->linkCollection(),
+            ],
             'categories' => Category::query()
                 ->select('id', 'name')
                 ->orderBy('name')
@@ -280,5 +363,131 @@ class CategoryAttributeController extends Controller
         return redirect()
             ->route('admin.category-attributes.index')
             ->with('success', 'Atribut berhasil dihapus dari kategori.');
+    }
+
+    public function toggleScoring(CategoryAttribute $categoryAttribute, Request $request)
+    {
+        $request->validate([
+            'is_scoring' => 'required|boolean',
+        ]);
+
+        $categoryAttribute->update(['is_scoring' => $request->is_scoring]);
+
+        return back()->with('success', 'Category Attribute status updated successfully!');
+    }
+
+    public function toggleRequire(CategoryAttribute $categoryAttribute, Request $request)
+    {
+        $request->validate([
+            'is_required' => 'required|boolean',
+        ]);
+
+        $categoryAttribute->update(['is_required' => $request->is_required]);
+
+        return back()->with('success', 'Category Attribute status updated successfully!');
+    }
+
+    public function bulkDelete(Request $request)
+    {
+        $request->validate([
+            'ids' => ['required', 'array'],
+            'ids.*' => ['integer', 'exists:brands,id'],
+        ]);
+
+        CategoryAttribute::whereIn('id', $request->ids)->delete();
+
+        return back()->with('success', 'Selected items deleted.');
+    }
+
+    public function move(Request $request)
+    {
+        $validated = $request->validate([
+            'category_id' => ['required', 'integer', 'exists:categories,id'],
+            'item_id' => ['required', 'integer', 'exists:category_attributes,id'],
+            'target_id' => ['required', 'integer', 'exists:category_attributes,id', 'different:item_id'],
+        ]);
+
+        $categoryId = (int) $validated['category_id'];
+
+        DB::transaction(function () use ($validated, $categoryId) {
+            $current = CategoryAttribute::query()
+                ->where('id', $validated['item_id'])
+                ->where('category_id', $categoryId)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $target = CategoryAttribute::query()
+                ->where('id', $validated['target_id'])
+                ->where('category_id', $categoryId)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $currentSort = $current->sort_order;
+            $targetSort = $target->sort_order;
+
+            $current->update(['sort_order' => $targetSort]);
+            $target->update(['sort_order' => $currentSort]);
+        });
+
+        return back();
+    }
+
+    public function reorder(Request $request)
+    {
+        $validated = $request->validate([
+            'category_id' => ['required', 'integer', 'exists:categories,id'],
+            'item_id' => ['required', 'integer', 'exists:category_attributes,id'],
+            'direction' => ['required', 'string', Rule::in(['up', 'down'])],
+        ]);
+
+        $categoryId = (int) $validated['category_id'];
+        $direction = $validated['direction'];
+
+        DB::transaction(function () use ($validated, $categoryId, $direction) {
+            $current = CategoryAttribute::query()
+                ->where('id', $validated['item_id'])
+                ->where('category_id', $categoryId)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $neighborQuery = CategoryAttribute::query()
+                ->where('category_id', $categoryId)
+                ->where('id', '!=', $current->id)
+                ->lockForUpdate();
+
+            if ($direction === 'up') {
+                $neighbor = $neighborQuery
+                    ->where('sort_order', '<', $current->sort_order)
+                    ->orderByDesc('sort_order')
+                    ->orderByDesc('id')
+                    ->first();
+            } else {
+                $neighbor = $neighborQuery
+                    ->where('sort_order', '>', $current->sort_order)
+                    ->orderBy('sort_order')
+                    ->orderBy('id')
+                    ->first();
+            }
+
+            // Jika sudah di paling atas atau paling bawah kategori, tidak perlu tukar
+            if (! $neighbor) {
+                return;
+            }
+
+            $currentSort = $current->sort_order;
+            $neighborSort = $neighbor->sort_order;
+
+            // Jika dua baris kebetulan punya sort_order sama, pastikan nilai akhirnya berbeda
+            if ($currentSort === $neighborSort) {
+                $neighborSort = $direction === 'up'
+                    ? max(1, $currentSort - 1)
+                    : $currentSort + 1;
+            }
+
+            $current->update(['sort_order' => $neighborSort]);
+            $neighbor->update(['sort_order' => $currentSort]);
+        });
+
+        return back();
     }
 }

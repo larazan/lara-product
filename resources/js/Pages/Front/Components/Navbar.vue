@@ -1,6 +1,6 @@
 <script setup>
 import { usePage, Link } from "@inertiajs/vue3";
-import { computed, ref, onMounted } from "vue";
+import { computed, ref, onMounted, onUnmounted } from "vue";
 import { initFlowbite } from 'flowbite';
 import SearchModalMod from "./SearchModalMod.vue";
 import LocaleSelector from "./LocaleSelector.vue";
@@ -13,6 +13,9 @@ const isPremium = computed(() => page.props.is_premium);
 const subscription = computed(() => page.props.subscription);
 
 const show = ref(false);
+const isOpen = ref(false);
+const dropdownRef = ref(null);
+
 // initialize components based on data attribute selectors
 onMounted(() => {
     initFlowbite();
@@ -35,6 +38,17 @@ const calculateDays = () => {
 
     remainingDays.value = end.diff(now, 'day')
 }
+
+// Tutup dropdown otomatis jika klik di luar area menu
+const closeOnClickOutside = (e) => {
+    if (dropdownRef.value && !dropdownRef.value.contains(e.target)) {
+        isOpen.value = false;
+    }
+};
+
+onMounted(() => document.addEventListener('click', closeOnClickOutside));
+onUnmounted(() => document.removeEventListener('click', closeOnClickOutside));
+
 onMounted(() => {
     calculateDays()
 
@@ -104,11 +118,103 @@ onMounted(() => {
                     <LocaleSelector />
 
                     <!-- Profile -->
-                    <div v-if="user" class="relative  ms-3 md:ml-3">
+                    <div v-if="user" ref="dropdownRef" class="relative ms-3 md:ml-3">
+                        <!-- Trigger Button -->
+                        <button type="button" @click="isOpen = !isOpen"
+                            class="flex items-center text-sm bg-gray-800 rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800 transition-transform active:scale-95"
+                            :aria-expanded="isOpen">
+                            <span class="sr-only">Open user menu</span>
+                            <img v-if="user.image" :src="`/storage/${user.image}`" :alt="user.name"
+                                class="w-9 h-9 rounded-full object-cover border border-gray-200 dark:border-gray-700" />
+                            <img v-else
+                                :src="`https://ui-avatars.com/api/?name=${user.username}&background=random&color=fff`"
+                                :alt="user.name" class="w-9 h-9 rounded-full object-cover" />
+                        </button>
+
+                        <!-- Dropdown Menu -->
+                        <Transition enter-active-class="transition ease-out duration-150"
+                            enter-from-class="opacity-0 scale-95 -translate-y-1"
+                            enter-to-class="opacity-100 scale-100 translate-y-0"
+                            leave-active-class="transition ease-in duration-100"
+                            leave-from-class="opacity-100 scale-100 translate-y-0"
+                            leave-to-class="opacity-0 scale-95 -translate-y-1">
+                            <div v-show="isOpen"
+                                class="absolute right-0 z-50 mt-2 w-44 origin-top-right rounded-xl bg-white shadow-lg ring-1 ring-black/5 divide-y divide-gray-100 focus:outline-none dark:bg-gray-800 dark:ring-white/10 dark:divide-gray-700"
+                                role="menu">
+                                <!-- Header Info User -->
+                                <div class="px-4 py-3">
+                                    <p class="text-sm font-semibold text-gray-900 dark:text-white capitalize truncate">
+                                        {{ user.name }}
+                                    </p>
+                                    <p class="text-xs font-medium text-gray-500 dark:text-gray-400 truncate mt-0.5">
+                                        @{{ user.username }}
+                                    </p>
+
+                                    <!-- Status Plan Badge -->
+                                    <div class="mt-2.5 flex items-center justify-between">
+                                        <span
+                                            class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium"
+                                            :class="isPremium
+                                                ? 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-400'
+                                                : 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300'">
+                                            {{ isPremium ? '★ Premium' : 'Free Plan' }}
+                                        </span>
+
+                                        <span v-if="isPremium"
+                                            class="text-[11px] font-medium text-orange-600 dark:text-orange-400">
+                                            {{ remainingDays }} days left
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Menu Items -->
+                                <div class="py-1.5" role="none">
+                                    <Link v-if="user.role === 'admin'" :href="route('admin.dashboard')"
+                                        class="flex items-center gap-2.5 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-200 dark:hover:bg-gray-700/60 transition-colors"
+                                        role="menuitem">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke-width="1.8" stroke="currentColor" class="size-4 text-gray-400">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                                        </svg>
+                                        <span>Dashboard</span>
+                                    </Link>
+
+                                    <!-- Contoh menu Profile jika ingin diaktifkan kembali -->
+                                    <!-- <Link 
+                        :href="route('profile', user.username)"
+                        class="flex items-center gap-2.5 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-200 dark:hover:bg-gray-700/60 transition-colors"
+                        role="menuitem"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="size-4 text-gray-400">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                        </svg>
+                        <span>Profile</span>
+                    </Link> -->
+                                </div>
+
+                                <!-- Logout Section -->
+                                <div class="py-1.5" role="none">
+                                    <Link :href="route('logout')" method="post" as="button"
+                                        class="w-full flex items-center gap-2.5 px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10 transition-colors cursor-pointer"
+                                        role="menuitem">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke-width="1.8" stroke="currentColor" class="size-4">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
+                                        </svg>
+                                        <span>Sign out</span>
+                                    </Link>
+                                </div>
+                            </div>
+                        </Transition>
+                    </div>
+
+                    <!-- Profile -->
+                    <div v-if="user" class="hidden relative  ms-3 md:ml-3">
                         <div>
                             <button type="button"
-                                class="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600"
-                                id="user-menu-button-2" aria-expanded="false" data-dropdown-toggle="dropdown-2">
+                                class="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600">
                                 <span class="sr-only">Open user menu</span>
                                 <div class="w-9 h-9 ">
                                     <img v-if="user.image" :src="`/storage/${user.image}`"
@@ -124,8 +230,8 @@ onMounted(() => {
                             enter-from-class="opacity-0 scale-95" enter-to-class="opacity-100 scale-100"
                             leave-active-class="transition ease-in duration-75" leave-from-class="opacity-100 scale-100"
                             leave-to-class="opacity-0 scale-95">
-                            <div class="absolute top-1 z-50  hidden my-4 text-base list-none bg-white min-w-40 divide-y divide-gray-100 rounded-2 shadow-md dark:bg-gray-700 dark:divide-gray-600"
-                                id="dropdown-2">
+                            <div
+                                class="absolute top-1 right-1 z-50  hidden my-4 text-base list-none bg-white min-w-40 divide-y divide-gray-100 rounded-2 shadow-md dark:bg-gray-700 dark:divide-gray-600">
                                 <div class="px-3 py-1.5 md:px-3 md:py-2" role="none">
                                     <p class="text-base text-gray-900 dark:text-white capitalize font-medium truncate"
                                         role="none">

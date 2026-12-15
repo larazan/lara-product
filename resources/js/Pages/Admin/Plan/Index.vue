@@ -151,8 +151,7 @@ watch(search, (value) => {
             <div class="w-full mb-1">
                 <!-- breadcrumb -->
                 <div class="mb-4">
-
-                    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">All plans</h1>
+                    <h1 class="text-2xl font-bold text-gray-900 sm:text-2xl dark:text-white">All Plans</h1>
                 </div>
                 <!-- end breadcrumb -->
                 <div class="sm:flex">

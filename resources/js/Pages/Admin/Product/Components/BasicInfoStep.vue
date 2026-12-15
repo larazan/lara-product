@@ -5,6 +5,7 @@ import Modal from '@/Components/Modal.vue';
 import SearchDropdownSelect from '../../Components/SearchDropdownSelect.vue';
 import ImageUploadMod from '../../Components/ImageUploadMod.vue';
 import MyEditor from '../../Components/MyEditor.vue';
+import YearPicker from '../../Components/YearPicker.vue';
 
 const props = defineProps({
     // formBasic: {
@@ -486,11 +487,11 @@ const addProduct = () => {
                             Tahun Rilis
                         </label>
 
-                        <input id="product-year" v-model.number="form.year" type="number" min="1900"
+                        <!-- <input id="product-year" v-model.number="form.year" type="number" min="1900"
                             :max="new Date().getFullYear() + 2" placeholder="Contoh: 2026" class="w-full rounded-lg border border-gray-300 px-3 py-2.5
                            text-sm outline-none focus:border-blue-500
-                           focus:ring-2 focus:ring-blue-100" />
-
+                           focus:ring-2 focus:ring-blue-100" /> -->
+                        <YearPicker v-model="form.year" :min-year="1900" :max-year="new Date().getFullYear() + 2" />
                         <p v-if="form.errors.year" class="mt-1 text-sm text-red-600">
                             {{ form.errors.year }}
                         </p>

@@ -13,7 +13,7 @@ use Inertia\Inertia;
 class CategoryLabelController extends Controller
 {
     //
-    public function index(Request $request)
+    public function indexTwo(Request $request)
     {
         $page = 10;
         $categories = Category::query()
@@ -119,6 +119,97 @@ class CategoryLabelController extends Controller
             'categoryLabels' => $categoryLabels,
             'availableLabels' => $availableLabels,
             'locales' => ['en', 'id'],
+        ]);
+    }
+
+    public function index(Request $request)
+    {
+        $page = 10;
+
+        $categories = Category::query()
+            ->where('is_active', true)
+            ->orderBy('slug')
+            ->get()
+            ->map(fn($category) => [
+                'id' => $category->id,
+                'slug' => $category->slug,
+                'name' => $category->getTranslations('name'),
+            ]);
+
+        // Ambil category_id hanya jika dikirim dan > 0
+        $categoryId = $request->filled('category_id')
+            ? $request->integer('category_id')
+            : null;
+
+        // Mendukung parameter 'search' (dari form filter) maupun 'q'
+        $search = trim((string) ($request->input('search', $request->input('q', ''))));
+
+        $selectedCategory = $categoryId
+            ? Category::find($categoryId)
+            : null;
+
+        $categoryLabels = CategoryLabel::query()
+            ->with(['label.group', 'category'])
+            ->when($categoryId, function ($query) use ($categoryId) {
+                $query->where('category_id', $categoryId);
+            })
+            ->when($search !== '', function ($query) use ($search) {
+                $like = '%' . $search . '%';
+
+                $query->where(function ($subQuery) use ($like) {
+                    $subQuery
+                        ->whereHas('label', function ($q) use ($like) {
+                            $q->where('name', 'like', $like)
+                                ->orWhere('slug', 'like', $like)
+                                ->orWhereHas('group', function ($g) use ($like) {
+                                    $g->where('name', 'like', $like);
+                                });
+                        })
+                        ->orWhereHas('category', function ($q) use ($like) {
+                            $q->where('name', 'like', $like)
+                                ->orWhere('slug', 'like', $like);
+                        });
+                });
+            })
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->paginate($page)
+            ->withQueryString();
+
+        $availableLabels = Label::query()
+            ->with('group')
+            ->where('is_active', true)
+            ->orderBy('label_group_id')
+            ->orderBy('slug')
+            ->get()
+            ->map(fn($label) => [
+                'id' => $label->id,
+                'name' => $label->getTranslations('name'),
+                'slug' => $label->slug,
+                'label_type' => $label->label_type,
+                'severity' => $label->severity,
+                'group' => [
+                    'name' => $label->group
+                        ? $label->group->getTranslations('name')
+                        : null
+                ],
+            ]);
+
+        return Inertia::render('Admin/CategoryLabel/Index', [
+            'pageNumber' => $page,
+            'categories' => $categories,
+            'selectedCategory' => $selectedCategory ? [
+                'id' => $selectedCategory->id,
+                'name' => $selectedCategory->getTranslations('name'),
+                'slug' => $selectedCategory->slug,
+            ] : null,
+            'categoryLabels' => $categoryLabels,
+            'availableLabels' => $availableLabels,
+            'locales' => ['en', 'id'],
+            'filters' => [
+                'category_id' => $categoryId ? (string) $categoryId : '',
+                'search' => $search,
+            ],
         ]);
     }
 

@@ -6,13 +6,13 @@ import { ref, reactive, watch, computed } from 'vue';
 import { router, Head, useForm, usePage, Link } from '@inertiajs/vue3';
 import ConfirmModal from '../Components/ConfirmModal.vue';
 import PaginationMod from '../Components/PaginationMod.vue';
+import PaginationNew from '../Components/PaginationNew.vue';
 import MyEditor from '../Components/MyEditor.vue';
-import SearchDropdown from '../Components/SearchDropdown.vue';
-import SearchDropdownAlt from '../Components/SearchDropdownAlt.vue';
 import SearchDropdownSelect from '../Components/SearchDropdownSelect.vue';
+import SearchSelect from '../Components/SearchSelect.vue';
 
 const props = defineProps({
-    page: Number,
+    pageNumber: Number,
     categoryAttributes: Object,
     categories: Object,
     filters: Object,
@@ -23,6 +23,13 @@ const props = defineProps({
     locales: {
         type: Array,
         default: () => ['en', 'id'],
+    },
+    filters: {
+        type: Object,
+        default: () => ({
+            category_id: '',
+            search: '',
+        }),
     },
 });
 
@@ -329,15 +336,15 @@ const deleteAttribute = () => {
 // ---------------------------------------------------------
 
 // const search = ref(props.search ?? '');
-const search = ref(
-    typeof props.search === 'string'
-        ? props.search
-        : props.search?.q ?? ''
-)
+// const search = ref(
+//     typeof props.search === 'string'
+//         ? props.search
+//         : props.search?.q ?? ''
+// )
 
-watch(search, (value) => {
-    router.get('/admin/category-attributes', { q: value }, { preserveState: true, preserveScroll: true, replace: true })
-});
+// watch(search, (value) => {
+//     router.get('/admin/category-attributes', { q: value }, { preserveState: true, preserveScroll: true, replace: true })
+// });
 
 // ---------------------------------------------------------
 // SELECT ALL
@@ -381,6 +388,122 @@ const deleteSelected = () => {
     })
 }
 
+
+// ---------------------------------------------------------
+// FILTER
+// ---------------------------------------------------------
+
+const currentCategory = ref(
+    props.filters?.category_id ?? props.selectedCategory?.id ?? ''
+);
+
+const search = ref(props.filters?.search ?? '');
+
+const filterData = () => {
+    router.get(
+        route('admin.category-attributes.index'),
+        {
+            category_id: currentCategory.value || undefined,
+            search: search.value || undefined,
+        },
+        {
+            preserveState: true,
+            preserveScroll: true,
+            replace: true,
+        }
+    );
+};
+
+const groups = ref([]);
+const isSaving = ref(false);
+
+watch(
+    () => props.categoryAttributes?.data,
+    (newGroups) => {
+        groups.value = Array.isArray(newGroups)
+            ? newGroups.map((g) => ({
+                ...g,
+                items: g.items.map((row) => ({ ...row })),
+            }))
+            : [];
+    },
+    { immediate: true, deep: true }
+);
+
+// Ambil semua item dengan category_id yang sama, terurut sort_order
+const getCategoryItems = (categoryId) => {
+    return groups.value
+        .filter((row) => row.category_id === categoryId)
+        .sort((a, b) => a.sort_order - b.sort_order);
+};
+
+// Cek apakah item sudah paling atas di category_id miliknya
+const isFirstInCategory = (item) => {
+    const group = getCategoryItems(item.category_id);
+    return group.length === 0 || group[0].id === item.id;
+};
+
+// Cek apakah item sudah paling bawah di category_id miliknya
+const isLastInCategory = (item) => {
+    const group = getCategoryItems(item.category_id);
+    return group.length === 0 || group[group.length - 1].id === item.id;
+};
+
+const swapOrder = (categoryId, currentSortOrder, direction) => {
+    if (isSaving.value) return;
+
+    const group = groups.value.find((g) => g.category_id === categoryId);
+    if (!group) return;
+
+    const currentPos = group.items.findIndex((row) => row.sort_order === currentSortOrder);
+    if (currentPos === -1) return;
+
+    const targetPos = direction === 'up' ? currentPos - 1 : currentPos + 1;
+    if (targetPos < 0 || targetPos >= group.items.length) return;
+
+    const currentItem = group.items[currentPos];
+    const targetItem = group.items[targetPos];
+
+    const oldSort = currentItem.sort_order;
+    const newSort = targetItem.sort_order;
+
+    currentItem.sort_order = newSort;
+    targetItem.sort_order = oldSort;
+
+    group.items.sort((a, b) => a.sort_order - b.sort_order);
+
+    isSaving.value = true;
+
+    router.patch(
+        route('category-attributes.move'),
+        {
+            category_id: categoryId,
+            item_id: currentItem.id,
+            target_id: targetItem.id,
+        },
+        {
+            preserveScroll: true,
+            preserveState: true,
+            onError: () => {
+                groups.value = (props.categoryAttributes?.data ?? []).map((g) => ({
+                    ...g,
+                    items: g.items.map((row) => ({ ...row })),
+                }));
+            },
+            onFinish: () => {
+                isSaving.value = false;
+            },
+        }
+    );
+};
+
+const moveUp = (categoryId, sortOrder) => {
+    swapOrder(categoryId, sortOrder, 'up');
+};
+
+const moveDown = (categoryId, sortOrder) => {
+    swapOrder(categoryId, sortOrder, 'down');
+};
 </script>
 
 <template>
@@ -395,10 +518,10 @@ const deleteSelected = () => {
             <div class="w-full mb-1">
                 <div class="mb-4">
                     <!-- breadcrumb -->
-                    <!-- <pre>{{ props.attributes }}</pre> -->
+                    <!-- <pre>{{ props.categoryAttributes }}</pre> -->
 
                     <!-- end breadcrumb -->
-                    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">All Category attributes
+                    <h1 class="text-2xl font-bold text-gray-900 sm:text-2xl dark:text-white">All Category attributes
                     </h1>
                 </div>
                 <div class="sm:flex">
@@ -479,13 +602,18 @@ const deleteSelected = () => {
         <!-- Filters -->
         <form @submit.prevent="filterData"
             class="flex flex-col gap-3 rounded-xl border border-gray-200 bg-white p-4 sm:flex-row">
-            <select name="category_id" :value="currentCategory"
+            <!-- <select name="category_id" :value="currentCategory"
                 class="rounded-lg border-gray-300 text-sm focus:border-indigo-500 focus:ring-indigo-500 sm:w-64">
                 <option value="">Semua kategori</option>
                 <option v-for="category in categories" :key="category.id" :value="category.id">
                     {{ categoryName(category) }}
                 </option>
-            </select>
+            </select> -->
+
+            <SearchSelect v-model="currentCategory" name="category_id" :items="categories" value-key="id"
+                :display-formatter="categoryName" placeholder="Semua kategori" search-placeholder="Cari kategori..."
+                empty-value=""
+                button-class="rounded-lg border-gray-300 text-sm focus:border-indigo-500 focus:ring-indigo-500 sm:w-64" />
 
             <input name="search" :value="search" type="search" placeholder="Cari kategori atau atribut..."
                 class="flex-1 rounded-lg border-gray-300 text-sm focus:border-indigo-500 focus:ring-indigo-500" />
@@ -547,101 +675,154 @@ const deleteSelected = () => {
                                 </tr>
                             </thead>
                             <tbody class="bg-white divide-y divide-gray-200 dark:bg-gray-800 dark:divide-gray-700">
+                                <template v-for="group in groups" :key="group.category_id">
+                                    <tr v-for="(item, index) in group.items" :key="item.id"
+                                        class="hover:bg-gray-100 dark:hover:bg-gray-700">
+                                        <td class="w-4 p-4">
+                                            <div class="flex items-center">
+                                                <input :id="`checkbox-${item.id}`" :value="item.id" v-model="selected"
+                                                    type="checkbox"
+                                                    class="w-4 h-4 border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-primary-300 dark:focus:ring-primary-600 dark:ring-offset-gray-800 dark:bg-gray-700 dark:border-gray-600">
+                                                <label :for="`checkbox-${item.id}`" class="sr-only">checkbox</label>
+                                                <div class="px-2 text-sm font-semibold text-gray-600">
+                                                    {{ ((props.categoryAttributes.meta.current_page - 1) *
+                                                        props.categoryAttributes.meta.per_page) +
+                                                        index + 1 }}
+                                                </div>
 
-                                <tr v-for="(item, index) in props.categoryAttributes.data" :key="item.id"
-                                    class="hover:bg-gray-100 dark:hover:bg-gray-700">
-                                    <td class="w-4 p-4">
-                                        <div class="flex items-center">
-                                            <input :id="`checkbox-${item.id}`" :value="item.id" v-model="selected"
-                                                type="checkbox"
-                                                class="w-4 h-4 border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-primary-300 dark:focus:ring-primary-600 dark:ring-offset-gray-800 dark:bg-gray-700 dark:border-gray-600">
-                                            <label :for="`checkbox-${item.id}`" class="sr-only">checkbox</label>
-                                            <div class="px-2 text-sm font-semibold text-gray-600">
-                                                {{ ((props.categoryAttributes.current_page - 1) *
-                                                    props.categoryAttributes.per_page) +
-                                                    index + 1 }}
-                                            </div>
-                                        </div>
-                                    </td>
+                                                <!-- Move Up / Move Down Controls -->
+                                                <div class="flex flex-col items-center space-y-2">
+                                                    <button type="button"
+                                                        @click="moveUp(item.category_id, item.sort_order)"
+                                                        :disabled="index === 0 || isSaving"
+                                                        class="p-1.5 border rounded-full bg-gray-100 hover:bg-gray-200 disabled:opacity-40 disabled:cursor-not-allowed"
+                                                        title="Pindah ke atas dalam kategori ini">
+                                                        <svg class="w-3.5 h-3.5" viewBox="0 0 18 18"
+                                                            fill="currentColor">
+                                                            <path d="M1 12h16L9 4z"></path>
+                                                        </svg>
+                                                    </button>
 
-                                    <td class="flex items-center p-4 mr-2 space-x-2 whitespace-nowrap">
-
-                                        <div class="font-semibold text-sm text-gray-800">
-                                            <div class="flex flex-col">
-                                                <p>{{ item.attribute?.name.en }}</p>
-                                                <p>{{ item.attribute?.name.id }}</p>
-                                                <div class="mt-1 text-xs text-gray-500">
-                                                    <p>{{ item.category?.name.en }}</p>
-                                                    <p>{{ item.category?.name.id }}</p>
+                                                    <button type="button"
+                                                        @click="moveDown(item.category_id, item.sort_order)"
+                                                        :disabled="index === group.items.length - 1 || isSaving"
+                                                        class="p-1.5 border rounded-full bg-gray-100 hover:bg-gray-200 disabled:opacity-40 disabled:cursor-not-allowed"
+                                                        title="Pindah ke bawah dalam kategori ini">
+                                                        <svg class="w-3.5 h-3.5" viewBox="0 0 18 18"
+                                                            fill="currentColor">
+                                                            <path d="M1 6h16l-8 8z"></path>
+                                                        </svg>
+                                                    </button>
                                                 </div>
                                             </div>
+                                        </td>
 
-                                        </div>
-                                    </td>
-                                    <td class="p-4 text-sm font-medium text-gray-700 whitespace-nowrap dark:text-white">
-                                        {{ item.attribute?.group?.name.en
-                                            ?? item.attribute?.group?.name.en
-                                            ?? 'Tanpa grup' }}
-                                    </td>
-                                    <td
-                                        class="max-w-sm p-4 overflow-hidden text-sm font-semibold text-gray-700 truncate xl:max-w-xs dark:text-gray-400">
-                                        {{ item.attribute?.type ?? '-' }}
-                                        <span v-if="item.attribute?.unit">
-                                            ({{ item.attribute.unit }})
-                                        </span>
-                                    </td>
-                                    <td
-                                        class="max-w-sm p-4 overflow-hidden text-sm font-semibold text-gray-700 truncate xl:max-w-xs dark:text-gray-400">
-                                        <span :class="item.is_required
+                                        <td class="flex items-center p-4 mr-2 space-x-2 whitespace-nowrap">
+
+                                            <div class="font-semibold text-sm text-gray-800">
+                                                <div class="flex flex-col">
+                                                    <div class="flex items-center space-x-1">
+                                                        <p class="capitalize">{{ item.attribute?.name.en }}</p>
+                                                        <span
+                                                            class="flex w-5 h-5 items-center justify-center rounded-full bg-amber-500 text-white text-xs">
+                                                            {{ item.sort_order }}
+                                                        </span>
+                                                    </div>
+                                                    <p class="text-xs capitalize">{{ item.attribute?.name.id }}</p>
+                                                    <div class="mt-1 text-xs text-gray-500">
+                                                        <p>{{ item.category?.name.en }}</p>
+
+                                                        <p>{{ item.category?.name.id }}</p>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="p-4 text-sm font-medium text-gray-700 whitespace-nowrap dark:text-white">
+                                            {{ item.attribute?.group?.name.en
+                                                ?? item.attribute?.group?.name.en
+                                                ?? 'Tanpa grup' }}
+                                        </td>
+                                        <td
+                                            class="max-w-sm p-4 overflow-hidden text-sm font-semibold text-gray-700 truncate xl:max-w-xs dark:text-gray-400">
+                                            {{ item.attribute?.type ?? '-' }}
+                                            <span v-if="item.attribute?.unit">
+                                                ({{ item.attribute.unit }})
+                                            </span>
+                                        </td>
+                                        <td
+                                            class="max-w-sm p-4 overflow-hidden text-sm font-semibold text-gray-700 truncate xl:max-w-xs dark:text-gray-400">
+                                            <!-- <span :class="item.is_required
                                             ? 'bg-emerald-100 text-emerald-700'
                                             : 'bg-gray-100 text-gray-600'"
                                             class="rounded-full px-2.5 py-1 text-xs font-medium">
                                             {{ item.is_required ? 'Ya' : 'Tidak' }}
-                                        </span>
-                                    </td>
-                                    <td
-                                        class="p-4 text-base font-normal text-gray-900 whitespace-nowrap dark:text-white">
-                                        <span :class="item.is_scoring
+                                        </span> -->
+                                            <ToggleSwitch v-model="item.is_required" field="is_required"
+                                                :update-url="route('admin.category-attributes.toggle-require', item.id)"
+                                                confirm success-message="Category attribute require updated" />
+                                        </td>
+                                        <td
+                                            class="p-4 text-base font-normal text-gray-900 whitespace-nowrap dark:text-white">
+                                            <!-- <span :class="item.is_scoring
                                             ? 'bg-indigo-100 text-indigo-700'
                                             : 'bg-gray-100 text-gray-600'"
                                             class="rounded-full px-2.5 py-1 text-xs font-medium">
                                             {{ item.is_scoring ? 'Aktif' : 'Nonaktif' }}
-                                        </span>
-                                    </td>
-                                    <td
-                                        class="p-4 text-base font-normal text-gray-900 whitespace-nowrap dark:text-white">
-                                        {{ item.attribute_score?.weight
-                                            ?? item.attributeScore?.weight
-                                            ?? '-' }}
-                                    </td>
+                                        </span> -->
+                                            <ToggleSwitch v-model="item.is_scoring" field="is_scoring"
+                                                :update-url="route('admin.category-attributes.toggle-score', item.id)"
+                                                confirm success-message="Category attribute scoring updated" />
+                                        </td>
+                                        <td
+                                            class="p-4 text-base font-normal text-gray-900 whitespace-nowrap dark:text-white">
+                                            {{ item.attribute_score?.weight
+                                                ?? item.attributeScore?.weight
+                                                ?? '-' }}
+                                        </td>
 
-                                    <td class="p-4 space-x-2 whitespace-nowrap">
-                                        <button @click="openEditModal(item)" type="button"
-                                            class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white rounded-lg bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
-                                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z">
-                                                </path>
-                                                <path fill-rule="evenodd"
-                                                    d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"
-                                                    clip-rule="evenodd"></path>
-                                            </svg>
-                                            Edit
-                                        </button>
-                                        <button @click="openDeleteModal(item.id)" type="button"
-                                            class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-red-600 rounded-lg hover:bg-red-800 focus:ring-4 focus:ring-red-300 dark:focus:ring-red-900">
-                                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path fill-rule="evenodd"
-                                                    d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z"
-                                                    clip-rule="evenodd"></path>
-                                            </svg>
-                                            Delete
-                                        </button>
-                                    </td>
-                                </tr>
-
+                                        <td class="p-4 space-x-2 whitespace-nowrap">
+                                            <Link
+                                                :href="route('admin.categories.scoring.edit', { category: item.category_id })"
+                                                class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white rounded-lg bg-green-700 hover:bg-green-800 focus:ring-4 focus:ring-green-300 ">
+                                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path
+                                                        d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z">
+                                                    </path>
+                                                    <path fill-rule="evenodd"
+                                                        d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"
+                                                        clip-rule="evenodd"></path>
+                                                </svg>
+                                                Scoring
+                                            </Link>
+                                            <button @click="openEditModal(item)" type="button"
+                                                class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white rounded-lg bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
+                                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path
+                                                        d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z">
+                                                    </path>
+                                                    <path fill-rule="evenodd"
+                                                        d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"
+                                                        clip-rule="evenodd"></path>
+                                                </svg>
+                                                Edit
+                                            </button>
+                                            <button @click="openDeleteModal(item.id)" type="button"
+                                                class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-red-600 rounded-lg hover:bg-red-800 focus:ring-4 focus:ring-red-300 dark:focus:ring-red-900">
+                                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path fill-rule="evenodd"
+                                                        d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z"
+                                                        clip-rule="evenodd"></path>
+                                                </svg>
+                                                Delete
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </template>
                             </tbody>
                         </table>
                     </div>
@@ -649,8 +830,7 @@ const deleteSelected = () => {
             </div>
         </div>
 
-        <PaginationMod :meta="props.categoryAttributes" :query="{ search: search }" :limit="props.page" />
-
+        <PaginationNew :pagination="categoryAttributes" />
 
         <!-- Edit Attribute Modal -->
         <Modal :show="showEditModal" maxWidth="2xl">

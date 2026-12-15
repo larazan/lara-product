@@ -32,6 +32,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('category_attribute');
+        Schema::dropIfExists('category_attributes');
     }
 };

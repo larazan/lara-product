@@ -103,7 +103,7 @@ const resetForm = () => {
 const addOption = () => {
     formAttribute.options.push({
         value: '',
-        label: emptyTranslations(),
+        label: '',
     })
 }
 
@@ -200,7 +200,7 @@ const openEditModal = (attribute) => {
         options: Array.isArray(attribute.options)
             ? attribute.options.map(option => ({
                 value: option.value ?? '',
-                label: parseTranslations(option.label),
+                label: option.label ?? '',
             }))
             : [],
 
@@ -534,7 +534,7 @@ const deleteSelected = () => {
                                             <div class="flex flex-col">
                                                 <p>{{ attribute.name.en }}</p>
                                                 <span class="text-gray-500 text-xs font-semibold">{{ attribute.name.id
-                                                }}</span>
+                                                    }}</span>
                                             </div>
 
                                         </div>
@@ -655,7 +655,7 @@ const deleteSelected = () => {
                                                 ? 'bg-gray-700 text-white shadow-md'
                                                 : 'text-gray-600 hover:bg-indigo-200'">
                                             <span class="whitespace-nowrap tracking-tighter text-[12px]">{{ tab.label
-                                                }}</span>
+                                            }}</span>
                                         </button>
                                     </div>
                                 </div>
@@ -674,7 +674,7 @@ const deleteSelected = () => {
 
                                             <input :id="`attribute-name-${tab.id}`" v-model="formAttribute.name[tab.id]"
                                                 type="text" required
-                                                :placeholder="`Enter group attribute in ${tab.label}`"
+                                                :placeholder="`Enter attribute name in ${tab.label}`"
                                                 :class="{ 'border-red-500 focus:border-red-500 focus:ring-red-500': currentNameError }"
                                                 class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 shadow-sm focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400" />
 
@@ -819,36 +819,38 @@ const deleteSelected = () => {
                                 </button>
                             </div>
 
-                            <div v-for="(option, index) in formAttribute.options" :key="index"
-                                class="grid grid-cols-1 items-start w-full gap-3 rounded-lg bg-gray-50 p-3 dark:bg-gray-700/40 sm:grid-cols-12">
-                                <div class="col-span-4 ">
-                                    <label for="form-label"
-                                        class="block mb-2 text-xs font-medium text-gray-900 dark:text-white">
-                                        Value
-                                    </label>
-                                    <input v-model="option.value" type="text" required placeholder="e.g. amoled"
-                                        class="block w-full rounded-lg border border-gray-300 bg-gray-50 px-2 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white" />
-                                </div>
-                                <div class="col-span-5 ">
-                                    <label for="form-label"
-                                        class="block mb-2 text-xs font-medium text-gray-900 dark:text-white">
-                                        Label
-                                    </label>
-                                    <input v-model="option.label" type="text" required :placeholder="`Label in `"
-                                        class="block w-full rounded-lg border border-gray-300 bg-gray-50 px-2 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white" />
-                                </div>
+                            <div class="bg-gray-100 divide-y-2 rounded-md">
+                                <div v-for="(option, index) in formAttribute.options" :key="index"
+                                    class="grid grid-cols-1 items-start w-full gap-3 rounded-lg px-3 py-2 dark:bg-gray-700/40 sm:grid-cols-12">
+                                    <div class="col-span-4 ">
+                                        <label for="form-label"
+                                            class="block mb-1 text-xs font-medium text-gray-900 dark:text-white">
+                                            Value
+                                        </label>
+                                        <input v-model="option.value" type="text" required placeholder="e.g. amoled"
+                                            class="block w-full rounded-lg border border-gray-300 bg-gray-50 px-2 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white" />
+                                    </div>
+                                    <div class="col-span-5 ">
+                                        <label for="form-label"
+                                            class="block mb-1 text-xs font-medium text-gray-900 dark:text-white">
+                                            Label
+                                        </label>
+                                        <input v-model="option.label" type="text" required :placeholder="`Label in `"
+                                            class="block w-full rounded-lg border border-gray-300 bg-gray-50 px-2 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white" />
+                                    </div>
 
-                                <div class="col-span-2">
-                                    <label for="form-label"
-                                        class="block mb-4 text-xs font-medium text-gray-900 dark:text-white">
+                                    <div class="col-span-2">
+                                        <label for="form-label"
+                                            class="block mb-3 text-xs font-medium text-gray-900 dark:text-white">
 
-                                    </label>
-                                    <button type="button" @click="removeOption(index)"
-                                        class="w-full mt-2 rounded-lg border border-red-200 px-3 py-2 text-sm text-red-600 hover:bg-red-50 dark:border-red-900"
-                                        :disabled="formAttribute.options.length <= 1"
-                                        :class="{ 'cursor-not-allowed opacity-40': formAttribute.options.length <= 1 }">
-                                        Remove
-                                    </button>
+                                        </label>
+                                        <button type="button" @click="removeOption(index)"
+                                            class="w-full mt-2 rounded-lg border border-red-200 px-3 py-2 text-sm text-red-600 hover:bg-red-50 dark:border-red-900"
+                                            :disabled="formAttribute.options.length <= 1"
+                                            :class="{ 'cursor-not-allowed opacity-40': formAttribute.options.length <= 1 }">
+                                            Remove
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
 
@@ -1005,7 +1007,7 @@ const deleteSelected = () => {
                                                 ? 'bg-gray-700 text-white shadow-md'
                                                 : 'text-gray-600 hover:bg-indigo-200'">
                                             <span class="whitespace-nowrap tracking-tighter text-[12px]">{{ tab.label
-                                                }}</span>
+                                            }}</span>
                                         </button>
                                     </div>
                                 </div>
@@ -1024,7 +1026,7 @@ const deleteSelected = () => {
 
                                             <input :id="`attribute-name-${tab.id}`" v-model="formAttribute.name[tab.id]"
                                                 type="text" required
-                                                :placeholder="`Enter group attribute in ${tab.label}`"
+                                                :placeholder="`Enter attribute name in ${tab.label}`"
                                                 :class="{ 'border-red-500 focus:border-red-500 focus:ring-red-500': currentNameError }"
                                                 class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 shadow-sm focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400" />
 
@@ -1067,9 +1069,9 @@ const deleteSelected = () => {
                                             class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">
                                             Group
                                         </label>
-                                        <button
+                                        <!-- <button
                                             class="flex justify-center px-1.5  rounded bg-indigo-600 hover:bg-indigo-700 text-sm text-white font-semibold">+
-                                        </button>
+                                        </button> -->
                                     </div>
 
                                     <!-- <select id="group" v-model="formAttribute.group_id"
@@ -1173,37 +1175,40 @@ const deleteSelected = () => {
                                 </button>
                             </div>
 
-                            <div v-for="(option, index) in formAttribute.options" :key="index"
-                                class="grid grid-cols-1 items-start w-full gap-3 rounded-lg bg-gray-50 p-3 dark:bg-gray-700/40 sm:grid-cols-12">
-                                <div class="col-span-4 ">
-                                    <label for="form-label"
-                                        class="block mb-2 text-xs font-medium text-gray-900 dark:text-white">
-                                        Value
-                                    </label>
-                                    <input v-model="option.value" type="text" required placeholder="e.g. amoled"
-                                        class="block w-full rounded-lg border border-gray-300 bg-gray-50 px-2 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white" />
-                                </div>
+                            <div class="bg-gray-100 divide-y-2 rounded-md">
 
-                                <div class="col-span-5 ">
-                                    <label for="form-label"
-                                        class="block mb-2 text-xs font-medium text-gray-900 dark:text-white">
-                                        Label
-                                    </label>
-                                    <input v-model="option.label" type="text" required :placeholder="`Label in `"
-                                        class="block w-full rounded-lg border border-gray-300 bg-gray-50 px-2 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white" />
-                                </div>
+                                <div v-for="(option, index) in formAttribute.options" :key="index"
+                                    class="grid grid-cols-1 items-start w-full gap-3 rounded-lg  px-3 py-2 dark:bg-gray-700/40 sm:grid-cols-12">
+                                    <div class="col-span-4 ">
+                                        <label for="form-label"
+                                            class="block mb-1 text-xs font-medium text-gray-900 dark:text-white">
+                                            Value
+                                        </label>
+                                        <input v-model="option.value" type="text" required placeholder="e.g. amoled"
+                                            class="block w-full rounded-lg border border-gray-300 bg-gray-50 px-2 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white" />
+                                    </div>
 
-                                <div class="col-span-2">
-                                    <label for="form-label"
-                                        class="block mb-4 text-xs font-medium text-gray-900 dark:text-white">
+                                    <div class="col-span-5 ">
+                                        <label for="form-label"
+                                            class="block mb-1 text-xs font-medium text-gray-900 dark:text-white">
+                                            Label
+                                        </label>
+                                        <input v-model="option.label" type="text" required :placeholder="`Label in `"
+                                            class="block w-full rounded-lg border border-gray-300 bg-gray-50 px-2 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white" />
+                                    </div>
 
-                                    </label>
-                                    <button type="button" @click="removeOption(index)"
-                                        class="w-full mt-2 rounded-lg border border-red-200 px-3 py-2 text-sm text-red-600 hover:bg-red-50 dark:border-red-900"
-                                        :disabled="formAttribute.options.length <= 1"
-                                        :class="{ 'cursor-not-allowed opacity-40': formAttribute.options.length <= 1 }">
-                                        Remove
-                                    </button>
+                                    <div class="col-span-2">
+                                        <label for="form-label"
+                                            class="block mb-3 text-xs font-medium text-gray-900 dark:text-white">
+
+                                        </label>
+                                        <button type="button" @click="removeOption(index)"
+                                            class="w-full mt-2 rounded-lg border border-red-200 px-3 py-2 text-sm text-red-600 hover:bg-red-50 dark:border-red-900"
+                                            :disabled="formAttribute.options.length <= 1"
+                                            :class="{ 'cursor-not-allowed opacity-40': formAttribute.options.length <= 1 }">
+                                            Remove
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
 

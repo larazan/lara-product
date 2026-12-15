@@ -336,6 +336,133 @@ class AttributeSeeder extends Seeder
             ],
         ];
 
+        // option
+        $selectOptions = [
+            // Smartphones
+            'build_material' => [
+                ['value' => 'glass', 'label' => ['en' => 'Glass', 'id' => 'Kaca']],
+                ['value' => 'aluminum', 'label' => ['en' => 'Aluminum', 'id' => 'Aluminium']],
+                ['value' => 'stainless_steel', 'label' => ['en' => 'Stainless steel', 'id' => 'Baja tahan karat']],
+                ['value' => 'titanium', 'label' => ['en' => 'Titanium', 'id' => 'Titanium']],
+                ['value' => 'plastic', 'label' => ['en' => 'Plastic', 'id' => 'Plastik']],
+                ['value' => 'leather', 'label' => ['en' => 'Leather', 'id' => 'Kulit']],
+            ],
+
+            'water_resistance' => [
+                ['value' => 'none', 'label' => ['en' => 'None', 'id' => 'Tidak ada']],
+                ['value' => 'ip54', 'label' => ['en' => 'IP54', 'id' => 'IP54']],
+                ['value' => 'ip65', 'label' => ['en' => 'IP65', 'id' => 'IP65']],
+                ['value' => 'ip67', 'label' => ['en' => 'IP67', 'id' => 'IP67']],
+                ['value' => 'ip68', 'label' => ['en' => 'IP68', 'id' => 'IP68']],
+                ['value' => 'ip69', 'label' => ['en' => 'IP69', 'id' => 'IP69']],
+            ],
+
+            'display_type' => [
+                ['value' => 'ips_lcd', 'label' => ['en' => 'IPS LCD', 'id' => 'IPS LCD']],
+                ['value' => 'tft_lcd', 'label' => ['en' => 'TFT LCD', 'id' => 'TFT LCD']],
+                ['value' => 'oled', 'label' => ['en' => 'OLED', 'id' => 'OLED']],
+                ['value' => 'amoled', 'label' => ['en' => 'AMOLED', 'id' => 'AMOLED']],
+                ['value' => 'super_amoled', 'label' => ['en' => 'Super AMOLED', 'id' => 'Super AMOLED']],
+                ['value' => 'dynamic_amoled', 'label' => ['en' => 'Dynamic AMOLED', 'id' => 'Dynamic AMOLED']],
+                ['value' => 'ltpo_amoled', 'label' => ['en' => 'LTPO AMOLED', 'id' => 'LTPO AMOLED']],
+            ],
+
+            // Laptops
+            'laptop_material' => [
+                ['value' => 'plastic', 'label' => ['en' => 'Plastic', 'id' => 'Plastik']],
+                ['value' => 'aluminum', 'label' => ['en' => 'Aluminum', 'id' => 'Aluminium']],
+                ['value' => 'magnesium_alloy', 'label' => ['en' => 'Magnesium alloy', 'id' => 'Paduan magnesium']],
+                ['value' => 'carbon_fiber', 'label' => ['en' => 'Carbon fiber', 'id' => 'Serat karbon']],
+                ['value' => 'stainless_steel', 'label' => ['en' => 'Stainless steel', 'id' => 'Baja tahan karat']],
+            ],
+
+            'laptop_panel_type' => [
+                ['value' => 'ips', 'label' => ['en' => 'IPS', 'id' => 'IPS']],
+                ['value' => 'tn', 'label' => ['en' => 'TN', 'id' => 'TN']],
+                ['value' => 'va', 'label' => ['en' => 'VA', 'id' => 'VA']],
+                ['value' => 'oled', 'label' => ['en' => 'OLED', 'id' => 'OLED']],
+                ['value' => 'amoled', 'label' => ['en' => 'AMOLED', 'id' => 'AMOLED']],
+                ['value' => 'mini_led', 'label' => ['en' => 'Mini LED', 'id' => 'Mini LED']],
+            ],
+
+            'graphics_type' => [
+                ['value' => 'integrated', 'label' => ['en' => 'Integrated graphics', 'id' => 'Grafis terintegrasi']],
+                ['value' => 'dedicated', 'label' => ['en' => 'Dedicated graphics', 'id' => 'Grafis diskrit']],
+                ['value' => 'hybrid', 'label' => ['en' => 'Hybrid graphics', 'id' => 'Grafis hybrid']],
+            ],
+
+            'storage_type' => [
+                ['value' => 'hdd', 'label' => ['en' => 'HDD', 'id' => 'HDD']],
+                ['value' => 'sata_ssd', 'label' => ['en' => 'SATA SSD', 'id' => 'SATA SSD']],
+                ['value' => 'nvme_ssd', 'label' => ['en' => 'NVMe SSD', 'id' => 'NVMe SSD']],
+                ['value' => 'emmc', 'label' => ['en' => 'eMMC', 'id' => 'eMMC']],
+            ],
+
+            // Headphones & Earbuds
+            'headphone_type' => [
+                ['value' => 'over_ear', 'label' => ['en' => 'Over-ear', 'id' => 'Over-ear']],
+                ['value' => 'on_ear', 'label' => ['en' => 'On-ear', 'id' => 'On-ear']],
+                ['value' => 'in_ear', 'label' => ['en' => 'In-ear', 'id' => 'In-ear']],
+                ['value' => 'earbuds', 'label' => ['en' => 'Earbuds', 'id' => 'Earbuds']],
+                ['value' => 'open_ear', 'label' => ['en' => 'Open-ear', 'id' => 'Open-ear']],
+                ['value' => 'bone_conduction', 'label' => ['en' => 'Bone conduction', 'id' => 'Konduksi tulang']],
+            ],
+
+            // Televisions
+            'tv_panel_type' => [
+                ['value' => 'led', 'label' => ['en' => 'LED', 'id' => 'LED']],
+                ['value' => 'qled', 'label' => ['en' => 'QLED', 'id' => 'QLED']],
+                ['value' => 'neo_qled', 'label' => ['en' => 'Neo QLED', 'id' => 'Neo QLED']],
+                ['value' => 'oled', 'label' => ['en' => 'OLED', 'id' => 'OLED']],
+                ['value' => 'qd_oled', 'label' => ['en' => 'QD-OLED', 'id' => 'QD-OLED']],
+                ['value' => 'mini_led', 'label' => ['en' => 'Mini LED', 'id' => 'Mini LED']],
+            ],
+
+            // Digital Cameras
+            'camera_sensor_type' => [
+                ['value' => 'full_frame', 'label' => ['en' => 'Full-frame', 'id' => 'Full-frame']],
+                ['value' => 'aps_c', 'label' => ['en' => 'APS-C', 'id' => 'APS-C']],
+                ['value' => 'micro_four_thirds', 'label' => ['en' => 'Micro Four Thirds', 'id' => 'Micro Four Thirds']],
+                ['value' => 'one_inch', 'label' => ['en' => '1-inch', 'id' => '1 inci']],
+                ['value' => 'medium_format', 'label' => ['en' => 'Medium format', 'id' => 'Medium format']],
+            ],
+
+            // Smartwatches
+            'watch_display_type' => [
+                ['value' => 'amoled', 'label' => ['en' => 'AMOLED', 'id' => 'AMOLED']],
+                ['value' => 'oled', 'label' => ['en' => 'OLED', 'id' => 'OLED']],
+                ['value' => 'lcd', 'label' => ['en' => 'LCD', 'id' => 'LCD']],
+                ['value' => 'transflective', 'label' => ['en' => 'Transflective', 'id' => 'Transflective']],
+                ['value' => 'memory_lcd', 'label' => ['en' => 'Memory LCD', 'id' => 'Memory LCD']],
+                ['value' => 'e_ink', 'label' => ['en' => 'E-Ink', 'id' => 'E-Ink']],
+            ],
+
+            // Refrigerators
+            'fridge_door_type' => [
+                ['value' => 'single_door', 'label' => ['en' => 'Single door', 'id' => 'Satu pintu']],
+                ['value' => 'double_door', 'label' => ['en' => 'Double door', 'id' => 'Dua pintu']],
+                ['value' => 'side_by_side', 'label' => ['en' => 'Side-by-side', 'id' => 'Side-by-side']],
+                ['value' => 'french_door', 'label' => ['en' => 'French door', 'id' => 'French door']],
+                ['value' => 'multi_door', 'label' => ['en' => 'Multi-door', 'id' => 'Multi-pintu']],
+                ['value' => 'chest_freezer', 'label' => ['en' => 'Chest freezer', 'id' => 'Freezer box']],
+            ],
+
+            'fridge_cooling_system' => [
+                ['value' => 'direct_cool', 'label' => ['en' => 'Direct cooling', 'id' => 'Pendinginan langsung']],
+                ['value' => 'no_frost', 'label' => ['en' => 'No Frost', 'id' => 'Tanpa bunga es']],
+                ['value' => 'multi_air_flow', 'label' => ['en' => 'Multi Air Flow', 'id' => 'Multi Air Flow']],
+                ['value' => 'dual_cooling', 'label' => ['en' => 'Dual Cooling', 'id' => 'Pendinginan ganda']],
+            ],
+
+            // Washing Machines
+            'washer_type' => [
+                ['value' => 'front_load', 'label' => ['en' => 'Front load', 'id' => 'Bukaan depan']],
+                ['value' => 'top_load', 'label' => ['en' => 'Top load', 'id' => 'Bukaan atas']],
+                ['value' => 'twin_tub', 'label' => ['en' => 'Twin tub', 'id' => 'Dua tabung']],
+                ['value' => 'washer_dryer', 'label' => ['en' => 'Washer dryer', 'id' => 'Mesin cuci dan pengering']],
+            ],
+        ];
+
         DB::transaction(function () use ($definitions) {
             foreach ($definitions as $categorySlug => $groups) {
                 $category = Category::where('slug', $categorySlug)->first();
@@ -399,6 +526,12 @@ class AttributeSeeder extends Seeder
                         $attribute->description = null;
                         $attribute->unit = $unit;
                         $attribute->type = $type;
+
+                        // Assign options berdasarkan slug dan tipe atribut
+                        $attribute->options = in_array($type, ['select', 'multiselect'], true)
+                            ? ($selectOptions[$slug] ?? [])
+                            : null;
+
                         $attribute->is_filterable = $isFilterable;
                         $attribute->is_comparable = $isComparable;
                         $attribute->sort_order = $index + 1;

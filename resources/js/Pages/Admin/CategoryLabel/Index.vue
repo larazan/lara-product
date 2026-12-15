@@ -8,6 +8,7 @@ import ConfirmModal from '../Components/ConfirmModal.vue';
 import PaginationMod from '../Components/PaginationMod.vue';
 import SearchDropdownAlt from '../Components/SearchDropdownAlt.vue';
 import SearchDropdownSelect from '../Components/SearchDropdownSelect.vue';
+import SearchSelect from '../Components/SearchSelect.vue';
 
 const props = defineProps({
     pageNumber: Number,
@@ -27,6 +28,13 @@ const props = defineProps({
     locales: {
         type: Array,
         default: () => ['en', 'id'],
+    },
+    filters: {
+        type: Object,
+        default: () => ({
+            category_id: '',
+            search: '',
+        }),
     },
 });
 
@@ -145,11 +153,22 @@ const groupedLabels = computed(() => {
     return groups
 })
 
-const selectedLabel = computed(() =>
-    props.availableLabels.find(
-        item => Number(item.id) === Number(formCatLabel.label_id)
+const selectedLabel = computed(() => {
+    const rawId =
+        typeof formCatLabel.label_id === 'object' && formCatLabel.label_id !== null
+            ? formCatLabel.label_id.id
+            : formCatLabel.label_id
+
+    if (rawId === null || rawId === undefined || rawId === '') {
+        return null
+    }
+
+    return (
+        props.availableLabels.find(
+            item => Number(item.id) === Number(rawId)
+        ) ?? null
     )
-)
+})
 
 // ---------------------------------------------------------
 // MODAL STATES
@@ -295,15 +314,15 @@ const deleteLabel = () => {
 // ---------------------------------------------------------
 
 // const search = ref(props.search ?? '');
-const search = ref(
-    typeof props.search === 'string'
-        ? props.search
-        : props.search?.q ?? ''
-)
+// const search = ref(
+//     typeof props.search === 'string'
+//         ? props.search
+//         : props.search?.q ?? ''
+// )
 
-watch(search, (value) => {
-    router.get('/admin/category-labels', { q: value }, { preserveState: true, preserveScroll: true, replace: true })
-});
+// watch(search, (value) => {
+//     router.get('/admin/category-labels', { q: value }, { preserveState: true, preserveScroll: true, replace: true })
+// });
 
 // ---------------------------------------------------------
 // SELECT ALL
@@ -370,6 +389,33 @@ const severityClass = (severity) => {
     return classes[severity] || classes.info
 }
 
+
+// ---------------------------------------------------------
+// FILTER
+// ---------------------------------------------------------
+
+const currentCategory = ref(
+    props.filters?.category_id ?? props.selectedCategory?.id ?? ''
+);
+
+const search = ref(props.filters?.search ?? '');
+
+const filterData = () => {
+    router.get(
+        route('admin.category-labels.index'),
+        {
+            category_id: currentCategory.value || undefined,
+            search: search.value || undefined,
+        },
+        {
+            preserveState: true,
+            preserveScroll: true,
+            replace: true,
+        }
+    );
+};
+
+
 </script>
 
 <template>
@@ -384,11 +430,14 @@ const severityClass = (severity) => {
             <div class="w-full mb-1">
                 <div class="mb-4">
                     <!-- breadcrumb -->
-                    <!-- <pre>{{ props.categoryLabels }}</pre> -->
+                    <!-- <pre>{{ props.availableLabels }}</pre> -->
 
                     <!-- end breadcrumb -->
-                    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">All Category labels
+                    <h1 class="text-2xl font-bold text-gray-900 sm:text-2xl dark:text-white">All Category labels
                     </h1>
+                    <p class="mt-1 text-sm text-gray-500">
+                        Atur label yang tersedia untuk setiap kategori produk.
+                    </p>
                 </div>
                 <div class="sm:flex">
                     <div
@@ -468,14 +517,17 @@ const severityClass = (severity) => {
         <!-- Filters -->
         <form @submit.prevent="filterData"
             class="flex flex-col gap-3 rounded-xl border border-gray-200 bg-white p-4 sm:flex-row">
-            <select name="category_id" :value="currentCategory"
+            <!-- <select name="category_id" :value="currentCategory"
                 class="rounded-lg border-gray-300 text-sm focus:border-indigo-500 focus:ring-indigo-500 sm:w-64">
                 <option value="">Semua kategori</option>
                 <option v-for="category in categories" :key="category.id" :value="category.id">
                     {{ categoryName(category) }}
                 </option>
-            </select>
-
+            </select> -->
+            <SearchSelect v-model="currentCategory" name="category_id" :items="categories" value-key="id"
+                :display-formatter="categoryName" placeholder="Semua kategori" search-placeholder="Cari kategori..."
+                empty-value=""
+                button-class="rounded-lg border-gray-300 text-sm focus:border-indigo-500 focus:ring-indigo-500 sm:w-64" />
             <input name="search" :value="search" type="search" placeholder="Cari kategori atau atribut..."
                 class="flex-1 rounded-lg border-gray-300 text-sm focus:border-indigo-500 focus:ring-indigo-500" />
 
@@ -645,7 +697,8 @@ const severityClass = (severity) => {
             </div>
         </div>
 
-        <PaginationMod :meta="props.categoryLabels" :query="{ search: search }" :limit="props.page" />
+        <PaginationMod :meta="props.categoryLabels" :query="{ category_id: currentCategory, search: search }"
+            :limit="props.pageNumber" />
 
 
         <!-- Edit Label Modal -->
@@ -714,14 +767,16 @@ const severityClass = (severity) => {
 
                                 <div v-if="selectedLabel" class="mt-3 rounded-lg bg-gray-50 p-3 text-sm text-gray-600">
                                     <div>
-                                        Tipe: {{ selectedLabel.type ?? '-' }}
+                                        Tipe: {{ typeLabel(selectedLabel.label_type ?? selectedLabel.type) || '-' }}
                                     </div>
                                     <div>
                                         Grup:
                                         {{
-                                            selectedLabel.label_group?.name ??
-                                            selectedLabel.labelGroup?.name ??
-                                            'Tanpa grup'
+                                            groupName(
+                                                selectedLabel.group?.name ??
+                                                selectedLabel.label_group?.name ??
+                                        selectedLabel.labelGroup?.name
+                                        )
                                         }}
                                     </div>
                                 </div>

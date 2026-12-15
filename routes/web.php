@@ -30,6 +30,9 @@ use App\Http\Controllers\Admin\ProductLabelController;
 use App\Http\Controllers\Admin\ReportController as ReportAdminController;
 use App\Http\Controllers\Admin\SettingController as SettingAdminController;
 use App\Http\Controllers\Admin\UserController as UserAdminController;
+use App\Http\Controllers\Admin\CategoryScoringController;
+use App\Http\Controllers\Admin\ProductScoringController;
+
 
 use App\Http\Controllers\Admin\Product\ProductAffiliateController;
 use App\Http\Controllers\Admin\Product\ProductFaqController;
@@ -42,7 +45,7 @@ use App\Http\Controllers\Admin\Product\ProductSafetyInstructionController;
 use App\Http\Controllers\Admin\AdPackageController;
 use App\Http\Controllers\Admin\AdPlacementController;
 use App\Http\Controllers\Admin\AdPlacementRateController;
-
+use App\Http\Controllers\Admin\CategoryAttributeController as AdminCategoryAttributeController;
 use App\Http\Controllers\HomeController;
 
 
@@ -110,6 +113,13 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::put('/categories/{category}/toggle', [CategoryAdminController::class, 'toggle'])->name('admin.categories.toggle');
     Route::delete('/categories/bulk-delete', [CategoryAdminController::class, 'bulkDelete'])->name('admin.categories.bulk-delete');
 
+    // Category Scoring
+    Route::get('categories/{category}/index', [CategoryScoringController::class, 'index'])->name('admin.categories.scoring.index');
+    Route::get('categories/{category}/scoring', [CategoryScoringController::class, 'edit'])->name('admin.categories.scoring.edit');
+
+    Route::put('categories/{category}/scoring', [CategoryScoringController::class, 'update'])->name('admin.categories.scoring.update');
+
+
     // category article
     Route::get('/category-articles', [CategoryArticleController::class, 'index'])->name('admin.category-article.index');
     Route::post('/category-article/create', [CategoryArticleController::class, 'store'])->name('admin.category-article.create');
@@ -118,19 +128,17 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::put('/category-articles/{id}/toggle', [CategoryArticleController::class, 'toggle'])->name('admin.category-article.toggle');
 
     // category attribute
-    // Route::resource(
-    //     'category-attributes',
-    //     CategoryAttributeController::class
-    // )->except(['show']);
-    Route::get('/category-attributes', [CategoryAttributeController::class, 'index'])->name('admin.category-attributes.index');
+    Route::get('/category-attributes', [AdminCategoryAttributeController::class, 'index'])->name('admin.category-attributes.index');
     Route::get('/category-attribute/create', [CategoryAttributeController::class, 'create'])->name('admin.category-attribute.create');
     Route::post('/category-attribute/store', [CategoryAttributeController::class, 'store'])->name('admin.category-attribute.store');
     Route::put('/category-attribute/edit/{id}', [CategoryAttributeController::class, 'edit'])->name('admin.category-attribute.edit');
     Route::put('/category-attribute/update/{id}', [CategoryAttributeController::class, 'update'])->name('admin.category-attribute.update');
     Route::delete('/category-attribute/delete/{id}', [CategoryAttributeController::class, 'destroy'])->name('admin.category-attribute.destroy');
-    Route::put('/category-attributes/{attribute}/require', [CategoryAttributeController::class, 'require'])->name('admin.category-attributes.toggle');
-    Route::put('/category-attributes/{attribute}/score', [CategoryAttributeController::class, 'score'])->name('admin.category-attributes.toggle');
+    Route::put('/category-attributes/{attribute}/require', [CategoryAttributeController::class, 'toggleRequire'])->name('admin.category-attributes.toggle-require');
+    Route::put('/category-attributes/{attribute}/score', [CategoryAttributeController::class, 'toggleScore'])->name('admin.category-attributes.toggle-score');
     Route::delete('/category-attributes/bulk-delete', [CategoryAttributeController::class, 'bulkDelete'])->name('admin.category-attributes.bulk-delete');
+    Route::patch('/category-attributes/move', [CategoryAttributeController::class, 'move'])->name('category-attributes.move');
+    Route::patch('/category-attributes/reorder', [CategoryAttributeController::class, 'reorder'])->name('category-attributes.reorder');
 
     // category label
     Route::get('/category-labels', [CategoryLabelController::class, 'index'])->name('admin.category-labels.index');
@@ -252,6 +260,24 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
         Route::put('labels/{label}', [ProductLabelController::class, 'update'])->name('labels.update');
         Route::delete('labels/{label}', [ProductLabelController::class, 'destroy'])->name('labels.destroy');
     });
+
+
+    // Product Scoring
+    Route::get(
+        'products/{product}/scoring',
+        [ProductScoringController::class, 'show']
+    )->name('admin.products.scoring.show');
+
+    Route::post(
+        'products/{product}/scoring/recalculate',
+        [ProductScoringController::class, 'recalculate']
+    )->name('admin.products.scoring.recalculate');
+
+    Route::put(
+        'products/{product}/scoring/{attributeScore}',
+        [ProductScoringController::class, 'updateAttribute']
+    )->name('admin.products.scoring.attribute.update');
+
 
     Route::delete('/product/delete/{id}', [ProductAdminController::class, 'destroy'])->name('admin.product.destroy');
     Route::put('/products/{product}/toggle', [ProductAdminController::class, 'toggle'])->name('admin.products.toggle');

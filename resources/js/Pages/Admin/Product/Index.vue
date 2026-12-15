@@ -11,6 +11,7 @@ import MyEditor from '../Components/MyEditor.vue';
 import { limitWords } from '@/Utils/text.js'
 import { VueDatePicker } from '@vuepic/vue-datepicker';
 import '@vuepic/vue-datepicker/dist/main.css';
+import SearchSelect from '../Components/SearchSelect.vue';
 
 const props = defineProps({
     page: Number,
@@ -21,6 +22,13 @@ const props = defineProps({
     companies: Object,
     search: Object,
     locales: Array,
+    filters: {
+        type: Object,
+        default: () => ({
+            category_id: '',
+            search: '',
+        }),
+    },
 });
 
 const page = usePage()
@@ -204,11 +212,11 @@ const deleteProduct = async () => {
 }
 
 // search
-const search = ref(props.search ?? '');
+// const search = ref(props.search ?? '');
 
-watch(search, (value) => {
-    router.get('/admin/products', { q: value }, { preserveState: true, replace: true })
-});
+// watch(search, (value) => {
+//     router.get('/admin/products', { q: value }, { preserveState: true, replace: true })
+// });
 
 
 // delete selected
@@ -248,6 +256,32 @@ const deleteSelected = () => {
     })
 }
 
+
+// ---------------------------------------------------------
+// FILTER
+// ---------------------------------------------------------
+
+const currentCategory = ref(
+    props.filters?.category_id ?? props.selectedCategory?.id ?? ''
+);
+
+const search = ref(props.filters?.search ?? '');
+
+const filterData = () => {
+    router.get(
+        route('admin.category-labels.index'),
+        {
+            category_id: currentCategory.value || undefined,
+            search: search.value || undefined,
+        },
+        {
+            preserveState: true,
+            preserveScroll: true,
+            replace: true,
+        }
+    );
+};
+
 </script>
 
 <template>
@@ -264,7 +298,7 @@ const deleteSelected = () => {
                     <!-- breadcrumb -->
                     <!-- <pre>{{ props.products }}</pre> -->
                     <!-- end breadcrumb -->
-                    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">All products</h1>
+                    <h1 class="text-2xl font-bold text-gray-900 sm:text-2xl dark:text-white">All Products</h1>
                 </div>
                 <div class="sm:flex">
                     <div
@@ -341,6 +375,27 @@ const deleteSelected = () => {
                 </div>
             </div>
         </div>
+        <!-- Filters -->
+        <form @submit.prevent="filterData"
+            class="flex flex-col gap-3 rounded-xl border border-gray-200 bg-white p-4 sm:flex-row">
+
+            <SearchSelect v-model="currentCategory" name="category_id" :items="categories" value-key="id"
+                :display-formatter="categoryName" placeholder="Semua kategori" search-placeholder="Cari kategori..."
+                empty-value=""
+                button-class="rounded-lg border-gray-300 text-sm focus:border-indigo-500 focus:ring-indigo-500 sm:w-64" />
+            <input name="search" :value="search" type="search" placeholder="Cari produk..."
+                class="flex-1 rounded-lg border-gray-300 text-sm focus:border-indigo-500 focus:ring-indigo-500" />
+
+            <button type="submit"
+                class="rounded-lg bg-gray-900 px-5 py-2 text-sm font-medium text-white hover:bg-gray-700">
+                Cari
+            </button>
+
+            <Link :href="route('admin.products.index')"
+                class="rounded-lg border border-gray-300 px-4 py-2 text-center text-sm font-medium text-gray-700 hover:bg-gray-50">
+                Reset
+            </Link>
+        </form>
         <div class="flex flex-col">
             <div class="overflow-x-auto">
                 <div class="inline-block min-w-full align-middle">

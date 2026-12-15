@@ -238,6 +238,16 @@ class Product extends Model
     {
         return $this->hasMany(ProductFormStep::class);
     }
+
+    public function attributeScores()
+    {
+        return $this->hasMany(ProductAttributeScore::class);
+    }
+
+    public function score()
+    {
+        return $this->hasOne(ProductScore::class);
+    }
     
     /*
     |--------------------------------------------------------------------------

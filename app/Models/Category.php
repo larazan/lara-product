@@ -34,9 +34,11 @@ class Category extends Model
         'is_active' => 'boolean',
     ];
 
+    protected $primaryKey = 'id';
+
     public function getRouteKeyName()
     {
-        return 'slug';
+        return 'id';
     }
 
 
