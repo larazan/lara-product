@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useForm } from '@inertiajs/vue3'
+import ImageUploader from '../../Components/ImageUploader.vue';
 
 const props = defineProps({
     form: {
@@ -243,6 +244,8 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+
+    <pre>{{ props.form }}</pre>
     <form class="space-y-8" @submit.prevent="submit">
         <!-- Images -->
         <section class="space-y-4">
@@ -255,6 +258,9 @@ onBeforeUnmount(() => {
                 </div>
                 <span class="text-sm text-gray-500">{{ totalImageCount }} / {{ maxImages }} gambar</span>
             </div>
+
+            <!-- <ImageUploader :max-files="8" :max-size-mb="5" v-model="form.images"
+                v-model:primaryIndex="mainImageIndex" /> -->
 
             <div class="rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 p-6 text-center">
                 <input ref="imageInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple
@@ -413,7 +419,7 @@ onBeforeUnmount(() => {
                     <div class="flex items-start justify-between gap-3 p-3">
                         <div class="min-w-0">
                             <p class="truncate text-sm font-medium text-gray-800" :title="preview.name">{{ preview.name
-                                }}</p>
+                            }}</p>
                             <p class="mt-1 text-xs text-gray-500">{{ preview.size }}</p>
                         </div>
                         <button type="button" :disabled="isSaving"

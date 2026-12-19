@@ -42,4 +42,16 @@ class ProductFaqController extends Controller
 
         return back()->with('success', 'FAQ berhasil dihapus.');
     }
+
+    public function updateOrder(Request $request, Product $product, ProductFaq $faq)
+    {
+        $order = $request->input('order');
+
+        foreach ($order as $index => $id) {
+            $product->faqs()->where('id', $id)->update(['order_position' => $index + 1]);
+        }
+
+        // return back()->with('success', 'FAQ order updated successfully!');
+        return response()->json(['success' => true]);
+    }
 }

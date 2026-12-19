@@ -15,7 +15,7 @@ class ProductScoringController extends Controller
     {
         $product->load([
             'category.categoryAttributes.attribute.group',
-            'category.categoryAttributes.score',
+            // 'category.categoryAttributes.score',
             'attributeScores.categoryAttribute.attribute.group',
             'score',
         ]);

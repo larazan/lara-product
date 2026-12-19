@@ -7,15 +7,19 @@ import { router, Head, useForm, usePage } from '@inertiajs/vue3';
 import ConfirmModal from '../Components/ConfirmModal.vue';
 import PaginationMod from '../Components/PaginationMod.vue';
 import ImageUploadMod from '../Components/ImageUploadMod.vue';
-import MyEditor from '../Components/MyEditor.vue';
 import { limitWords } from '@/Utils/text.js'
-import SearchDropdown from '../Components/SearchDropdown.vue';
 import SearchDropdownSelect from '../Components/SearchDropdownSelect.vue';
 
 const props = defineProps({
     pageNumber: Number,
-    categories: Object,
-    groups: Object,
+    categories: {
+        type: Array,
+        default: () => [],
+    },
+    groups: {
+        type: Object,
+        required: true,
+    },
     search: Object,
     locales: {
         type: Array,
@@ -222,9 +226,9 @@ const openDeleteModal = (id) => {
 }
 
 // delete method
-const deleteGroup = async () => {
+const deleteGroup = () => {
     try {
-        await router.delete('/admin/attribute-group/delete/' + idDeleteGroup.value, {
+        router.delete('/admin/attribute-group/delete/' + idDeleteGroup.value, {
             onSuccess: page => {
                 Swal.fire({
                     toast: true,
@@ -282,10 +286,144 @@ const deleteSelected = () => {
         data: { ids: selected.value },
         preserveScroll: true,
         onSuccess: () => {
-            selected.value = []
+            Swal.fire({
+                toast: true,
+                icon: 'success',
+                position: 'top-end',
+                showConfirmButton: false,
+                title: page.props.flash.success
+            }),
+                selected.value = []
         },
     })
 }
+
+// Move up & down
+const items = ref([]);
+const isSaving = ref(false);
+
+const syncItems = (source) => {
+    const rows = Array.isArray(source)
+        ? source
+        : source?.data ?? [];
+
+    items.value = rows.map((item, idx) => ({
+        ...item,
+        order: item.order ?? idx + 1,
+    }));
+};
+
+watch(
+    () => props.groups,
+    (newVal) => syncItems(newVal),
+    { immediate: true, deep: true }
+);
+
+// Normalisasi ulang order per category_id agar selalu 1, 2, 3, ...
+const normalizeSortOrderByCategory = (categoryId) => {
+    let counter = 1;
+    items.value.forEach((row) => {
+        if (row.category_id === categoryId) {
+            row.order = counter++;
+        }
+    });
+};
+
+const persistOrder = (categoryId) => {
+    isSaving.value = true;
+
+    const categoryRows = items.value
+        .filter((row) => row.category_id === categoryId)
+        .map((row, idx) => ({
+            id: row.id,
+            order: idx + 1,
+        }));
+
+    router.patch(
+        route('admin.attribute-groups.reorder'),
+        {
+            category_id: categoryId,
+            orders: categoryRows,
+        },
+        {
+            onSuccess: (page) => {
+                Swal.fire({
+                    toast: true,
+                    icon: 'success',
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    title: page.props.flash.success
+                })
+
+            },
+            preserveScroll: true,
+            preserveState: true,
+            onError: () => {
+                syncItems(props.groups);
+            },
+            onFinish: () => {
+                isSaving.value = false;
+            },
+        }
+    );
+};
+
+// Cari index item di array berdasarkan category_id dan order
+const findItemIndex = (categoryId, sortOrder) => {
+    return items.value.findIndex(
+        (row) => row.category_id === categoryId && row.order === sortOrder
+    );
+};
+
+// Cari index tetangga terdekat di category_id yang sama
+const findNeighborIndex = (categoryId, currentIndex, direction) => {
+    const step = direction === 'up' ? -1 : 1;
+    let cursor = currentIndex + step;
+
+    while (cursor >= 0 && cursor < items.value.length) {
+        if (items.value[cursor].category_id === categoryId) {
+            return cursor;
+        }
+        cursor += step;
+    }
+
+    return -1;
+};
+
+const moveUp = (categoryId, sortOrder) => {
+    if (isSaving.value) return;
+
+    const currentIndex = findItemIndex(categoryId, sortOrder);
+    if (currentIndex === -1) return;
+
+    const targetIndex = findNeighborIndex(categoryId, currentIndex, 'up');
+    if (targetIndex === -1) return;
+
+    const temp = items.value[currentIndex];
+    items.value[currentIndex] = items.value[targetIndex];
+    items.value[targetIndex] = temp;
+
+    normalizeSortOrderByCategory(categoryId);
+    persistOrder(categoryId);
+};
+
+const moveDown = (categoryId, sortOrder) => {
+    if (isSaving.value) return;
+
+    const currentIndex = findItemIndex(categoryId, sortOrder);
+    if (currentIndex === -1) return;
+
+    const targetIndex = findNeighborIndex(categoryId, currentIndex, 'down');
+    if (targetIndex === -1) return;
+
+    const temp = items.value[currentIndex];
+    items.value[currentIndex] = items.value[targetIndex];
+    items.value[targetIndex] = temp;
+
+    normalizeSortOrderByCategory(categoryId);
+    persistOrder(categoryId);
+};
+
 
 </script>
 
@@ -405,6 +543,26 @@ const deleteSelected = () => {
                                                 {{ ((props.groups.current_page - 1) * props.groups.per_page) +
                                                     index + 1 }}
                                             </div>
+                                            <!-- Move Up / Move Down Controls -->
+                                            <div class="flex flex-col items-center space-y-2">
+                                                <button type="button" @click="moveUp(group.category_id, group.order)"
+                                                    :disabled="findNeighborIndex(group.category_id, index, 'up') === -1 || isSaving"
+                                                    class="p-1.5 border rounded-full bg-gray-100 hover:bg-gray-200 disabled:opacity-40 disabled:cursor-not-allowed"
+                                                    title="Pindah ke atas">
+                                                    <svg class="w-3.5 h-3.5" viewBox="0 0 18 18" fill="currentColor">
+                                                        <path d="M1 12h16L9 4z"></path>
+                                                    </svg>
+                                                </button>
+
+                                                <button type="button" @click="moveDown(group.category_id, group.order)"
+                                                    :disabled="findNeighborIndex(group.category_id, index, 'down') === -1 || isSaving"
+                                                    class="p-1.5 border rounded-full bg-gray-100 hover:bg-gray-200 disabled:opacity-40 disabled:cursor-not-allowed"
+                                                    title="Pindah ke bawah">
+                                                    <svg class="w-3.5 h-3.5" viewBox="0 0 18 18" fill="currentColor">
+                                                        <path d="M1 6h16l-8 8z"></path>
+                                                    </svg>
+                                                </button>
+                                            </div>
                                         </div>
                                     </td>
 
@@ -429,7 +587,7 @@ const deleteSelected = () => {
                                                 <div class="flex items-center space-x-1">
                                                     <p>{{ group.name.en }}</p> <span
                                                         class="flex w-5 h-5 items-center justify-center rounded-full bg-amber-500 text-white text-xs">
-                                                        {{ group.id }}
+                                                        {{ group.order }}
                                                     </span>
                                                 </div>
                                                 <p class="text-xs text-gray-500">{{ group.name.id }}</p>
@@ -484,7 +642,7 @@ const deleteSelected = () => {
             </div>
         </div>
 
-        <PaginationMod :meta="props.groups.meta" :query="{ search: search }" :limit="props.page" />
+        <PaginationMod :meta="props.groups" :query="{ search: search }" :limit="props.pageNumber" />
 
         <!-- Edit Group Modal -->
         <Modal :show="showEditModal" maxWidth="xl">
@@ -521,7 +679,7 @@ const deleteSelected = () => {
                                                 ? 'bg-gray-700 text-white shadow-md'
                                                 : 'text-gray-600 hover:bg-indigo-200'">
                                             <span class="whitespace-nowrap tracking-tighter text-[12px]">{{ tab.label
-                                            }}</span>
+                                                }}</span>
                                         </button>
                                     </div>
                                 </div>
@@ -659,7 +817,7 @@ const deleteSelected = () => {
                                                 ? 'bg-gray-700 text-white shadow-md'
                                                 : 'text-gray-600 hover:bg-indigo-200'">
                                             <span class="whitespace-nowrap tracking-tighter text-[12px]">{{ tab.label
-                                            }}</span>
+                                                }}</span>
                                         </button>
                                     </div>
                                 </div>

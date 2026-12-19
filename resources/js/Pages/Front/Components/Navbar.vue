@@ -61,7 +61,7 @@ onMounted(() => {
     <nav class="fixed z-30 w-full bg-black border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700">
         <div class="px-3 py-2 lg:px-5 lg:pl-3">
             <div class="flex items-center justify-between">
-                <div class="flex items-center justify-start">
+                <div class="w-4/12 flex items-center justify-start">
                     <button id="toggleSidebarMobile" aria-expanded="true" aria-controls="sidebar"
                         class="p-1 text-white rounded-2xl cursor-pointer lg:hidden  focus:bg-gray-100 focus:text-black dark:focus:bg-gray-700 focus:ring-2 focus:ring-gray-100 dark:focus:ring-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
                         <svg id="toggleSidebarMobileHamburger" class="w-5 h-5" aria-hidden="true"
@@ -69,33 +69,25 @@ onMounted(() => {
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M1 1h15M1 7h15M1 13h15"></path>
                         </svg>
-
                     </button>
+                </div>
+                <div class="w-4/12 flex justify-center">
                     <Link :href="route('home')" class="flex items-center ml-2 md:mr-24">
                         <img src="/frontend/images/versus.svg" class="h-5 md:h-5 mr-3" alt="Versus" />
-
                     </Link>
-
                 </div>
-                <div class="w-6/12">
-
-                    <div class="relative mt-0 lg:w-96">
-                        <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                            <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" fill="currentColor"
-                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                                <path fill-rule="evenodd"
-                                    d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
-                                    clip-rule="evenodd"></path>
-                            </svg>
-                        </div>
-                        <input @click="searchRef.openModal()" readonly
-                            class="bg-gray-50 border border-gray-300 text-gray-700 text-sm placeholder:text-xs md:text-base rounded-md placeholder:text-gray-400 placeholder:font-semibold focus:ring-black focus:border-black block w-full pl-10 md:pl-12 p-2 md:p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                            placeholder="Search">
-                    </div>
-
-                </div>
-                <div class="flex items-center">
-
+                <div class="w-4/12 flex items-center justify-end">
+                    <!-- Search -->
+                    <button @click="searchRef.openModal()" type="button"
+                        class="p-1 text-white rounded-lg lg:hidden hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
+                        <span class="sr-only">Search</span>
+                        <!-- Search icon -->
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd"
+                                d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+                                clip-rule="evenodd"></path>
+                        </svg>
+                    </button>
                     <button id="theme-toggle" data-tooltip-target="tooltip-toggle" type="button"
                         class="hidden text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5">
                         <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"
@@ -121,7 +113,7 @@ onMounted(() => {
                     <div v-if="user" ref="dropdownRef" class="relative ms-3 md:ml-3">
                         <!-- Trigger Button -->
                         <button type="button" @click="isOpen = !isOpen"
-                            class="flex items-center text-sm bg-gray-800 rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800 transition-transform active:scale-95"
+                            class="flex items-center text-sm bg-gray-800 rounded-full focus:outline-none focus:ring-1 focus:ring-offset-1 focus:ring-indigo-500 dark:focus:ring-offset-gray-800 transition-transform active:scale-95"
                             :aria-expanded="isOpen">
                             <span class="sr-only">Open user menu</span>
                             <img v-if="user.image" :src="`/storage/${user.image}`" :alt="user.name"
@@ -139,7 +131,7 @@ onMounted(() => {
                             leave-from-class="opacity-100 scale-100 translate-y-0"
                             leave-to-class="opacity-0 scale-95 -translate-y-1">
                             <div v-show="isOpen"
-                                class="absolute right-0 z-50 mt-2 w-44 origin-top-right rounded-xl bg-white shadow-lg ring-1 ring-black/5 divide-y divide-gray-100 focus:outline-none dark:bg-gray-800 dark:ring-white/10 dark:divide-gray-700"
+                                class="absolute right-0 z-50 mt-2 w-40 origin-top-right rounded-xl bg-white shadow-lg ring-1 ring-black/5 divide-y divide-gray-100 focus:outline-none dark:bg-gray-800 dark:ring-white/10 dark:divide-gray-700"
                                 role="menu">
                                 <!-- Header Info User -->
                                 <div class="px-4 py-3">

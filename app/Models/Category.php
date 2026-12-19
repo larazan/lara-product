@@ -109,6 +109,11 @@ class Category extends Model
         return $this->hasMany(Product::class, 'category_id');
     }
 
+    public function categoryAttributes()
+    {
+        return $this->hasMany(CategoryAttribute::class);
+    }
+
     /**
      * Attribute groups
      * Example:

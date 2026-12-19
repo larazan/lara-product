@@ -36,6 +36,10 @@ const dropdownRef = ref(null);
 const search = ref("");
 const searchInput = ref(null);
 const highlightedIndex = ref(-1);
+// NEW
+const triggerRef = ref(null);
+const menuRef = ref(null);
+const menuStyle = ref({});
 
 const selectedValue = computed({
     get: () => props.modelValue,
@@ -83,6 +87,40 @@ const filteredItems = computed(() => {
 watch(filteredItems, () => {
     highlightedIndex.value = -1;
 });
+
+// NEW
+const updatePosition = () => {
+    if (!triggerRef.value) return;
+    const rect = triggerRef.value.getBoundingClientRect();
+
+    menuStyle.value = {
+        position: "fixed",
+        top: `${rect.bottom + 4}px`,
+        left: `${rect.left}px`,
+        width: `${rect.width}px`,
+        zIndex: 9999,
+    };
+};
+
+const handleViewportChange = () => {
+    if (dropdownOpen.value) {
+        updatePosition();
+    }
+};
+
+watch(dropdownOpen, async (isOpen) => {
+    if (isOpen) {
+        await nextTick();
+        updatePosition();
+        searchInput.value?.focus();
+        window.addEventListener("scroll", handleViewportChange, true);
+        window.addEventListener("resize", handleViewportChange);
+    } else {
+        window.removeEventListener("scroll", handleViewportChange, true);
+        window.removeEventListener("resize", handleViewportChange);
+    }
+});
+// 
 
 const selectItem = (value) => {
     selectedValue.value = value;
@@ -141,8 +179,19 @@ const handleKeyDown = (event) => {
     }
 };
 
+// const handleClickOutside = (event) => {
+//     if (dropdownRef.value && !dropdownRef.value.contains(event.target)) {
+//         dropdownOpen.value = false;
+//         search.value = "";
+//         highlightedIndex.value = -1;
+//     }
+// };
+
 const handleClickOutside = (event) => {
-    if (dropdownRef.value && !dropdownRef.value.contains(event.target)) {
+    const insideTrigger = dropdownRef.value?.contains(event.target);
+    const insideMenu = menuRef.value?.contains(event.target);
+
+    if (!insideTrigger && !insideMenu) {
         dropdownOpen.value = false;
         search.value = "";
         highlightedIndex.value = -1;
@@ -155,12 +204,14 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
     document.removeEventListener("click", handleClickOutside);
+    window.removeEventListener("scroll", handleViewportChange, true);
+    window.removeEventListener("resize", handleViewportChange);
 });
 </script>
 
 <template>
     <div ref="dropdownRef" class="relative w-full">
-        <button type="button" @click="toggleDropdown" @keydown="handleKeyDown"
+        <button ref="triggerRef" type="button" @click="toggleDropdown" @keydown="handleKeyDown"
             class="w-full flex items-center justify-between bg-white border border-gray-300 rounded-md px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-blue-500">
             <span class="truncate">
                 <slot name="selection" :item="selectedItem">

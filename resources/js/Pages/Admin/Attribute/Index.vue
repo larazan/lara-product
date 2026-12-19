@@ -393,7 +393,7 @@ const deleteSelected = () => {
                     <!-- <pre>{{ props.attributes }}</pre> -->
 
                     <!-- end breadcrumb -->
-                    <h1 class="text-2xl font-bold text-gray-900 sm:text-2xl dark:text-white">All attributes</h1>
+                    <h1 class="text-2xl font-bold text-gray-900 sm:text-2xl dark:text-white">All Attributes</h1>
                 </div>
                 <div class="flex">
                     <div
@@ -531,10 +531,10 @@ const deleteSelected = () => {
                                             </span>
                                         </div>
                                         <div class="font-semibold text-sm text-gray-800">
-                                            <div class="flex flex-col">
+                                            <div class="flex flex-col capitalize">
                                                 <p>{{ attribute.name.en }}</p>
                                                 <span class="text-gray-500 text-xs font-semibold">{{ attribute.name.id
-                                                    }}</span>
+                                                }}</span>
                                             </div>
 
                                         </div>
@@ -655,7 +655,7 @@ const deleteSelected = () => {
                                                 ? 'bg-gray-700 text-white shadow-md'
                                                 : 'text-gray-600 hover:bg-indigo-200'">
                                             <span class="whitespace-nowrap tracking-tighter text-[12px]">{{ tab.label
-                                            }}</span>
+                                                }}</span>
                                         </button>
                                     </div>
                                 </div>
@@ -1007,7 +1007,7 @@ const deleteSelected = () => {
                                                 ? 'bg-gray-700 text-white shadow-md'
                                                 : 'text-gray-600 hover:bg-indigo-200'">
                                             <span class="whitespace-nowrap tracking-tighter text-[12px]">{{ tab.label
-                                            }}</span>
+                                                }}</span>
                                         </button>
                                     </div>
                                 </div>

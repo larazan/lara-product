@@ -6,9 +6,9 @@ import { ref, reactive, watch, computed } from 'vue';
 import { router, Head, useForm, usePage, Link } from '@inertiajs/vue3';
 import ConfirmModal from '../Components/ConfirmModal.vue';
 import PaginationMod from '../Components/PaginationMod.vue';
-import SearchDropdownAlt from '../Components/SearchDropdownAlt.vue';
 import SearchDropdownSelect from '../Components/SearchDropdownSelect.vue';
 import SearchSelect from '../Components/SearchSelect.vue';
+import SearchSelectMod from '../Components/SearchSelectMod.vue'
 
 const props = defineProps({
     pageNumber: Number,
@@ -517,14 +517,8 @@ const filterData = () => {
         <!-- Filters -->
         <form @submit.prevent="filterData"
             class="flex flex-col gap-3 rounded-xl border border-gray-200 bg-white p-4 sm:flex-row">
-            <!-- <select name="category_id" :value="currentCategory"
-                class="rounded-lg border-gray-300 text-sm focus:border-indigo-500 focus:ring-indigo-500 sm:w-64">
-                <option value="">Semua kategori</option>
-                <option v-for="category in categories" :key="category.id" :value="category.id">
-                    {{ categoryName(category) }}
-                </option>
-            </select> -->
-            <SearchSelect v-model="currentCategory" name="category_id" :items="categories" value-key="id"
+
+            <SearchSelectMod v-model="currentCategory" name="category_id" :items="categories" value-key="id"
                 :display-formatter="categoryName" placeholder="Semua kategori" search-placeholder="Cari kategori..."
                 empty-value=""
                 button-class="rounded-lg border-gray-300 text-sm focus:border-indigo-500 focus:ring-indigo-500 sm:w-64" />
@@ -775,8 +769,8 @@ const filterData = () => {
                                             groupName(
                                                 selectedLabel.group?.name ??
                                                 selectedLabel.label_group?.name ??
-                                        selectedLabel.labelGroup?.name
-                                        )
+                                                selectedLabel.labelGroup?.name
+                                            )
                                         }}
                                     </div>
                                 </div>

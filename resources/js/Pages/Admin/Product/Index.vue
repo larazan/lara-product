@@ -12,6 +12,7 @@ import { limitWords } from '@/Utils/text.js'
 import { VueDatePicker } from '@vuepic/vue-datepicker';
 import '@vuepic/vue-datepicker/dist/main.css';
 import SearchSelect from '../Components/SearchSelect.vue';
+import SearchSelectMod from '../Components/SearchSelectMod.vue';
 
 const props = defineProps({
     page: Number,
@@ -191,9 +192,9 @@ const openDeleteModal = (id) => {
 }
 
 // delete method
-const deleteProduct = async () => {
+const deleteProduct = () => {
     try {
-        await router.delete('/admin/product/delete/' + idDeleteProduct.value, {
+        router.delete('/admin/product/delete/' + idDeleteProduct.value, {
             onSuccess: page => {
                 Swal.fire({
                     toast: true,
@@ -379,7 +380,7 @@ const filterData = () => {
         <form @submit.prevent="filterData"
             class="flex flex-col gap-3 rounded-xl border border-gray-200 bg-white p-4 sm:flex-row">
 
-            <SearchSelect v-model="currentCategory" name="category_id" :items="categories" value-key="id"
+            <SearchSelectMod v-model="currentCategory" name="category_id" :items="categories" value-key="id"
                 :display-formatter="categoryName" placeholder="Semua kategori" search-placeholder="Cari kategori..."
                 empty-value=""
                 button-class="rounded-lg border-gray-300 text-sm focus:border-indigo-500 focus:ring-indigo-500 sm:w-64" />
@@ -475,14 +476,14 @@ const filterData = () => {
                                             <p class="text-xs font-medium text-gray-600">{{ product.country.name }}</p>
                                         </div>
                                     </td>
-                                    <td class="p-4 text-sm font-medium text-gray-700 whitespace-nowrap dark:text-white">
+                                    <td class="p-4 text-xs font-medium text-gray-700 whitespace-nowrap dark:text-white">
                                         {{ product.category.name.en }}</td>
                                     <td
-                                        class="max-w-sm p-4 overflow-hidden text-sm font-semibold text-gray-700 truncate xl:max-w-xs dark:text-gray-400">
+                                        class="max-w-sm p-4 overflow-hidden text-xs font-semibold text-gray-700 truncate xl:max-w-xs dark:text-gray-400">
                                         {{ product.brand.name }}</td>
                                     <td
                                         class="max-w-sm p-4 overflow-hidden text-sm font-semibold text-gray-700 truncate xl:max-w-xs dark:text-gray-400">
-                                        <div class="font-semibold text-sm">{{ product.company.name }}</div>
+                                        <div class="font-semibold text-xs">{{ product.company.name }}</div>
                                     </td>
                                     <td
                                         class="p-4 text-base font-normal text-gray-900 whitespace-nowrap dark:text-white">
@@ -492,6 +493,16 @@ const filterData = () => {
 
                                     </td>
                                     <td class="p-4 space-x-2 whitespace-nowrap">
+                                        <Link :href="route('admin.products.scoring.show', { product: product.id })"
+                                            class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white rounded-lg bg-green-700 hover:bg-green-800 focus:ring-4 focus:ring-green-300 ">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke-width="1.5" stroke="currentColor" class="size-4 mr-2">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M15.75 15.75V18m-7.5-6.75h.008v.008H8.25v-.008Zm0 2.25h.008v.008H8.25V13.5Zm0 2.25h.008v.008H8.25v-.008Zm0 2.25h.008v.008H8.25V18Zm2.498-6.75h.007v.008h-.007v-.008Zm0 2.25h.007v.008h-.007V13.5Zm0 2.25h.007v.008h-.007v-.008Zm0 2.25h.007v.008h-.007V18Zm2.504-6.75h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V13.5Zm0 2.25h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V18Zm2.498-6.75h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V13.5ZM8.25 6h7.5v2.25h-7.5V6ZM12 2.25c-1.892 0-3.758.11-5.593.322C5.307 2.7 4.5 3.65 4.5 4.757V19.5a2.25 2.25 0 0 0 2.25 2.25h10.5a2.25 2.25 0 0 0 2.25-2.25V4.757c0-1.108-.806-2.057-1.907-2.185A48.507 48.507 0 0 0 12 2.25Z" />
+                                            </svg>
+
+                                            Scoring
+                                        </Link>
                                         <Link :href="route('admin.products.edit', { product: product.id })"
                                             class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white rounded-lg bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
                                             <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"

@@ -3,6 +3,7 @@ import Modal from '@/Components/Modal.vue';
 import { ref, reactive, watch, computed } from 'vue';
 import { router, Head, useForm, usePage } from '@inertiajs/vue3';
 import ConfirmModal from '../../../Components/ConfirmModal.vue';
+import PriceInput from '@/Pages/Admin/Components/PriceInput.vue';
 
 const props = defineProps({
     productId: Number,
@@ -111,9 +112,9 @@ const openDeleteModal = (id) => {
 }
 
 // delete method
-const deleteAffiliate = async () => {
+const deleteAffiliate = () => {
     try {
-        await router.delete('/admin/affiliate/delete/' + idDeleteAffiliate.value, {
+        router.delete('/admin/affiliate/delete/' + idDeleteAffiliate.value, {
             onSuccess: page => {
                 Swal.fire({
                     toast: true,
@@ -157,6 +158,7 @@ function remove(index) {
 
 <template>
     <section class="space-y-4">
+        <pre>{{ props.modelValue }}</pre>
         <header class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div>
                 <h3 class="text-base font-semibold text-gray-900">Tautan Pembelian / Affiliate</h3>
@@ -177,7 +179,7 @@ function remove(index) {
             <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <label class="block">
                     <span class="mb-1 block text-sm font-medium text-gray-700">Nama toko / sumber</span>
-                    <input :value="item.name" maxlength="150" type="text" placeholder="Contoh: Official Store"
+                    <input :value="item.store_name" maxlength="150" type="text" placeholder="Contoh: Official Store"
                         class="w-full rounded-lg border-gray-300 text-sm shadow-sm"
                         @input="update(index, 'name', $event.target.value)" />
                 </label>
@@ -192,6 +194,8 @@ function remove(index) {
                     <input :value="item.price" type="number" min="0" step="any" placeholder="1299000"
                         class="w-full rounded-lg border-gray-300 text-sm shadow-sm"
                         @input="update(index, 'price', $event.target.value)" />
+                    <!-- <PriceInput v-model="item.price" currency="Rp" :error="item.errors.price"
+                        placeholder="22.999.000" /> -->
                 </label>
                 <div class="grid grid-cols-2 gap-3">
                     <label class="block">
@@ -247,7 +251,7 @@ function remove(index) {
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                     Nama Toko
                                 </label>
-                                <input type="text" v-model="formAffiliate.merchant" id="merchant"
+                                <input type="text" v-model="formAffiliate.store_name" id="merchant"
                                     class="shadow-sm bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="" required>
                             </div>

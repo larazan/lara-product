@@ -20,6 +20,7 @@ use App\Models\ProductNutrition;
 use App\Models\ProductSafetyInstruction;
 use App\Models\ProductVariant;
 use App\Models\ProductVariantAttributeValue;
+use App\Helpers\ImageUploadHelper;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -42,11 +43,31 @@ class ProductController extends Controller
         $products = Product::when($request->q, function ($query, $q) {
             $query->where('name', 'like', '%' . $q . '%');
         })
-            ->with('brand:id,name', 'category:id,name', 'country:id,name', 'company:id,name')
-            // ->when(request('sort'), function ($q) {
-            //     $direction = request('direction', 'asc');
-            //     $q->orderBy(request('sort'), $direction);
-            // })
+            ->with([
+                'brand:id,name',
+                'category:id,name',
+                'country:id,name',
+                'company:id,name'
+            ])
+            ->when(
+                $request->filled('category_id'),
+                fn($q) => $q->where('category_id', $request->integer('category_id'))
+            )
+            ->when(
+                $request->filled('search'),
+                function ($q) use ($request) {
+                    $search = $request->string('search')->toString();
+
+                    $q->where(function ($sub) use ($search) {
+                        $sub->whereHas('category', function ($catQuery) use ($search) {
+                            $catQuery->where('name', 'like', "%{$search}%");
+                        })->orWhereHas('product', function ($attrQuery) use ($search) {
+                            $attrQuery->where('name', 'like', "%{$search}%");
+                        });
+                    });
+                }
+            )
+            ->orderBy('id')
             ->paginate($page)
             ->withQueryString();
 
@@ -65,6 +86,10 @@ class ProductController extends Controller
             'countries' => $countries,
             'search' => $request->only('q'),
             'locales' => config('app.locales'),
+            'filters' => $request->only([
+                'category_id',
+                'search',
+            ]),
         ]);
     }
 
@@ -1097,12 +1122,15 @@ class ProductController extends Controller
         $validated = $request->validate([
             'images' => ['nullable', 'array'],
             'images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'primary_index' => 'nullable|integer|min:0',
 
             'delete_image_ids' => ['nullable', 'array'],
             'delete_image_ids.*' => ['integer'],
         ]);
 
-        DB::transaction(function () use ($request, $product, $validated) {
+        $primaryIndex = (int) ($validated['primary_index'] ?? 0);
+
+        DB::transaction(function () use ($request, $product, $validated, $primaryIndex) {
             // Hapus gambar yang dipilih pengguna.
             $deleteIds = $validated['delete_image_ids'] ?? [];
 
@@ -1120,12 +1148,21 @@ class ProductController extends Controller
 
             // Upload gambar baru.
             foreach ($request->file('images', []) as $index => $file) {
-                $manager = new ImageManager(new Driver());
+                // $manager = new ImageManager(new Driver());
 
-                $image = $manager->read($file->getRealPath());
+                // $image = $manager->read($file->getRealPath());
 
-                $filename = Str::uuid() . '.webp';
-                $path = 'uploads/products/' . $product->id . '/' . $filename;
+                // $filename = Str::uuid() . '.webp';
+                // $path = 'uploads/products/' . $product->id . '/' . $filename;
+
+                // helper utk konversi image ke webp
+                $path = ImageUploadHelper::storeAsWebp(
+                    file: $file,
+                    directory: 'products',
+                    quality: 82,
+                    maxWidth: 1600,
+                    disk: 'public'
+                );
 
                 Storage::disk('public')->put(
                     $path,
@@ -1134,6 +1171,7 @@ class ProductController extends Controller
 
                 $product->images()->create([
                     'image_path' => $path,
+                    'is_primary' => $index === $primaryIndex,
                     'sort_order' => $index,
                 ]);
             }

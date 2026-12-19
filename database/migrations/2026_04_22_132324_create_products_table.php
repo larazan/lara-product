@@ -14,6 +14,13 @@ return new class extends Migration
         Schema::create('products', function (Blueprint $table) {
             $table->id();
 
+            // opsi uuid
+            // opsi 1
+            // $table->uuid('id')->primary();
+            // opsi 2
+            // $table->bigIncrements('id');
+            // $table->uuid('uuid')->index();
+
             // User yang menambahkan produk (opsional)
             $table->foreignId('user_id')
                 ->nullable()

@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\GroupResource;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Illuminate\Support\Str;
 use Intervention\Image\ImageManager;
@@ -22,13 +23,17 @@ class AttributeGroupController extends Controller
         $page = 10;
         $sort = 'asc';
         $groups = AttributeGroup::when($request->q, function ($query, $q) {
-            $query->where('name', 'like', '%' . $q . '%');
+            $locale = app()->getLocale();
+
+            $query->where("name->{$locale}", 'like', "%{$q}%");
         })
             ->with('category:id,name')
             // ->when(request('sort'), function ($q) {
             //     $direction = request('direction', 'asc');
             //     $q->orderBy(request('sort'), $direction);
             // })
+            ->orderBy('category_id')
+            ->orderBy('order')
             ->paginate($page)
             ->withQueryString();
 
@@ -116,5 +121,30 @@ class AttributeGroupController extends Controller
         AttributeGroup::whereIn('id', $request->ids)->delete();
 
         return back()->with('success', 'Selected items deleted.');
+    }
+
+    public function reorder(Request $request)
+    {
+        $validated = $request->validate([
+            'category_id' => ['required', 'integer', 'exists:categories,id'],
+            'orders' => ['required', 'array', 'min:1'],
+            'orders.*.id' => ['required', 'integer', 'exists:attribute_groups,id'],
+            'orders.*.order' => ['required', 'integer', 'min:1'],
+        ]);
+
+        $categoryId = (int) $validated['category_id'];
+
+        DB::transaction(function () use ($validated, $categoryId) {
+            foreach ($validated['orders'] as $index => $row) {
+                AttributeGroup::query()
+                    ->where('id', $row['id'])
+                    ->where('category_id', $categoryId)
+                    ->update([
+                        'order' => $index + 1,
+                    ]);
+            }
+        });
+
+        return back();
     }
 }

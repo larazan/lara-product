@@ -499,7 +499,7 @@ const deleteSelected = () => {
                                                 ? 'bg-gray-700 text-white shadow-md'
                                                 : 'text-gray-600 hover:bg-indigo-200'">
                                             <span class="whitespace-nowrap tracking-tighter text-[12px]">{{ tab.label
-                                                }}</span>
+                                            }}</span>
                                         </button>
                                     </div>
                                 </div>
@@ -618,7 +618,7 @@ const deleteSelected = () => {
                                                 ? 'bg-gray-700 text-white shadow-md'
                                                 : 'text-gray-600 hover:bg-indigo-200'">
                                             <span class="whitespace-nowrap tracking-tighter text-[12px]">{{ tab.label
-                                                }}</span>
+                                            }}</span>
                                         </button>
                                     </div>
                                 </div>

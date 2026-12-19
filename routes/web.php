@@ -96,6 +96,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::delete('/attribute-group/delete/{id}', [AttributeGroupController::class, 'destroy'])->name('admin.attribute-group.destroy');
     Route::put('/attribute-groups/{group}/toggle', [AttributeGroupController::class, 'toggle'])->name('admin.attribute-groups.toggle');
     Route::delete('/attribute-groups/bulk-delete', [AttributeGroupController::class, 'bulkDelete'])->name('admin.attribute-groups.bulk-delete');
+    Route::patch('/attribute-groups/reorder', [AttributeGroupController::class, 'reorder'])->name('admin.attribute-groups.reorder');
 
     // brand
     Route::get('/brands', [BrandAdminController::class, 'index'])->name('admin.brands.index');
@@ -114,7 +115,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::delete('/categories/bulk-delete', [CategoryAdminController::class, 'bulkDelete'])->name('admin.categories.bulk-delete');
 
     // Category Scoring
-    Route::get('categories/{category}/index', [CategoryScoringController::class, 'index'])->name('admin.categories.scoring.index');
+    // Route::get('categories/{category}/index', [CategoryScoringController::class, 'index'])->name('admin.categories.scoring.index');
     Route::get('categories/{category}/scoring', [CategoryScoringController::class, 'edit'])->name('admin.categories.scoring.edit');
 
     Route::put('categories/{category}/scoring', [CategoryScoringController::class, 'update'])->name('admin.categories.scoring.update');
@@ -137,8 +138,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::put('/category-attributes/{attribute}/require', [CategoryAttributeController::class, 'toggleRequire'])->name('admin.category-attributes.toggle-require');
     Route::put('/category-attributes/{attribute}/score', [CategoryAttributeController::class, 'toggleScore'])->name('admin.category-attributes.toggle-score');
     Route::delete('/category-attributes/bulk-delete', [CategoryAttributeController::class, 'bulkDelete'])->name('admin.category-attributes.bulk-delete');
-    Route::patch('/category-attributes/move', [CategoryAttributeController::class, 'move'])->name('category-attributes.move');
-    Route::patch('/category-attributes/reorder', [CategoryAttributeController::class, 'reorder'])->name('category-attributes.reorder');
+    Route::patch('/category-attributes/move', [CategoryAttributeController::class, 'move'])->name('admin.category-attributes.move');
+    Route::patch('/category-attributes/reorder', [CategoryAttributeController::class, 'reorder'])->name('admin.category-attributes.reorder');
 
     // category label
     Route::get('/category-labels', [CategoryLabelController::class, 'index'])->name('admin.category-labels.index');

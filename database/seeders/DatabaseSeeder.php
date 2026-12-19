@@ -45,7 +45,11 @@ class DatabaseSeeder extends Seeder
             // CategoryLabelSeeder::class,
             // RolesAndPermissionsSeeder::class,
             // ProductSeeder::class,
-            FormStepSeeder::class,
+            // FormStepSeeder::class,
+            // ProductFaqSeeder::class,
+            // ProductAffiliateSeeder::class,
+            ProductAttributeScoreSeeder::class,
+            ProductScoreSeeder::class,
         ]);
     }
 }

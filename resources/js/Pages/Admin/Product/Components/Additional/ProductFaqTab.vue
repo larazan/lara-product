@@ -3,6 +3,7 @@ import Modal from '@/Components/Modal.vue';
 import { ref, reactive, watch, computed } from 'vue';
 import { router, Head, useForm, usePage } from '@inertiajs/vue3';
 import ConfirmModal from '../../../Components/ConfirmModal.vue';
+import draggable from 'vuedraggable';
 
 const props = defineProps({
     productId: Number,
@@ -51,6 +52,8 @@ const createEmptyLocales = () => {
         activeLocales.map(locale => [locale, ''])
     );
 };
+
+const faqs = ref(props.modelValue ?? props.modelValue ?? [])
 
 const formFaq = useForm({
     product_id: null,
@@ -206,6 +209,18 @@ const addFaq = async () => {
     }
 }
 
+const onDragEnd = async () => {
+    try {
+        await axios.post(route('faqs.updateOrder'), {
+            order: faqs.value.map(f => f.id),
+        })
+        console.log('Order updated!')
+    } catch (error) {
+        console.error('Failed to update order', error)
+    }
+}
+
+// 
 function update(index, key, value) {
     const items = props.modelValue.map(item => ({ ...item }))
     if (!items[index]) return
@@ -227,6 +242,7 @@ function remove(index) {
 <template>
     <section class="space-y-4">
         <header class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <!-- <pre>{{ props.modelValue }}</pre> -->
             <div>
                 <h3 class="text-base font-semibold text-gray-900">FAQ Produk</h3>
                 <p class="mt-1 text-sm text-gray-500">Pertanyaan umum beserta jawabannya.</p>
@@ -237,7 +253,115 @@ function remove(index) {
             </button>
         </header>
 
-        <article v-for="(item, index) in modelValue" :key="item.id ?? `new-${index}`"
+        <!--  -->
+        <div class="flex flex-col">
+            <div class="overflow-x-auto">
+                <div class="inline-block min-w-full align-middle">
+                    <div class="overflow-hidden shadow">
+                        <table class="min-w-full divide-y divide-gray-200 table-fixed dark:divide-gray-600">
+                            <thead class="bg-gray-100 dark:bg-gray-700">
+                                <tr>
+                                    <th scope="col" class="p-4">
+                                        <div class="flex items-center">
+                                            <input id="checkbox-all" aria-describedby="checkbox-1" type="checkbox"
+                                                class="w-4 h-4 border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-primary-300 dark:focus:ring-primary-600 dark:ring-offset-gray-800 dark:bg-gray-700 dark:border-gray-600">
+                                            <label for="checkbox-all" class="sr-only">checkbox</label>
+                                        </div>
+                                    </th>
+                                    <th scope="col"
+                                        class="p-4 text-xs font-medium text-left text-gray-500 uppercase dark:text-gray-400">
+                                        Question
+                                    </th>
+                                    <th scope="col"
+                                        class="p-4 text-xs font-medium text-left text-gray-500 uppercase dark:text-gray-400">
+                                        Answer
+                                    </th>
+
+                                    <th scope="col"
+                                        class="p-4 text-xs font-medium text-left text-gray-500 uppercase dark:text-gray-400">
+                                        Status
+                                    </th>
+                                    <th scope="col"
+                                        class="p-4 text-xs font-medium text-left text-gray-500 uppercase dark:text-gray-400">
+                                        Actions
+                                    </th>
+                                </tr>
+                            </thead>
+
+                            <!-- keep your tbody classes -->
+                            <!-- <tbody class="bg-white divide-y divide-gray-200 dark:bg-gray-800 dark:divide-gray-700"> -->
+                            <!-- wrap your tr’s inside draggable -->
+                            <draggable v-model="faqs" @start="drag = true" item-key="id" tag="tbody"
+                                handle=".drag-handle" :animation="200" @end="onDragEnd"
+                                class="bg-white divide-y divide-gray-200 dark:bg-gray-800 dark:divide-gray-700">
+                                <template #item="{ element }">
+                                    <tr class="hover:bg-gray-100 dark:hover:bg-gray-700">
+                                        <td class="w-4 p-4 cursor-grab drag-handle">
+                                            <div class="flex items-center space-x-1">
+                                                <input id="checkbox-1" aria-describedby="checkbox-1" type="checkbox"
+                                                    class="w-4 h-4 border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-primary-300 dark:focus:ring-primary-600 dark:ring-offset-gray-800 dark:bg-gray-700 dark:border-gray-600">
+                                                <label for="checkbox-1" class="sr-only">checkbox</label>
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                    stroke-width="1.5" stroke="currentColor"
+                                                    class="size-5 text-gray-600">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        d="M9 9V4.5M9 9H4.5M9 9 3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5 5.25 5.25" />
+                                                </svg>
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="max-w-sm p-4 overflow-hidden text-sm font-medium text-gray-800 truncate xl:max-w-xs dark:text-gray-400">
+                                            {{ element.question[$page.props.locale] }}</td>
+                                        <td
+                                            class="p-4 text-sm font-medium overflow-hidden truncate max-w-xs text-gray-800 whitespace-nowrap dark:text-white">
+                                            {{ element.answer[$page.props.locale] }}</td>
+                                        <td
+                                            class="p-4 text-sm font-normal text-gray-900 whitespace-nowrap dark:text-white">
+                                            <div class="flex items-center">
+                                                <div class="h-2.5 w-2.5 rounded-full bg-green-400 mr-2"></div>
+                                                Active
+                                            </div>
+                                        </td>
+                                        <td class="p-4 space-x-2 whitespace-nowrap">
+                                            <button @click="openEditModal(element)" type="button"
+                                                class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white rounded-lg bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
+                                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path
+                                                        d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z">
+                                                    </path>
+                                                    <path fill-rule="evenodd"
+                                                        d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"
+                                                        clip-rule="evenodd"></path>
+                                                </svg>
+                                                Edit
+                                            </button>
+                                            <button @click="openDeleteModal(element.id)" type="button"
+                                                class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-red-600 rounded-lg hover:bg-red-800 focus:ring-4 focus:ring-red-300 dark:focus:ring-red-900">
+                                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path fill-rule="evenodd"
+                                                        d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z"
+                                                        clip-rule="evenodd"></path>
+                                                </svg>
+                                                Delete
+                                            </button>
+                                        </td>
+                                    </tr>
+
+                                </template>
+                            </draggable>
+
+                            <!-- </tbody> -->
+
+
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--  -->
+        <!-- <article v-for="(item, index) in modelValue" :key="item.id ?? `new-${index}`"
             class="space-y-3 rounded-xl border border-gray-200 p-4">
             <div class="flex items-center justify-between">
                 <h4 class="text-sm font-semibold text-gray-800">Pertanyaan {{ index + 1 }}</h4>
@@ -255,7 +379,7 @@ function remove(index) {
                     class="w-full rounded-lg border-gray-300 text-sm shadow-sm"
                     @input="update(index, 'answer', $event.target.value)"></textarea>
             </label>
-        </article>
+        </article> -->
         <p v-if="!modelValue.length"
             class="rounded-xl border border-dashed border-gray-300 px-4 py-6 text-center text-sm text-gray-500">
             Belum ada FAQ.
