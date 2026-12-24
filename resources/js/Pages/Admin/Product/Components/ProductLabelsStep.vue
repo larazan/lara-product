@@ -1,11 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { Head, Link, useForm } from '@inertiajs/vue3'
-import AdminLayout from '@/Layouts/AdminLayout.vue'
 
-defineOptions({
-    layout: AdminLayout,
-})
 
 const props = defineProps({
     product: {
@@ -22,30 +18,67 @@ const props = defineProps({
     },
 })
 
+const emit = defineEmits(['saved', 'cancel'])
+
 const currentLocale = 'en'
 
-const form = useForm({
-    labels: props.categoryLabels.map(label => ({
+function mapLabels(items = []) {
+    return items.map(label => ({
         label_id: label.label_id,
-        selected: label.selected,
-        is_reviewed: label.is_reviewed,
-        is_present: label.is_present,
+        selected: Boolean(label.selected || label.is_required),
+        is_reviewed: Boolean(label.is_reviewed),
+        is_present: Boolean(label.is_present),
         value: label.value ?? '',
         notes: label.notes ?? '',
         source: label.source ?? '',
-        is_required: label.is_required,
-        is_verified: label.is_verified,
+        is_required: Boolean(label.is_required),
+        is_verified: Boolean(label.is_verified),
         name: label.name,
         slug: label.slug,
         icon: label.icon,
         label_type: label.label_type,
         severity: label.severity,
         group: label.group,
-    })),
+    }))
+}
+
+const form = useForm({
+    labels: mapLabels(props.categoryLabels),
 })
 
+watch(
+    () => props.categoryLabels,
+    (nextLabels) => {
+        if (!form.isDirty) {
+            form.defaults({ labels: mapLabels(nextLabels) })
+            form.reset()
+        }
+    },
+    { deep: true }
+)
+
+// const form = useForm({
+//     labels: props.categoryLabels.map(label => ({
+//         label_id: label.label_id,
+//         selected: label.selected,
+//         is_reviewed: label.is_reviewed,
+//         is_present: label.is_present,
+//         value: label.value ?? '',
+//         notes: label.notes ?? '',
+//         source: label.source ?? '',
+//         is_required: label.is_required,
+//         is_verified: label.is_verified,
+//         name: label.name,
+//         slug: label.slug,
+//         icon: label.icon,
+//         label_type: label.label_type,
+//         severity: label.severity,
+//         group: label.group,
+//     })),
+// })
+
 const selectedCount = computed(() => {
-    return form.labels.filter(label => label.selected).length
+    return form.labels.filter(label => label.selected || label.is_required).length
 })
 
 const requiredCount = computed(() => {
@@ -90,7 +123,18 @@ const submit = () => {
     form.put(
         route('admin.products.labels.update', props.product.id),
         {
+            onSuccess: page => {
+                Swal.fire({
+                    toast: true,
+                    icon: 'success',
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    title: page.props.flash.success
+                }),
+                    emit('saved', { step: 'labels' })
+            },
             preserveScroll: true,
+            preserveState: true,
         }
     )
 }

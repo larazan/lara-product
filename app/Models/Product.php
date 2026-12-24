@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 class Product extends Model
 {
@@ -46,22 +47,41 @@ class Product extends Model
     ];
 
     /**
-     * The attributes that should be hidden for arrays.
-     *
-     * @var array
+     * Hide internal auto-increment id from JSON responses by default.
      */
     // protected $hidden = [
-    //     'id'
+    //     'id',
     // ];
 
-    /**
-     * Get the route key for the model.
-     *
-     * @return string
-     */
-    // public function getRouteKeyName()
+    // protected static function booted(): void
     // {
-    //     return 'uuid';
+    //     static::creating(function (Order $order): void {
+    //         if (empty($order->public_id)) {
+    //             $order->public_id = (string) Str::uuid7();
+    //         }
+    //     });
+    // }
+
+    /**
+     * Use public_id for implicit route model binding & URL generation.
+     */
+    // public function getRouteKeyName(): string
+    // {
+    //     return 'public_id';
+    // }
+
+    /**
+     * Optional: guard against invalid UUID strings hitting the DB with malformed lookups.
+     */
+    // public function resolveRouteBinding($value, $field = null)
+    // {
+    //     $column = $field ?? $this->getRouteKeyName();
+
+    //     if ($column === 'public_id' && ! Str::isUuid($value)) {
+    //         return null;
+    //     }
+
+    //     return $this->where($column, $value)->first();
     // }
 
     /*

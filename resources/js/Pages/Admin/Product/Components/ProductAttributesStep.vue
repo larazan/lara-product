@@ -14,8 +14,45 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['saved'])
+
 const search = ref('')
 const activeGroup = ref('all')
+
+// Mendukung JSON translation: { en: 'Weight', id: 'Berat' }
+function translate(value) {
+    if (!value) return ''
+
+    if (typeof value === 'string') return value
+
+    const locale = document.documentElement.lang || 'id'
+
+    return value[locale] ?? value.id ?? value.en ?? ''
+}
+
+// Konversi nilai boolean dari database.
+function normalizeValue(attribute, value) {
+    if (value === null || value === undefined) {
+        return attribute.type === 'multiselect' ? [] : ''
+    }
+
+    if (attribute.type === 'boolean') {
+        if (value === true || value === 1 || value === '1') {
+            return true
+        }
+
+        if (value === false || value === 0 || value === '0') {
+            return false
+        }
+
+        return ''
+    }
+
+    if (attribute.type === 'multiselect') {
+        return Array.isArray(value) ? value : []
+    }
+
+    return value
+}
 
 // Pastikan product.attributes tersedia.
 if (!props.product.attributes) {

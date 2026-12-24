@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Admin\Product;
 
 use App\Models\Product;
 use App\Models\ProductAffiliate;
+use App\Models\ProductAffiliatePriceHistory;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ProductAffiliateController extends Controller
 {
@@ -47,5 +49,37 @@ class ProductAffiliateController extends Controller
         $product->affiliates()->whereKey($affiliate->getKey())->firstOrFail()->delete();
 
         return back()->with('success', 'Tautan affiliate berhasil dihapus.');
+    }
+
+    public function updatePrice(
+        float $newPrice,
+        string $source = 'manual'
+    ): void {
+        DB::transaction(function () use ($newPrice, $source) {
+
+            $oldPrice = $this->price;
+
+            // Tidak mencatat jika harga tidak berubah
+            if (
+                $oldPrice !== null &&
+                (float) $oldPrice === $newPrice
+            ) {
+                return;
+            }
+
+            ProductAffiliatePriceHistory::create([
+                'product_affiliate_id' => $this->id,
+                'old_price' => $oldPrice,
+                'new_price' => $newPrice,
+                'currency' => $this->currency,
+                'recorded_at' => now(),
+                'source' => $source,
+            ]);
+
+            $this->update([
+                'price' => $newPrice,
+                'last_checked_at' => now(),
+            ]);
+        });
     }
 }

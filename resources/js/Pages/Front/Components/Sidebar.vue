@@ -11,6 +11,7 @@ const props = defineProps({
 })
 
 const page = usePage()
+const selectedLocale = ref(page.props.locale);
 const user = computed(() => page.props.auth.user);
 const isPremium = computed(() => page.props.is_premium);
 const subscription = computed(() => page.props.subscription);
@@ -46,7 +47,9 @@ const getName = (category) => {
         return category.name
     }
 
-    return category.name?.[props.locale]
+    const locale = selectedLocale.value
+
+    return category.name?.[locale]
         || category.name?.en
         || category.name?.id
         || ''
@@ -137,6 +140,12 @@ onUnmounted(() => {
     document.removeEventListener('keydown', handleEscape)
     document.body.style.overflow = ''
 })
+
+// keep synced with backend
+watch(
+    () => page.props.locale,
+    val => selectedLocale.value = val
+)
 </script>
 
 <template>
@@ -165,7 +174,7 @@ onUnmounted(() => {
 
                 <!-- Navigation -->
                 <div class="flex-1 overflow-y-auto bg-white">
-
+                    <!-- <pre>{{ selectedLocale }}</pre> -->
                     <!-- Breadcrumb -->
                     <div class="flex2 hidden flex-wrap items-center gap-1
                                         border-b border-gray-100 px-0 py-0

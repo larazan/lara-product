@@ -12,14 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('products', function (Blueprint $table) {
+            // Internal clustered PK (8 bytes) for fast joins & FKs
             $table->id();
 
-            // opsi uuid
-            // opsi 1
-            // $table->uuid('id')->primary();
-            // opsi 2
-            // $table->bigIncrements('id');
-            // $table->uuid('uuid')->index();
+            // External API identifier (UUIDv7 is time-ordered, reducing B-tree churn)
+            $table->uuid('public_id')->unique();
+
 
             // User yang menambahkan produk (opsional)
             $table->foreignId('user_id')

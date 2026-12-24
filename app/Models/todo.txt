@@ -166,3 +166,7 @@ Tahap	Tab	Model
 7	Labels & Certifications	ProductLabel
 8	Safety Information	ProductSafetyInstruction
 9	Additional Information	ProductAffiliate, ProductFaq, ProductInstruction
+
+
+tambah public_id dengan type uuid7 di products table
+perbaiki edit product tabs form  

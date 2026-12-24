@@ -54,7 +54,7 @@ class CategoryLabelSeeder extends Seeder
                 // FOOD
                 // -------------------------------------------------
 
-                'grocery-gourmet-food' => [
+                'grocery-gourmet-food-beverage' => [
                     ['label' => 'halal-certified'],
                     ['label' => 'kosher-certified'],
                     ['label' => 'organic'],

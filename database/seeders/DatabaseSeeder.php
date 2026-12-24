@@ -29,9 +29,9 @@ class DatabaseSeeder extends Seeder
             // CountrySeeder::class,
             // FaqSeeder::class,
             // CategoryArticleSeeder::class,
-            // CategorySeeder::class,
+            // NewCategorySeeder::class,
             // AttributeGroupSeeder::class,
-            // AttributeSeeder::class,
+            // NewAttributeSeeder::class,
             // SettingSeeder::class,
             // CategoryAttributeSeeder::class,
             // NewIngredientSeeder::class,
@@ -48,8 +48,10 @@ class DatabaseSeeder extends Seeder
             // FormStepSeeder::class,
             // ProductFaqSeeder::class,
             // ProductAffiliateSeeder::class,
-            ProductAttributeScoreSeeder::class,
-            ProductScoreSeeder::class,
+            // ProductAttributeValueSeeder::class,
+            // ProductAttributeScoreSeeder::class,
+            // ProductScoreSeeder::class,
+
         ]);
     }
 }

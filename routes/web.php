@@ -46,14 +46,48 @@ use App\Http\Controllers\Admin\AdPackageController;
 use App\Http\Controllers\Admin\AdPlacementController;
 use App\Http\Controllers\Admin\AdPlacementRateController;
 use App\Http\Controllers\Admin\CategoryAttributeController as AdminCategoryAttributeController;
+
+// FRONTEND
+use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LikeController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\SearchController;
+use App\Http\Controllers\SetLocaleController;
 
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::put('/locale', [SetLocaleController::class, 'update'])->name('locale.update');
+
+Route::get('/articles', [ArticleController::class, 'index'])->name('articles');
+Route::get('articles/{slug}', [ArticleController::class, 'show'])->name('articles.show');
+
+Route::get('/faqs', [PageController::class, 'faqs'])->name('faqs.index');
+Route::get('/about', [PageController::class, 'about'])->name('about.index');
+Route::get('/terms-and-conditions', [PageController::class, 'term'])->name('terms.index');
+Route::get('/privacy-policy', [PageController::class, 'policy'])->name('policy.index');
+Route::get('/advertisement', [PageController::class, 'advertisement'])->name('advertisement.index');
+
+Route::post('/like', [LikeController::class, 'store'])->name('like.store');
+Route::post('/like/{type}/{id}', [LikeController::class, 'toggle'])->name('like.toggle');
+
+// Halaman list semua notifikasi
+Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+// Tandai 1 dibaca
+Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
+// Tandai semua dibaca
+Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])->name('notifications.readAll');
+// Hapus 1 notifikasi
+Route::delete('/notifications/{id}', [NotificationController::class, 'destroy'])->name('notifications.destroy');
+
+Route::get('/search', [SearchController::class, 'index'])->name('search.index');
+Route::get('/search/suggest', [SearchController::class, 'suggest'])->name('search.suggest');
 
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
+
 
 // Admin Dashboard
 Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {

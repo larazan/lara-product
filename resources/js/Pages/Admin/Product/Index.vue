@@ -2,7 +2,7 @@
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import Modal from '@/Components/Modal.vue';
 import ToggleSwitch from '@/Pages/User/Components/ToggleSwitch.vue';
-import { ref, reactive, watch, computed } from 'vue';
+import { ref, reactive, watch, computed, onMounted, onBeforeUnmount } from 'vue';
 import { router, Head, useForm, usePage, Link } from '@inertiajs/vue3';
 import ConfirmModal from '../Components/ConfirmModal.vue';
 import PaginationMod from '../Components/PaginationMod.vue';
@@ -283,6 +283,32 @@ const filterData = () => {
     );
 };
 
+// dropdown
+const openDropdownId = ref(null);
+
+const toggleDropdown = (id) => {
+    openDropdownId.value = openDropdownId.value === id ? null : id;
+};
+
+const closeDropdown = () => {
+    openDropdownId.value = null;
+};
+
+// close when click outside
+const handleClickOutside = (event) => {
+    if (!event.target.closest(".dropdown-wrapper")) {
+        closeDropdown();
+    }
+};
+
+onMounted(() => {
+    document.addEventListener("click", handleClickOutside);
+});
+
+onBeforeUnmount(() => {
+    document.removeEventListener("click", handleClickOutside);
+});
+
 </script>
 
 <template>
@@ -401,7 +427,7 @@ const filterData = () => {
             <div class="overflow-x-auto">
                 <div class="inline-block min-w-full align-middle">
                     <div class="overflow-hidden shadow">
-                        <table class="min-w-full divide-y divide-gray-200 table-fixed dark:divide-gray-600">
+                        <table class="min-w-full z-20 divide-y divide-gray-200 table-fixed dark:divide-gray-600">
                             <thead class="bg-gray-100 dark:bg-gray-700">
                                 <tr>
                                     <th scope="col" class="p-4">
@@ -412,6 +438,7 @@ const filterData = () => {
                                             <label for="checkbox-all" class="sr-only">checkbox</label>
                                         </div>
                                     </th>
+                                    <th class="p-2"></th>
                                     <th scope="col"
                                         class="p-4 text-xs font-medium text-left text-gray-500 uppercase dark:text-gray-400">
                                         Name
@@ -442,7 +469,7 @@ const filterData = () => {
 
                                 <tr v-for="(product, index) in props.products.data" :key="product.id"
                                     class="hover:bg-gray-100 dark:hover:bg-gray-700">
-                                    <td class="w-4 p-4">
+                                    <td class="w-4 p-2">
                                         <div class="flex items-center">
                                             <input :id="`checkbox-${product.id}`" :value="product.id" v-model="selected"
                                                 type="checkbox"
@@ -454,8 +481,62 @@ const filterData = () => {
                                             </div>
                                         </div>
                                     </td>
+                                    <!--  -->
+                                    <td class=" relative dropdown-wrapper">
+                                        <button @click.stop="toggleDropdown(product.id)"
+                                            class="text-heading bg-white border hover:bg-gray-50 focus:ring-2 focus:ring-indigo-100 font-medium rounded-md text-sm p-1"
+                                            type="button">
+                                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                                                <path stroke="currentColor" stroke-linecap="round" stroke-width="3"
+                                                    d="M6 12h.01m6 0h.01m5.99 0h.01" />
+                                            </svg>
+                                        </button>
 
-                                    <td class="flex items-center p-4 mr-2 space-x-2 whitespace-nowrap">
+                                        <div v-if="openDropdownId === product.id"
+                                            class="absolute left-0 mt-1 z-50 bg-white border rounded-md shadow-lg w-44">
+                                            <ul class="p-2 text-sm font-medium">
+                                                <li>
+                                                    <Link
+                                                        :href="route('admin.products.scoring.show', { product: product.id })"
+                                                        class="inline-flex text-gray-700 items-center w-full p-2 hover:bg-gray-100 hover:text-heading rounded">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                            viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                                            class="size-4 mr-2">
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                d="M15.75 15.75V18m-7.5-6.75h.008v.008H8.25v-.008Zm0 2.25h.008v.008H8.25V13.5Zm0 2.25h.008v.008H8.25v-.008Zm0 2.25h.008v.008H8.25V18Zm2.498-6.75h.007v.008h-.007v-.008Zm0 2.25h.007v.008h-.007V13.5Zm0 2.25h.007v.008h-.007v-.008Zm0 2.25h.007v.008h-.007V18Zm2.504-6.75h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V13.5Zm0 2.25h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V18Zm2.498-6.75h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V13.5ZM8.25 6h7.5v2.25h-7.5V6ZM12 2.25c-1.892 0-3.758.11-5.593.322C5.307 2.7 4.5 3.65 4.5 4.757V19.5a2.25 2.25 0 0 0 2.25 2.25h10.5a2.25 2.25 0 0 0 2.25-2.25V4.757c0-1.108-.806-2.057-1.907-2.185A48.507 48.507 0 0 0 12 2.25Z" />
+                                                        </svg>
+                                                        Scoring
+                                                    </Link>
+                                                </li>
+                                                <li>
+                                                    <Link :href="route('admin.products.edit', { product: product.id })"
+                                                        class="inline-flex text-gray-700 items-center w-full p-2 hover:bg-gray-100 hover:text-heading rounded">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                            viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                                            class="size-4 me-2">
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                                                        </svg>
+                                                        Edit
+                                                    </Link>
+                                                </li>
+                                                <li>
+                                                    <button @click="openDeleteModal(product.id)" type="button"
+                                                        class="inline-flex text-red-600 items-center w-full p-2 hover:bg-gray-100 hover:text-heading rounded">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                            viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                                            class="size-4 me-2">
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                                                        </svg>
+                                                        Delete
+                                                    </button>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                    <!--  -->
+                                    <td class="flex items-center p-2 mr-0 space-x-2 whitespace-nowrap">
                                         <div class="w-10 h-10 flex justify-center rounded border-2">
                                             <div v-if="product.logo">
                                                 <img :src="`/storage/${product.logo}`"

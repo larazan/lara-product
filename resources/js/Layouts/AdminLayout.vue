@@ -2,6 +2,7 @@
 import Navbar from '@/Pages/Admin/Components/Navbar.vue';
 import Sidebar from '@/Pages/Admin/Components/Sidebar.vue';
 import ScrollToTop from '@/Components/ScrollToTop.vue';
+import PageLoading from '@/Pages/Front/Components/PageLoading.vue';
 
 import { onMounted } from 'vue'
 import { initFlowbite } from 'flowbite'
@@ -95,6 +96,7 @@ onMounted(() => {
                 </main>
             </div>
         </div>
+        <PageLoading />
         <ScrollToTop />
     </div>
 </template>

@@ -1,0 +1,2110 @@
+{
+  "id": 1,
+  "user_id": 1,
+  "category_id": 3,
+  "brand_id": 1,
+  "company_id": 1,
+  "country_id": 10,
+  "name": "iPhone 17 Pro Max",
+  "slug": "iphone-17-pro-max",
+  "model_number": "A3257",
+  "description": "Apple iPhone 17 Pro Max featuring advanced camera technology, powerful performance, and premium design.",
+  "year": 2025,
+  "meta_title": "Apple iPhone 17 Pro Max Specifications",
+  "meta_description": "Explore Apple iPhone 17 Pro Max specifications, features, design, camera, performance, and battery.",
+  "metadata": {
+    "product_type": "smartphone",
+    "series": "iPhone 17",
+    "release_status": "released"
+  },
+  "is_featured": true,
+  "is_active": true,
+  "published_at": "2026-11-29T17:45:40.000000Z",
+  "created_at": "2026-11-29T17:45:40.000000Z",
+  "updated_at": "2026-11-29T17:45:40.000000Z",
+  "deleted_at": null,
+  "attribute_values": [
+    {
+      "id": 1,
+      "product_id": 1,
+      "attribute_id": 1,
+      "value": "233",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 1,
+        "group_id": 1,
+        "slug": "weight",
+        "name": {
+          "en": "weight",
+          "id": "berat"
+        },
+        "label": {
+          "en": "Weight",
+          "id": "Berat"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": "g",
+        "type": "number",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 1,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 1,
+          "category_id": 3,
+          "name": {
+            "en": "Design",
+            "id": "Desain"
+          },
+          "label": {
+            "en": "Design",
+            "id": "Desain"
+          },
+          "order": 1,
+          "icon": "smartphone",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:25.000000Z",
+          "updated_at": "2026-11-13T15:56:25.000000Z"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "product_id": 1,
+      "attribute_id": 2,
+      "value": "163.4",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 2,
+        "group_id": 1,
+        "slug": "height",
+        "name": {
+          "en": "height",
+          "id": "tinggi"
+        },
+        "label": {
+          "en": "Height",
+          "id": "Tinggi"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": "mm",
+        "type": "number",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 2,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 1,
+          "category_id": 3,
+          "name": {
+            "en": "Design",
+            "id": "Desain"
+          },
+          "label": {
+            "en": "Design",
+            "id": "Desain"
+          },
+          "order": 1,
+          "icon": "smartphone",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:25.000000Z",
+          "updated_at": "2026-11-13T15:56:25.000000Z"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "product_id": 1,
+      "attribute_id": 3,
+      "value": "77.6",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 3,
+        "group_id": 1,
+        "slug": "width",
+        "name": {
+          "en": "width",
+          "id": "lebar"
+        },
+        "label": {
+          "en": "Width",
+          "id": "Lebar"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": "mm",
+        "type": "number",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 3,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 1,
+          "category_id": 3,
+          "name": {
+            "en": "Design",
+            "id": "Desain"
+          },
+          "label": {
+            "en": "Design",
+            "id": "Desain"
+          },
+          "order": 1,
+          "icon": "smartphone",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:25.000000Z",
+          "updated_at": "2026-11-13T15:56:25.000000Z"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "product_id": 1,
+      "attribute_id": 4,
+      "value": "8.75",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 4,
+        "group_id": 1,
+        "slug": "thickness",
+        "name": {
+          "en": "thickness",
+          "id": "ketebalan"
+        },
+        "label": {
+          "en": "Thickness",
+          "id": "Ketebalan"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": "mm",
+        "type": "number",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 4,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 1,
+          "category_id": 3,
+          "name": {
+            "en": "Design",
+            "id": "Desain"
+          },
+          "label": {
+            "en": "Design",
+            "id": "Desain"
+          },
+          "order": 1,
+          "icon": "smartphone",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:25.000000Z",
+          "updated_at": "2026-11-13T15:56:25.000000Z"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "product_id": 1,
+      "attribute_id": 5,
+      "value": "titanium",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 5,
+        "group_id": 1,
+        "slug": "build_material",
+        "name": {
+          "en": "build material",
+          "id": "material bodi"
+        },
+        "label": {
+          "en": "Build material",
+          "id": "Material bodi"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "select",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 5,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 1,
+          "category_id": 3,
+          "name": {
+            "en": "Design",
+            "id": "Desain"
+          },
+          "label": {
+            "en": "Design",
+            "id": "Desain"
+          },
+          "order": 1,
+          "icon": "smartphone",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:25.000000Z",
+          "updated_at": "2026-11-13T15:56:25.000000Z"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "product_id": 1,
+      "attribute_id": 6,
+      "value": "ip68",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 6,
+        "group_id": 1,
+        "slug": "water_resistance",
+        "name": {
+          "en": "water resistance",
+          "id": "ketahanan air"
+        },
+        "label": {
+          "en": "Water resistance",
+          "id": "Ketahanan air"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "select",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 6,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 1,
+          "category_id": 3,
+          "name": {
+            "en": "Design",
+            "id": "Desain"
+          },
+          "label": {
+            "en": "Design",
+            "id": "Desain"
+          },
+          "order": 1,
+          "icon": "smartphone",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:25.000000Z",
+          "updated_at": "2026-11-13T15:56:25.000000Z"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "product_id": 1,
+      "attribute_id": 7,
+      "value": "6.9",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 7,
+        "group_id": 2,
+        "slug": "screen_size",
+        "name": {
+          "en": "screen size",
+          "id": "ukuran layar"
+        },
+        "label": {
+          "en": "Screen size",
+          "id": "Ukuran layar"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": "inch",
+        "type": "number",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 1,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 2,
+          "category_id": 3,
+          "name": {
+            "en": "Display",
+            "id": "Layar"
+          },
+          "label": {
+            "en": "Display",
+            "id": "Layar"
+          },
+          "order": 2,
+          "icon": "monitor",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:25.000000Z",
+          "updated_at": "2026-11-13T15:56:25.000000Z"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "product_id": 1,
+      "attribute_id": 8,
+      "value": "ltpo_amoled",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 8,
+        "group_id": 2,
+        "slug": "display_type",
+        "name": {
+          "en": "display type",
+          "id": "jenis layar"
+        },
+        "label": {
+          "en": "Display type",
+          "id": "Jenis layar"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "select",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 2,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 2,
+          "category_id": 3,
+          "name": {
+            "en": "Display",
+            "id": "Layar"
+          },
+          "label": {
+            "en": "Display",
+            "id": "Layar"
+          },
+          "order": 2,
+          "icon": "monitor",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:25.000000Z",
+          "updated_at": "2026-11-13T15:56:25.000000Z"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "product_id": 1,
+      "attribute_id": 9,
+      "value": "2868 x 1320",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 9,
+        "group_id": 2,
+        "slug": "resolution",
+        "name": {
+          "en": "resolution",
+          "id": "resolusi"
+        },
+        "label": {
+          "en": "Resolution",
+          "id": "Resolusi"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "text",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 3,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 2,
+          "category_id": 3,
+          "name": {
+            "en": "Display",
+            "id": "Layar"
+          },
+          "label": {
+            "en": "Display",
+            "id": "Layar"
+          },
+          "order": 2,
+          "icon": "monitor",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:25.000000Z",
+          "updated_at": "2026-11-13T15:56:25.000000Z"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "product_id": 1,
+      "attribute_id": 10,
+      "value": "120",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 10,
+        "group_id": 2,
+        "slug": "refresh_rate",
+        "name": {
+          "en": "refresh rate",
+          "id": "refresh rate"
+        },
+        "label": {
+          "en": "Refresh rate",
+          "id": "Refresh rate"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": "Hz",
+        "type": "number",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 4,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 2,
+          "category_id": 3,
+          "name": {
+            "en": "Display",
+            "id": "Layar"
+          },
+          "label": {
+            "en": "Display",
+            "id": "Layar"
+          },
+          "order": 2,
+          "icon": "monitor",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:25.000000Z",
+          "updated_at": "2026-11-13T15:56:25.000000Z"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "product_id": 1,
+      "attribute_id": 11,
+      "value": "3000",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 11,
+        "group_id": 2,
+        "slug": "peak_brightness",
+        "name": {
+          "en": "peak brightness",
+          "id": "kecerahan puncak"
+        },
+        "label": {
+          "en": "Peak brightness",
+          "id": "Kecerahan puncak"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": "nits",
+        "type": "number",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 5,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 2,
+          "category_id": 3,
+          "name": {
+            "en": "Display",
+            "id": "Layar"
+          },
+          "label": {
+            "en": "Display",
+            "id": "Layar"
+          },
+          "order": 2,
+          "icon": "monitor",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:25.000000Z",
+          "updated_at": "2026-11-13T15:56:25.000000Z"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "product_id": 1,
+      "attribute_id": 12,
+      "value": "Ceramic Shield",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 12,
+        "group_id": 2,
+        "slug": "screen_protection",
+        "name": {
+          "en": "screen protection",
+          "id": "perlindungan layar"
+        },
+        "label": {
+          "en": "Screen protection",
+          "id": "Perlindungan layar"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "text",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": false,
+        "is_comparable": true,
+        "sort_order": 6,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 2,
+          "category_id": 3,
+          "name": {
+            "en": "Display",
+            "id": "Layar"
+          },
+          "label": {
+            "en": "Display",
+            "id": "Layar"
+          },
+          "order": 2,
+          "icon": "monitor",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:25.000000Z",
+          "updated_at": "2026-11-13T15:56:25.000000Z"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "product_id": 1,
+      "attribute_id": 13,
+      "value": "Apple A19 Pro",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 13,
+        "group_id": 3,
+        "slug": "processor",
+        "name": {
+          "en": "processor",
+          "id": "prosesor"
+        },
+        "label": {
+          "en": "Processor",
+          "id": "Prosesor"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "text",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 1,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 3,
+          "category_id": 3,
+          "name": {
+            "en": "Performance",
+            "id": "Performa"
+          },
+          "label": {
+            "en": "Performance",
+            "id": "Performa"
+          },
+          "order": 3,
+          "icon": "gauge",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:25.000000Z",
+          "updated_at": "2026-11-13T15:56:25.000000Z"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "product_id": 1,
+      "attribute_id": 14,
+      "value": "6",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 14,
+        "group_id": 3,
+        "slug": "cpu_cores",
+        "name": {
+          "en": "cpu cores",
+          "id": "inti CPU"
+        },
+        "label": {
+          "en": "CPU cores",
+          "id": "Inti CPU"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "number",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 2,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 3,
+          "category_id": 3,
+          "name": {
+            "en": "Performance",
+            "id": "Performa"
+          },
+          "label": {
+            "en": "Performance",
+            "id": "Performa"
+          },
+          "order": 3,
+          "icon": "gauge",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:25.000000Z",
+          "updated_at": "2026-11-13T15:56:25.000000Z"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "product_id": 1,
+      "attribute_id": 15,
+      "value": "4.2",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 15,
+        "group_id": 3,
+        "slug": "cpu_frequency",
+        "name": {
+          "en": "cpu frequency",
+          "id": "frekuensi CPU"
+        },
+        "label": {
+          "en": "CPU frequency",
+          "id": "Frekuensi CPU"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": "GHz",
+        "type": "number",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 3,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 3,
+          "category_id": 3,
+          "name": {
+            "en": "Performance",
+            "id": "Performa"
+          },
+          "label": {
+            "en": "Performance",
+            "id": "Performa"
+          },
+          "order": 3,
+          "icon": "gauge",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:25.000000Z",
+          "updated_at": "2026-11-13T15:56:25.000000Z"
+        }
+      }
+    },
+    {
+      "id": 16,
+      "product_id": 1,
+      "attribute_id": 16,
+      "value": "Apple GPU (6-core)",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 16,
+        "group_id": 3,
+        "slug": "gpu",
+        "name": {
+          "en": "gpu",
+          "id": "GPU"
+        },
+        "label": {
+          "en": "GPU",
+          "id": "GPU"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "text",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 4,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 3,
+          "category_id": 3,
+          "name": {
+            "en": "Performance",
+            "id": "Performa"
+          },
+          "label": {
+            "en": "Performance",
+            "id": "Performa"
+          },
+          "order": 3,
+          "icon": "gauge",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:25.000000Z",
+          "updated_at": "2026-11-13T15:56:25.000000Z"
+        }
+      }
+    },
+    {
+      "id": 17,
+      "product_id": 1,
+      "attribute_id": 17,
+      "value": "12",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 17,
+        "group_id": 4,
+        "slug": "ram",
+        "name": {
+          "en": "ram",
+          "id": "RAM"
+        },
+        "label": {
+          "en": "RAM",
+          "id": "RAM"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": "GB",
+        "type": "number",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 1,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 4,
+          "category_id": 3,
+          "name": {
+            "en": "Memory",
+            "id": "Memori"
+          },
+          "label": {
+            "en": "Memory",
+            "id": "Memori"
+          },
+          "order": 4,
+          "icon": "database",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    },
+    {
+      "id": 18,
+      "product_id": 1,
+      "attribute_id": 18,
+      "value": "256",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 18,
+        "group_id": 4,
+        "slug": "internal_storage",
+        "name": {
+          "en": "internal storage",
+          "id": "penyimpanan internal"
+        },
+        "label": {
+          "en": "Internal storage",
+          "id": "Penyimpanan internal"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": "GB",
+        "type": "number",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 2,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 4,
+          "category_id": 3,
+          "name": {
+            "en": "Memory",
+            "id": "Memori"
+          },
+          "label": {
+            "en": "Memory",
+            "id": "Memori"
+          },
+          "order": 4,
+          "icon": "database",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    },
+    {
+      "id": 19,
+      "product_id": 1,
+      "attribute_id": 19,
+      "value": "0",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 19,
+        "group_id": 4,
+        "slug": "expandable_storage",
+        "name": {
+          "en": "expandable storage",
+          "id": "penyimpanan tambahan"
+        },
+        "label": {
+          "en": "Expandable storage",
+          "id": "Penyimpanan tambahan"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "boolean",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 3,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 4,
+          "category_id": 3,
+          "name": {
+            "en": "Memory",
+            "id": "Memori"
+          },
+          "label": {
+            "en": "Memory",
+            "id": "Memori"
+          },
+          "order": 4,
+          "icon": "database",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    },
+    {
+      "id": 20,
+      "product_id": 1,
+      "attribute_id": 20,
+      "value": "48",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 20,
+        "group_id": 5,
+        "slug": "main_camera_resolution",
+        "name": {
+          "en": "main camera resolution",
+          "id": "resolusi kamera utama"
+        },
+        "label": {
+          "en": "Main camera resolution",
+          "id": "Resolusi kamera utama"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": "MP",
+        "type": "number",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 1,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 5,
+          "category_id": 3,
+          "name": {
+            "en": "Cameras",
+            "id": "Kamera"
+          },
+          "label": {
+            "en": "Cameras",
+            "id": "Kamera"
+          },
+          "order": 5,
+          "icon": "camera",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    },
+    {
+      "id": 21,
+      "product_id": 1,
+      "attribute_id": 21,
+      "value": "1",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 21,
+        "group_id": 5,
+        "slug": "ultrawide_camera",
+        "name": {
+          "en": "ultrawide camera",
+          "id": "kamera ultrawide"
+        },
+        "label": {
+          "en": "Ultrawide camera",
+          "id": "Kamera ultrawide"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "boolean",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 2,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 5,
+          "category_id": 3,
+          "name": {
+            "en": "Cameras",
+            "id": "Kamera"
+          },
+          "label": {
+            "en": "Cameras",
+            "id": "Kamera"
+          },
+          "order": 5,
+          "icon": "camera",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    },
+    {
+      "id": 22,
+      "product_id": 1,
+      "attribute_id": 22,
+      "value": "1",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 22,
+        "group_id": 5,
+        "slug": "telephoto_camera",
+        "name": {
+          "en": "telephoto camera",
+          "id": "kamera telefoto"
+        },
+        "label": {
+          "en": "Telephoto camera",
+          "id": "Kamera telefoto"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "boolean",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 3,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 5,
+          "category_id": 3,
+          "name": {
+            "en": "Cameras",
+            "id": "Kamera"
+          },
+          "label": {
+            "en": "Cameras",
+            "id": "Kamera"
+          },
+          "order": 5,
+          "icon": "camera",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    },
+    {
+      "id": 23,
+      "product_id": 1,
+      "attribute_id": 23,
+      "value": "5",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 23,
+        "group_id": 5,
+        "slug": "optical_zoom",
+        "name": {
+          "en": "optical zoom",
+          "id": "zoom optik"
+        },
+        "label": {
+          "en": "Optical zoom",
+          "id": "Zoom optik"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": "x",
+        "type": "number",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 4,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 5,
+          "category_id": 3,
+          "name": {
+            "en": "Cameras",
+            "id": "Kamera"
+          },
+          "label": {
+            "en": "Cameras",
+            "id": "Kamera"
+          },
+          "order": 5,
+          "icon": "camera",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    },
+    {
+      "id": 24,
+      "product_id": 1,
+      "attribute_id": 24,
+      "value": "24",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 24,
+        "group_id": 5,
+        "slug": "front_camera_resolution",
+        "name": {
+          "en": "front camera resolution",
+          "id": "resolusi kamera depan"
+        },
+        "label": {
+          "en": "Front camera resolution",
+          "id": "Resolusi kamera depan"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": "MP",
+        "type": "number",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 5,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 5,
+          "category_id": 3,
+          "name": {
+            "en": "Cameras",
+            "id": "Kamera"
+          },
+          "label": {
+            "en": "Cameras",
+            "id": "Kamera"
+          },
+          "order": 5,
+          "icon": "camera",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    },
+    {
+      "id": 25,
+      "product_id": 1,
+      "attribute_id": 25,
+      "value": "4K 120fps Dolby Vision",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 25,
+        "group_id": 5,
+        "slug": "max_video_resolution",
+        "name": {
+          "en": "max video resolution",
+          "id": "resolusi video maksimum"
+        },
+        "label": {
+          "en": "Max video resolution",
+          "id": "Resolusi video maksimum"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "text",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 6,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 5,
+          "category_id": 3,
+          "name": {
+            "en": "Cameras",
+            "id": "Kamera"
+          },
+          "label": {
+            "en": "Cameras",
+            "id": "Kamera"
+          },
+          "order": 5,
+          "icon": "camera",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    },
+    {
+      "id": 26,
+      "product_id": 1,
+      "attribute_id": 26,
+      "value": "5088",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 26,
+        "group_id": 6,
+        "slug": "battery_capacity",
+        "name": {
+          "en": "battery capacity",
+          "id": "kapasitas baterai"
+        },
+        "label": {
+          "en": "Battery capacity",
+          "id": "Kapasitas baterai"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": "mAh",
+        "type": "number",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 1,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 6,
+          "category_id": 3,
+          "name": {
+            "en": "Battery",
+            "id": "Baterai"
+          },
+          "label": {
+            "en": "Battery",
+            "id": "Baterai"
+          },
+          "order": 6,
+          "icon": "battery-charging",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    },
+    {
+      "id": 27,
+      "product_id": 1,
+      "attribute_id": 27,
+      "value": "35",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 27,
+        "group_id": 6,
+        "slug": "wired_charging",
+        "name": {
+          "en": "wired charging",
+          "id": "pengisian kabel"
+        },
+        "label": {
+          "en": "Wired charging",
+          "id": "Pengisian kabel"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": "W",
+        "type": "number",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 2,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 6,
+          "category_id": 3,
+          "name": {
+            "en": "Battery",
+            "id": "Baterai"
+          },
+          "label": {
+            "en": "Battery",
+            "id": "Baterai"
+          },
+          "order": 6,
+          "icon": "battery-charging",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    },
+    {
+      "id": 28,
+      "product_id": 1,
+      "attribute_id": 28,
+      "value": "1",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 28,
+        "group_id": 6,
+        "slug": "wireless_charging",
+        "name": {
+          "en": "wireless charging",
+          "id": "pengisian nirkabel"
+        },
+        "label": {
+          "en": "Wireless charging",
+          "id": null
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "boolean",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 3,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 6,
+          "category_id": 3,
+          "name": {
+            "en": "Battery",
+            "id": "Baterai"
+          },
+          "label": {
+            "en": "Battery",
+            "id": "Baterai"
+          },
+          "order": 6,
+          "icon": "battery-charging",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    },
+    {
+      "id": 29,
+      "product_id": 1,
+      "attribute_id": 29,
+      "value": "0",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 29,
+        "group_id": 6,
+        "slug": "battery_removable",
+        "name": {
+          "en": "removable battery",
+          "id": "baterai dapat dilepas"
+        },
+        "label": {
+          "en": "Removable battery",
+          "id": "Baterai dapat dilepas"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "boolean",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": false,
+        "is_comparable": true,
+        "sort_order": 4,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 6,
+          "category_id": 3,
+          "name": {
+            "en": "Battery",
+            "id": "Baterai"
+          },
+          "label": {
+            "en": "Battery",
+            "id": "Baterai"
+          },
+          "order": 6,
+          "icon": "battery-charging",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    },
+    {
+      "id": 30,
+      "product_id": 1,
+      "attribute_id": 30,
+      "value": "1",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 30,
+        "group_id": 7,
+        "slug": "stereo_speakers",
+        "name": {
+          "en": "stereo speakers",
+          "id": "speaker stereo"
+        },
+        "label": {
+          "en": "Stereo speakers",
+          "id": "Speaker stereo"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "boolean",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 1,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 7,
+          "category_id": 3,
+          "name": {
+            "en": "Audio",
+            "id": "Audio"
+          },
+          "label": {
+            "en": "Audio",
+            "id": "Audio"
+          },
+          "order": 7,
+          "icon": "volume-2",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    },
+    {
+      "id": 31,
+      "product_id": 1,
+      "attribute_id": 31,
+      "value": "0",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 31,
+        "group_id": 7,
+        "slug": "headphone_jack",
+        "name": {
+          "en": "headphone jack",
+          "id": "jack headphone"
+        },
+        "label": {
+          "en": "Headphone jack",
+          "id": "Jack headphone"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "boolean",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 2,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 7,
+          "category_id": 3,
+          "name": {
+            "en": "Audio",
+            "id": "Audio"
+          },
+          "label": {
+            "en": "Audio",
+            "id": "Audio"
+          },
+          "order": 7,
+          "icon": "volume-2",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    },
+    {
+      "id": 32,
+      "product_id": 1,
+      "attribute_id": 32,
+      "value": "1",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 32,
+        "group_id": 8,
+        "slug": "network_5g",
+        "name": {
+          "en": "5G support",
+          "id": "dukungan 5G"
+        },
+        "label": {
+          "en": "5G support",
+          "id": "Dukungan 5G"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "boolean",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 1,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 8,
+          "category_id": 3,
+          "name": {
+            "en": "Connectivity & Features",
+            "id": "Konektivitas & Fitur"
+          },
+          "label": {
+            "en": "Connectivity & Features",
+            "id": "Konektivitas & Fitur"
+          },
+          "order": 8,
+          "icon": "wifi",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    },
+    {
+      "id": 33,
+      "product_id": 1,
+      "attribute_id": 33,
+      "value": "Wi-Fi 7",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 33,
+        "group_id": 8,
+        "slug": "wifi_version",
+        "name": {
+          "en": "wifi version",
+          "id": "versi Wi-Fi"
+        },
+        "label": {
+          "en": "Wi-Fi version",
+          "id": "Versi Wi-Fi"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "text",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 2,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 8,
+          "category_id": 3,
+          "name": {
+            "en": "Connectivity & Features",
+            "id": "Konektivitas & Fitur"
+          },
+          "label": {
+            "en": "Connectivity & Features",
+            "id": "Konektivitas & Fitur"
+          },
+          "order": 8,
+          "icon": "wifi",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    },
+    {
+      "id": 34,
+      "product_id": 1,
+      "attribute_id": 34,
+      "value": "5.4",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 34,
+        "group_id": 8,
+        "slug": "bluetooth_version",
+        "name": {
+          "en": "bluetooth version",
+          "id": "versi Bluetooth"
+        },
+        "label": {
+          "en": "Bluetooth version",
+          "id": "Versi Bluetooth"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "text",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 3,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 8,
+          "category_id": 3,
+          "name": {
+            "en": "Connectivity & Features",
+            "id": "Konektivitas & Fitur"
+          },
+          "label": {
+            "en": "Connectivity & Features",
+            "id": "Konektivitas & Fitur"
+          },
+          "order": 8,
+          "icon": "wifi",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    },
+    {
+      "id": 35,
+      "product_id": 1,
+      "attribute_id": 35,
+      "value": "1",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 35,
+        "group_id": 8,
+        "slug": "nfc",
+        "name": {
+          "en": "NFC",
+          "id": "NFC"
+        },
+        "label": {
+          "en": "NFC",
+          "id": "NFC"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "boolean",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 4,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 8,
+          "category_id": 3,
+          "name": {
+            "en": "Connectivity & Features",
+            "id": "Konektivitas & Fitur"
+          },
+          "label": {
+            "en": "Connectivity & Features",
+            "id": "Konektivitas & Fitur"
+          },
+          "order": 8,
+          "icon": "wifi",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    },
+    {
+      "id": 36,
+      "product_id": 1,
+      "attribute_id": 36,
+      "value": "USB Type-C 3.2",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 36,
+        "group_id": 8,
+        "slug": "usb_type",
+        "name": {
+          "en": "usb type",
+          "id": "jenis USB"
+        },
+        "label": {
+          "en": "USB type",
+          "id": "Jenis USB"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "text",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 5,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 8,
+          "category_id": 3,
+          "name": {
+            "en": "Connectivity & Features",
+            "id": "Konektivitas & Fitur"
+          },
+          "label": {
+            "en": "Connectivity & Features",
+            "id": "Konektivitas & Fitur"
+          },
+          "order": 8,
+          "icon": "wifi",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    },
+    {
+      "id": 37,
+      "product_id": 1,
+      "attribute_id": 37,
+      "value": "0",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 37,
+        "group_id": 8,
+        "slug": "fingerprint_sensor",
+        "name": {
+          "en": "fingerprint sensor",
+          "id": "sensor sidik jari"
+        },
+        "label": {
+          "en": "Fingerprint sensor",
+          "id": "Sensor sidik jari"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "boolean",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 6,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 8,
+          "category_id": 3,
+          "name": {
+            "en": "Connectivity & Features",
+            "id": "Konektivitas & Fitur"
+          },
+          "label": {
+            "en": "Connectivity & Features",
+            "id": "Konektivitas & Fitur"
+          },
+          "order": 8,
+          "icon": "wifi",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    },
+    {
+      "id": 38,
+      "product_id": 1,
+      "attribute_id": 38,
+      "value": "iOS 19",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 38,
+        "group_id": 9,
+        "slug": "operating_system",
+        "name": {
+          "en": "operating system",
+          "id": "sistem operasi"
+        },
+        "label": {
+          "en": "Operating system",
+          "id": "Sistem operasi"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": null,
+        "type": "text",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 1,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 9,
+          "category_id": 3,
+          "name": {
+            "en": "Software",
+            "id": "Perangkat Lunak"
+          },
+          "label": {
+            "en": "Software",
+            "id": "Perangkat Lunak"
+          },
+          "order": 9,
+          "icon": "settings",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    },
+    {
+      "id": 39,
+      "product_id": 1,
+      "attribute_id": 39,
+      "value": "6",
+      "created_at": "2026-12-22T13:56:39.000000Z",
+      "updated_at": "2026-12-22T13:56:39.000000Z",
+      "attribute": {
+        "id": 39,
+        "group_id": 9,
+        "slug": "os_update_support",
+        "name": {
+          "en": "os update support",
+          "id": "dukungan pembaruan OS"
+        },
+        "label": {
+          "en": "OS update support",
+          "id": "Dukungan pembaruan OS"
+        },
+        "icon_svg": null,
+        "description": null,
+        "unit": "years",
+        "type": "number",
+        "options": null,
+        "validation_rules": null,
+        "is_filterable": true,
+        "is_comparable": true,
+        "sort_order": 2,
+        "is_active": true,
+        "created_at": "2026-11-13T15:56:40.000000Z",
+        "updated_at": "2026-11-13T15:56:40.000000Z",
+        "group": {
+          "id": 9,
+          "category_id": 3,
+          "name": {
+            "en": "Software",
+            "id": "Perangkat Lunak"
+          },
+          "label": {
+            "en": "Software",
+            "id": "Perangkat Lunak"
+          },
+          "order": 9,
+          "icon": "settings",
+          "score_weight": 1,
+          "created_at": "2026-11-13T15:56:26.000000Z",
+          "updated_at": "2026-11-13T15:56:26.000000Z"
+        }
+      }
+    }
+  ],
+  "variants": [],
+  "images": [],
+  "affiliates": [
+    {
+      "id": 1,
+      "product_id": 1,
+      "merchant": "Shopee",
+      "store_name": "iBox Official Shop",
+      "url": "https://shopee.co.id/example-affiliate/iphone-17-pro-max-ibox",
+      "price": "22999000.00",
+      "currency": "IDR",
+      "is_active": true,
+      "sort_order": 1,
+      "last_checked_at": "2026-12-18T14:42:28.000000Z",
+      "created_at": "2026-12-18T14:42:28.000000Z",
+      "updated_at": "2026-12-18T14:42:28.000000Z",
+      "deleted_at": null
+    },
+    {
+      "id": 2,
+      "product_id": 1,
+      "merchant": "Tokopedia",
+      "store_name": "Digimap Official Store",
+      "url": "https://www.tokopedia.com/example-affiliate/iphone-17-pro-max-digimap",
+      "price": "22850000.00",
+      "currency": "IDR",
+      "is_active": true,
+      "sort_order": 2,
+      "last_checked_at": "2026-12-18T14:42:28.000000Z",
+      "created_at": "2026-12-18T14:42:28.000000Z",
+      "updated_at": "2026-12-18T14:42:28.000000Z",
+      "deleted_at": null
+    },
+    {
+      "id": 3,
+      "product_id": 1,
+      "merchant": "Blibli",
+      "store_name": "Hello Store Official",
+      "url": "https://www.blibli.com/example-affiliate/iphone-17-pro-max-hellostore",
+      "price": "23100000.00",
+      "currency": "IDR",
+      "is_active": true,
+      "sort_order": 3,
+      "last_checked_at": "2026-12-18T14:42:28.000000Z",
+      "created_at": "2026-12-18T14:42:28.000000Z",
+      "updated_at": "2026-12-18T14:42:28.000000Z",
+      "deleted_at": null
+    }
+  ],
+  "faqs": [
+    {
+      "id": 1,
+      "product_id": 1,
+      "question": {
+        "en": "Does the iPhone 17 Pro Max support dual eSIM or physical SIM cards?",
+        "id": "Apakah iPhone 17 Pro Max mendukung dual eSIM atau kartu SIM fisik?"
+      },
+      "answer": {
+        "en": "Availability depends on the regional model, with eSIM supported on global variants and physical nano-SIM slots remaining on select markets.",
+        "id": "Ketersediaannya bergantung pada varian regional, dengan dukungan eSIM pada model global serta slot nano-SIM fisik di pasar tertentu."
+      },
+      "is_active": 1,
+      "order_position": 1,
+      "created_at": "2026-12-18T11:26:45.000000Z",
+      "updated_at": "2026-12-18T11:26:45.000000Z"
+    },
+    {
+      "id": 2,
+      "product_id": 1,
+      "question": {
+        "en": "How fast is wired and wireless charging on the iPhone 17 Pro Max?",
+        "id": "Seberapa cepat pengisian daya kabel dan nirkabel di iPhone 17 Pro Max?"
+      },
+      "answer": {
+        "en": "It supports fast USB-C wired charging as well as MagSafe and Qi2 wireless charging when paired with a compatible adapter.",
+        "id": "Perangkat ini mendukung pengisian cepat kabel USB-C serta pengisian nirkabel MagSafe dan Qi2 jika menggunakan adaptor yang kompatibel."
+      },
+      "is_active": 1,
+      "order_position": 2,
+      "created_at": "2026-12-18T11:26:45.000000Z",
+      "updated_at": "2026-12-18T11:26:45.000000Z"
+    },
+    {
+      "id": 3,
+      "product_id": 1,
+      "question": {
+        "en": "Is the iPhone 17 Pro Max water and dust resistant?",
+        "id": "Apakah iPhone 17 Pro Max tahan air dan debu?"
+      },
+      "answer": {
+        "en": "Yes, it features an IP68 ingress protection rating for everyday splashes, rain, and dust exposure, though warranty does not cover liquid damage.",
+        "id": "Ya, perangkat ini memiliki sertifikasi ketahanan IP68 terhadap percikan harian, hujan, dan debu, meskipun garansi tidak mencakup kerusakan akibat cairan."
+      },
+      "is_active": 1,
+      "order_position": 3,
+      "created_at": "2026-12-18T11:26:45.000000Z",
+      "updated_at": "2026-12-18T11:26:45.000000Z"
+    },
+    {
+      "id": 4,
+      "product_id": 1,
+      "question": {
+        "en": "Does the box include a USB-C power adapter?",
+        "id": "Apakah adaptor daya USB-C sudah termasuk di dalam kotak?"
+      },
+      "answer": {
+        "en": "Typically the box includes a USB-C charging cable and documentation, while the power adapter is sold separately.",
+        "id": "Umumnya kotak berisi kabel pengisi daya USB-C dan dokumentasi, sementara kepala charger dijual terpisah."
+      },
+      "is_active": 1,
+      "order_position": 4,
+      "created_at": "2026-12-18T11:26:45.000000Z",
+      "updated_at": "2026-12-18T11:26:45.000000Z"
+    }
+  ],
+  "usage_instructions": [],
+  "product_ingredients": [],
+  "nutrition": null,
+  "safety_instructions": [],
+  "labels": [],
+  "form_steps": [
+    {
+      "id": 1,
+      "product_id": 1,
+      "step_key": "basic_info",
+      "status": "completed",
+      "completed_at": "2026-12-02T11:25:05.000000Z",
+      "created_at": "2026-12-02T11:25:05.000000Z",
+      "updated_at": null
+    }
+  ],
+  "attributes": {}
+}

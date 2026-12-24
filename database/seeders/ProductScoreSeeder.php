@@ -19,6 +19,8 @@ class ProductScoreSeeder extends Seeder
         $slugs = [
             'iphone-17-pro-max',
             'samsung-galaxy-s25-ultra',
+            'xiaomi-15-ultra',
+            'google-pixel-10-pro',
         ];
 
         $now = now();

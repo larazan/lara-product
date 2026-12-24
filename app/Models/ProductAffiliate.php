@@ -37,4 +37,11 @@ class ProductAffiliate extends Model
     {
         return $this->belongsTo(Product::class);
     }
+
+    public function priceHistories()
+    {
+        return $this->hasMany(
+            ProductAffiliatePriceHistory::class
+        )->orderByDesc('recorded_at');
+    }
 }

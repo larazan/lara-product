@@ -9,6 +9,7 @@ import PaginationMod from '../Components/PaginationMod.vue';
 import ImageUploadMod from '../Components/ImageUploadMod.vue';
 import { limitWords } from '@/Utils/text.js'
 import SearchDropdownSelect from '../Components/SearchDropdownSelect.vue';
+import SearchDropdownSelectMod from '../Components/SearchDropdownSelectMod.vue';
 
 const props = defineProps({
     pageNumber: Number,
@@ -679,7 +680,7 @@ const moveDown = (categoryId, sortOrder) => {
                                                 ? 'bg-gray-700 text-white shadow-md'
                                                 : 'text-gray-600 hover:bg-indigo-200'">
                                             <span class="whitespace-nowrap tracking-tighter text-[12px]">{{ tab.label
-                                                }}</span>
+                                            }}</span>
                                         </button>
                                     </div>
                                 </div>
@@ -817,7 +818,7 @@ const moveDown = (categoryId, sortOrder) => {
                                                 ? 'bg-gray-700 text-white shadow-md'
                                                 : 'text-gray-600 hover:bg-indigo-200'">
                                             <span class="whitespace-nowrap tracking-tighter text-[12px]">{{ tab.label
-                                                }}</span>
+                                            }}</span>
                                         </button>
                                     </div>
                                 </div>
@@ -871,7 +872,7 @@ const moveDown = (categoryId, sortOrder) => {
                                 </div>
 
                                 <!-- Category -->
-                                <div class="col-span-6">
+                                <div class="col-span-6 ">
                                     <label for="category-parent"
                                         class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">
                                         Category

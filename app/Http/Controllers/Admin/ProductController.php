@@ -165,7 +165,7 @@ class ProductController extends Controller
         */
 
         $product->load([
-            'attributeValues',
+            'attributeValues.attribute.group',
             'variants.attributeValues.attribute',
             'images',
             'affiliates',
@@ -310,27 +310,20 @@ class ProductController extends Controller
             'brands' => Brand::where('is_active', true)->orderBy('name')->get(),
             'companies' => Company::where('is_active', true)->orderBy('name')->get(),
             'countries' => Country::where('is_active', true)->orderBy('name')->get(),
-
             // Product Ingredients
             'ingredients' => $ingredients,
             'productIngredients' => $productIngredients,
-
             // Product attributes
             'attributes' => $attributes,
             'variantAttributes' => $variantAttributes,
-
             // media
             'images' => $product->images,
             'videos' => [], // Ganti dengan relasi video jika tabel terpisah.
-
             // Product Labels
             'categoryLabels' => $labels,
-
             // Product Nutrition
             'nutrition' => $nutrition,
-
             'stepProgress' => $this->getProductStepProgress($product),
-
             'locales' => ['en', 'id'],
         ]);
     }

@@ -71,7 +71,14 @@ function submit() {
         deleted_safety_instruction_ids: deletedIds('safety_instructions'),
     })).put(route('admin.products.additional.update', props.product.id), {
         preserveScroll: true,
-        onSuccess: () => {
+        onSuccess: (page) => {
+            Swal.fire({
+                toast: true,
+                icon: 'success',
+                position: 'top-end',
+                showConfirmButton: false,
+                title: page.props.flash.success
+            })
             rememberInitialIds()
             emit('saved')
         },

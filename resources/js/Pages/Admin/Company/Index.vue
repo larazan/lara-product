@@ -127,9 +127,9 @@ const openDeleteModal = (id) => {
 }
 
 // delete method
-const deleteCompany = async () => {
+const deleteCompany = () => {
     try {
-        await router.delete('/admin/company/delete/' + idDeleteCompany.value, {
+        router.delete('/admin/company/delete/' + idDeleteCompany.value, {
             onSuccess: page => {
                 Swal.fire({
                     toast: true,

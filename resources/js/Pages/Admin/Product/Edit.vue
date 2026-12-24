@@ -1,6 +1,6 @@
 <script setup>
-import { computed, ref } from 'vue'
-import { Head, router, useForm } from '@inertiajs/vue3'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { Head, router } from '@inertiajs/vue3'
 import AdminLayout from '@/Layouts/AdminLayout.vue'
 import ProductFormTabs from './Components/ProductFormTabs.vue'
 
@@ -13,6 +13,7 @@ import ProductAdditionalStepFixed from './Fix/ProductAdditionalStepFixed.vue'
 import ProductIngredientsStep from './Components/ProductIngredientsStep.vue'
 import ProductLabelsStep from './Components/ProductLabelsStep.vue'
 import ProductNutritionStep from './Components/ProductNutritionStep.vue'
+import ProductAttributesStepMod from './Components/ProductAttributesStepMod.vue'
 
 const props = defineProps({
     product: {
@@ -48,24 +49,6 @@ const props = defineProps({
     },
 })
 
-const form = useForm({
-    name: props.product.name ?? '',
-    slug: props.product.slug ?? '',
-    category_id: props.product.category_id ?? null,
-    brand_id: props.product.brand_id ?? null,
-    company_id: props.product.company_id ?? null,
-    country_id: props.product.country_id ?? null,
-    model_number: props.product.model_number ?? '',
-    description: props.product.description ?? '',
-    year: props.product.year ?? null,
-    meta_title: props.product.meta_title ?? '',
-    meta_description: props.product.meta_description ?? '',
-    metadata: props.product.metadata ?? null,
-    is_featured: props.product.is_featured ?? false,
-})
-
-const currentStep = ref('basic_info')
-
 const steps = [
     { key: 'basic_info', label: 'Informasi Dasar' },
     { key: 'attributes', label: 'Spesifikasi' },
@@ -76,6 +59,28 @@ const steps = [
     { key: 'labels', label: 'Label' },
     { key: 'additional', label: 'Informasi Tambahan' },
 ]
+
+const validStepKeys = new Set(steps.map(step => step.key))
+
+function readHashStep() {
+    if (typeof window === 'undefined') return 'basic_info'
+    const rawHash = window.location.hash.replace(/^#/, '')
+    return validStepKeys.has(rawHash) ? rawHash : 'basic_info'
+}
+
+function writeHashStep(key, mode = 'replace') {
+    if (typeof window === 'undefined') return
+    const targetUrl = `${window.location.pathname}${window.location.search}#${key}`
+    if (window.location.href === targetUrl) return
+
+    if (mode === 'push') {
+        window.history.pushState(null, '', targetUrl)
+    } else {
+        window.history.replaceState(null, '', targetUrl)
+    }
+}
+
+const currentStep = ref(readHashStep())
 
 const completedCount = computed(() =>
     steps.filter(
@@ -91,21 +96,66 @@ const currentTitle = computed(() =>
     steps.find(step => step.key === currentStep.value)?.label ?? ''
 )
 
-function statusOf(key) {
-    return props.stepProgress?.[key] ?? 'pending'
+function changeStep(key) {
+    if (!validStepKeys.has(key)) return
+    currentStep.value = key
+    writeHashStep(key, 'push')
 }
 
-function changeStep(key) {
-    if (steps.some(step => step.key === key)) {
-        currentStep.value = key
+function syncFromLocation() {
+    const nextStep = readHashStep()
+    if (currentStep.value !== nextStep) {
+        currentStep.value = nextStep
     }
 }
 
+// Mapping prop yang di-reload per step agar hemat query,
+// plus selalu sertakan product & stepProgress
+const stepReloadProps = {
+    basic_info: ['product', 'stepProgress', 'categories', 'parentOption', 'brands', 'companies', 'countries'],
+    attributes: ['product', 'stepProgress', 'attributes'],
+    variants: ['product', 'stepProgress', 'variantAttributes'],
+    media: ['product', 'stepProgress', 'images', 'videos'],
+    ingredients: ['product', 'stepProgress', 'ingredients', 'productIngredients'],
+    nutritions: ['product', 'stepProgress', 'nutrition'],
+    labels: ['product', 'stepProgress', 'categoryLabels'],
+    additional: ['product', 'stepProgress'],
+}
+
 // Dipanggil ketika child berhasil menyimpan form
-function handleSaved() {
+// function handleSaved() {
+//     router.reload({
+//         only: ['product', 'stepProgress', 'images'],
+//         preserveScroll: true,
+//     })
+// }
+
+function handleSaved(payload = {}) {
+    const targetStep = payload?.step && validStepKeys.has(payload.step)
+        ? payload.step
+        : currentStep.value
+
+    currentStep.value = targetStep
+    writeHashStep(targetStep, 'replace')
+
+    const onlyProps = stepReloadProps[targetStep] ?? [
+        'product',
+        'stepProgress',
+        'images',
+        'videos',
+        'nutrition',
+        'productIngredients',
+        'categoryLabels',
+    ]
+
     router.reload({
-        only: ['product', 'stepProgress', 'images'],
+        only: onlyProps,
         preserveScroll: true,
+        preserveState: true,
+        onFinish: () => {
+            // Pastikan hash tidak terhapus setelah response Inertia
+            writeHashStep(targetStep, 'replace')
+        },
     })
 }
 
@@ -119,9 +169,28 @@ function publishProduct() {
         {},
         {
             preserveScroll: true,
+            preserveState: true,
+            onSuccess: () => {
+                writeHashStep(currentStep.value, 'replace')
+            },
         }
     )
 }
+
+watch(currentStep, (key) => {
+    writeHashStep(key, 'replace')
+})
+
+onMounted(() => {
+    writeHashStep(currentStep.value, 'replace')
+    window.addEventListener('hashchange', syncFromLocation)
+    window.addEventListener('popstate', syncFromLocation)
+})
+
+onBeforeUnmount(() => {
+    window.removeEventListener('hashchange', syncFromLocation)
+    window.removeEventListener('popstate', syncFromLocation)
+})
 </script>
 
 <template>
@@ -130,6 +199,7 @@ function publishProduct() {
 
     <AdminLayout>
         <div class="mx-auto max-w-screen-2xl space-y-6 p-4 md:p-6">
+            <!-- <pre>{{ props.product }}</pre> -->
             <div>
                 <h1 class="text-2xl font-bold text-gray-900">
                     Lengkapi Produk
@@ -184,28 +254,29 @@ function publishProduct() {
 
                 <BasicInfoStep v-if="currentStep === 'basic_info'" :product="product" :categories="categories"
                     :parent-option="parentOption" :brands="brands" :companies="companies" :countries="countries"
-                    :locales="locales" @saved="handleSaved" />
+                    :locales="locales" @saved="handleSaved({ step: 'basic_info' })" />
 
-                <ProductAttributesStep v-else-if="currentStep === 'attributes'" :product="product"
-                    :attributes="attributes" @saved="handleSaved" />
+                <ProductAttributesStepMod v-else-if="currentStep === 'attributes'" :product="product"
+                    :attributes="attributes" @saved="handleSaved({ step: 'attributes' })" />
 
                 <ProductVariantsStep v-else-if="currentStep === 'variants'" :product="product"
-                    :attributes="variantAttributes" @saved="handleSaved" />
+                    :attributes="variantAttributes" @saved="handleSaved({ step: 'variants' })" />
 
                 <ProductMediaStep v-else-if="currentStep === 'media'" :product="product" :existing-images="images"
-                    :existing-videos="videos" @saved="handleSaved" />
+                    :existing-videos="videos" @saved="handleSaved({ step: 'media' })" />
 
                 <ProductIngredientsStep v-else-if="currentStep === 'ingredients'" :product="product"
-                    :ingredients="ingredients" :product-ingredients="productIngredients" @saved="handleSaved" />
+                    :ingredients="ingredients" :product-ingredients="productIngredients"
+                    @saved="handleSaved({ step: 'ingredients' })" />
 
                 <ProductNutritionStep v-else-if="currentStep === 'nutritions'" :product="product" :nutrition="nutrition"
-                    @saved="handleSaved" />
+                    @saved="handleSaved({ step: 'nutritions' })" />
 
                 <ProductLabelsStep v-else-if="currentStep === 'labels'" :product="product"
-                    :category-labels="categoryLabels" :locales="locales" @saved="handleSaved" />
+                    :category-labels="categoryLabels" :locales="locales" @saved="handleSaved({ step: 'labels' })" />
 
                 <ProductAdditionalStep v-else-if="currentStep === 'additional'" :product="product"
-                    @saved="handleSaved" />
+                    @saved="handleSaved({ step: 'additional' })" />
             </div>
             <!-- Publish -->
             <div class="flex justify-end">
