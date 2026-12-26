@@ -54,12 +54,51 @@ function validate() {
     return valid;
 }
 
-function submit() {
-    if (!validate()) return;
+// function submit() {
+//     if (!validate()) return;
+//     form.post(route('contact.send'), {
+//         onSuccess: () => form.reset(),
+//     });
+// }
+
+
+const props = defineProps({
+    siteName: {
+        type: String,
+        default: 'Our Platform',
+    },
+    contactEmail: {
+        type: String,
+        default: 'support@yourdomain.com',
+    },
+    responseTime: {
+        type: String,
+        default: 'Within 1–2 business days',
+    },
+});
+
+// const form = useForm({
+//     name: '',
+//     email: '',
+//     topic: 'general',
+//     message: '',
+// });
+
+const topics = [
+    { value: 'general', label: 'General Inquiry' },
+    { value: 'data_correction', label: 'Product Data / Spec Correction' },
+    { value: 'partnership', label: 'Advertising & Partnership' },
+    { value: 'bug_report', label: 'Report a Bug' },
+];
+
+const submit = () => {
     form.post(route('contact.send'), {
-        onSuccess: () => form.reset(),
+        preserveScroll: true,
+        onSuccess: () => {
+            form.reset();
+        },
     });
-}
+};
 </script>
 
 <template>
@@ -67,6 +106,153 @@ function submit() {
     <Head title="Contact Us" />
 
     <FrontLayout>
+        <div class="bg-white text-slate-900">
+            <!-- Header -->
+            <section class="border-b border-slate-100 bg-slate-50/60">
+                <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+                    <span
+                        class="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-indigo-700">
+                        Contact
+                    </span>
+                    <h1 class="mt-4 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+                        Get in touch
+                    </h1>
+                    <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+                        Found an outdated specification, want to partner with {{ siteName }},
+                        or just have a question? Send us a message and our team will get back
+                        to you.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Content Grid -->
+            <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+                <div class="grid gap-12 lg:grid-cols-12">
+                    <!-- Left: Contact Info -->
+                    <div class="space-y-6 lg:col-span-4">
+                        <div class="rounded-2xl border border-slate-200 bg-white p-6">
+                            <div
+                                class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                                </svg>
+                            </div>
+                            <h2 class="text-base font-bold text-slate-900">Email Support</h2>
+                            <p class="mt-1 text-sm text-slate-600">
+                                For general questions, feedback, or data corrections.
+                            </p>
+                            <a :href="`mailto:${contactEmail}`"
+                                class="mt-3 inline-block text-sm font-semibold text-indigo-600 hover:text-indigo-700">
+                                {{ contactEmail }}
+                            </a>
+                        </div>
+
+                        <div class="rounded-2xl border border-slate-200 bg-white p-6">
+                            <h3 class="text-base font-bold text-slate-900">Response Time</h3>
+                            <p class="mt-1 text-sm text-slate-600">
+                                We typically reply {{ responseTime.toLowerCase() }}.
+                            </p>
+                        </div>
+
+                        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+                            <h3 class="text-sm font-bold text-slate-900">Looking for quick answers?</h3>
+                            <p class="mt-1 text-sm text-slate-600">
+                                Check our frequently asked questions about how comparisons and
+                                scores work.
+                            </p>
+                            <Link :href="route('faqs.index')"
+                                class="mt-3 inline-block text-sm font-semibold text-indigo-600 hover:text-indigo-700">
+                            Visit FAQs &rarr;
+                            </Link>
+                        </div>
+                    </div>
+
+                    <!-- Right: Contact Form -->
+                    <div class="lg:col-span-8">
+                        <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+                            <h2 class="text-xl font-bold tracking-tight text-slate-900">
+                                Send us a message
+                            </h2>
+                            <p class="mt-1 text-sm text-slate-600">
+                                Fill out the form below and include as many details as possible.
+                            </p>
+
+                            <!-- Success Alert -->
+                            <div v-if="$page.props.flash?.success"
+                                class="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
+                                {{ $page.props.flash.success }}
+                            </div>
+
+                            <form @submit.prevent="submit" class="mt-6 space-y-5">
+                                <div class="grid gap-5 sm:grid-cols-2">
+                                    <div>
+                                        <label for="name" class="mb-1.5 block text-sm font-medium text-slate-700">
+                                            Name
+                                        </label>
+                                        <input id="name" v-model="form.name" type="text" required
+                                            placeholder="Your name"
+                                            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-900 transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20" />
+                                        <p v-if="form.errors.name" class="mt-1 text-xs text-rose-600">
+                                            {{ form.errors.name }}
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <label for="email" class="mb-1.5 block text-sm font-medium text-slate-700">
+                                            Email
+                                        </label>
+                                        <input id="email" v-model="form.email" type="email" required
+                                            placeholder="you@example.com"
+                                            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-900 transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20" />
+                                        <p v-if="form.errors.email" class="mt-1 text-xs text-rose-600">
+                                            {{ form.errors.email }}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="topic" class="mb-1.5 block text-sm font-medium text-slate-700">
+                                        Topic
+                                    </label>
+                                    <select id="topic" v-model="form.topic"
+                                        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                                        <option v-for="item in topics" :key="item.value" :value="item.value">
+                                            {{ item.label }}
+                                        </option>
+                                    </select>
+                                    <p v-if="form.errors.topic" class="mt-1 text-xs text-rose-600">
+                                        {{ form.errors.topic }}
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <label for="message" class="mb-1.5 block text-sm font-medium text-slate-700">
+                                        Message
+                                    </label>
+                                    <textarea id="message" v-model="form.message" rows="5" required
+                                        placeholder="Tell us how we can help..."
+                                        class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-900 transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"></textarea>
+                                    <p v-if="form.errors.message" class="mt-1 text-xs text-rose-600">
+                                        {{ form.errors.message }}
+                                    </p>
+                                </div>
+
+                                <div class="flex items-center justify-end">
+                                    <button type="submit" :disabled="form.processing"
+                                        class="inline-flex items-center justify-center rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60">
+                                        {{ form.processing ? 'Sending...' : 'Send Message' }}
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
         <section class="min-h-screen bg-slate-50/50 py-5 md:py-10 dark:bg-gray-900 transition-colors duration-200">
             <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 

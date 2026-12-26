@@ -49,6 +49,10 @@ use App\Http\Controllers\Admin\CategoryAttributeController as AdminCategoryAttri
 
 // FRONTEND
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CategoryDirectoryController;
+use App\Http\Controllers\CompareController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LikeController;
 use App\Http\Controllers\NotificationController;
@@ -58,15 +62,24 @@ use App\Http\Controllers\SetLocaleController;
 
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
 Route::put('/locale', [SetLocaleController::class, 'update'])->name('locale.update');
+
+Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
+Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');
+
+Route::get('/compare/{slugs}', [CompareController::class, 'show'])->where('slugs', '[a-z0-9-]+(?:-vs-[a-z0-9-]+)*')->name('compare.show');
+
+// Endpoint autocomplete untuk mengganti / menambah produk se-kategori di halaman compare
+Route::get('/compare-search', [CompareController::class, 'search'])->name('compare.search');
 
 Route::get('/articles', [ArticleController::class, 'index'])->name('articles');
 Route::get('articles/{slug}', [ArticleController::class, 'show'])->name('articles.show');
 
 Route::get('/faqs', [PageController::class, 'faqs'])->name('faqs.index');
 Route::get('/about', [PageController::class, 'about'])->name('about.index');
-Route::get('/terms-and-conditions', [PageController::class, 'term'])->name('terms.index');
-Route::get('/privacy-policy', [PageController::class, 'policy'])->name('policy.index');
+Route::get('/terms', [PageController::class, 'term'])->name('terms.index');
+Route::get('/privacy', [PageController::class, 'policy'])->name('policy.index');
 Route::get('/advertisement', [PageController::class, 'advertisement'])->name('advertisement.index');
 
 Route::post('/like', [LikeController::class, 'store'])->name('like.store');
@@ -88,6 +101,10 @@ Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
+// Taruh di paling bawah agar tidak memblokir route statis di atasnya
+Route::get('/{category}', [CategoryController::class, 'show'])
+    ->where('category', '^(?!categories$|login$|register$|faqs$|about$|terms-and-conditions$|privacy-policy$|advertisement$|articles$|compare$|compare-search$|like$|notifications$|search$|dashboard$|locale$|contact$).+')
+    ->name('categories.show');
 
 // Admin Dashboard
 Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {

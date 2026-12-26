@@ -4,7 +4,6 @@ import { computed, onMounted, ref } from 'vue';
 import { initAccordions } from 'flowbite';
 import FrontLayout from '@/Layouts/FrontLayout.vue';
 import Tabs from '../Components/Tabs.vue';
-import Tese from '../Components/Tese.vue';
 
 const props = defineProps({
     faqs: {

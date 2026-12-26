@@ -1,0 +1,14 @@
+{
+    "all": {
+        "title": "All Questions at Once",
+        "description": "All questions are displayed on a single long page (scroll down)."
+    },
+    "one_by_one": {
+        "title": "One by One",
+        "description": "Displays one question per page with a Next button."
+    },
+    "cbt": {
+        "title": "CBT Mode (Computer Based Test)",
+        "description": "Official exam simulation with timer, question grid navigation, and screen protection."
+    }
+}

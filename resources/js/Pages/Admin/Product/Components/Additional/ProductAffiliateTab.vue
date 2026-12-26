@@ -194,8 +194,7 @@ function remove(index) {
                     <input :value="item.price" type="number" min="0" step="any" placeholder="1299000"
                         class="w-full rounded-lg border-gray-300 text-sm shadow-sm"
                         @input="update(index, 'price', $event.target.value)" />
-                    <!-- <PriceInput v-model="item.price" currency="Rp" :error="item.errors.price"
-                        placeholder="22.999.000" /> -->
+
                 </label>
                 <div class="grid grid-cols-2 gap-3">
                     <label class="block">
@@ -269,7 +268,7 @@ function remove(index) {
                                     Harga
                                 </label>
                                 <input type="number" min="0" step="any" placeholder="1299000"
-                                    v-model="formAffiliate.url" id="price"
+                                    v-model="formAffiliate.price" id="price"
                                     class="shadow-sm bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     required>
                             </div>
@@ -359,9 +358,11 @@ function remove(index) {
                                     Harga
                                 </label>
                                 <input type="number" min="0" step="any" placeholder="1299000"
-                                    v-model="formAffiliate.url" id="price"
+                                    v-model="formAffiliate.price" id="price"
                                     class="shadow-sm bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     required>
+                                <PriceInput v-model="formAffiliate.price" currency="Rp"
+                                    :error="formAffiliate.errors.price" placeholder="22.999.000" />
                             </div>
 
                             <div class="col-span-6 sm:col-span-3">

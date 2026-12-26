@@ -1,0 +1,14 @@
+{
+    "all": {
+        "title": "Semua Soal Sekaligus",
+        "description": "Seluruh soal ditampilkan dalam satu halaman panjang (scroll down)."
+    },
+    "one_by_one": {
+        "title": "Satu Per Satu",
+        "description": "Menampilkan satu soal per halaman dengan tombol Next."
+    },
+    "cbt": {
+        "title": "Mode CBT (Computer Based Test)",
+        "description": "Simulasi ujian resmi dengan timer, nomor soal grid, dan proteksi layar."
+    }
+}

@@ -1,6 +1,7 @@
 <script setup>
 import Navbar from '@/Pages/Front/Components/Navbar.vue';
 import Sidebar from '@/Pages/Front/Components/Sidebar.vue';
+import Footer from '@/Pages/Front/Components/Footer.vue';
 
 import { computed, onMounted } from 'vue'
 import { usePage } from '@inertiajs/vue3'
@@ -103,5 +104,6 @@ onMounted(() => {
         </div>
         <PageLoading />
         <ScrollToTop />
+        <Footer />
     </div>
 </template>
