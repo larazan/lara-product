@@ -120,12 +120,12 @@ function resetAll() {
                 </div>
             </header>
 
-            <main class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-8 sm:px-6 lg:grid-cols-12 lg:px-8">
-                <div class="lg:col-span-3">
+            <main class="mx-auto grid max-w-7xl grid-cols-12 gap-6 px-4 py-8 sm:px-6 lg:grid-cols-12 lg:px-8">
+                <div class="col-span-5 lg:col-span-3">
                     <DynamicCategoryFilters v-model="filterState" :schema="filterSchema" @reset="resetAll" />
                 </div>
 
-                <section class="space-y-4 lg:col-span-9">
+                <section class="col-span-7 space-y-4 lg:col-span-9">
                     <div
                         class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900">
                         <input v-model="q" type="search" :placeholder="`Search in ${category.title}...`"
@@ -139,7 +139,7 @@ function resetAll() {
                         </select>
                     </div>
 
-                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-1 xl:grid-cols-3">
                         <article v-for="item in products.data" :key="item.id"
                             class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
                             <div>

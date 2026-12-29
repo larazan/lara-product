@@ -206,11 +206,78 @@ class Category extends Model
     }
 
     /**
+     * Menelusuri parent_id ke atas sampai root kategori (parent_id === null).
+     */
+    public function getRootCategory(): self
+    {
+        $current = $this;
+        $visited = [$current->id];
+
+        while ($current->parent_id !== null) {
+            // Gunakan relasi yang sudah di-eager-load jika tersedia
+            $parent = $current->relationLoaded('parent')
+                ? $current->getRelation('parent')
+                : $current->parent()->first();
+
+            if (! $parent || in_array($parent->id, $visited, true)) {
+                break;
+            }
+
+            $visited[] = $parent->id;
+            $current = $parent;
+        }
+
+        return $current;
+    }
+
+    /**
+     * Helper langsung mengambil slug root kategori: $category->root_slug
+     */
+    public function getRootSlugAttribute(): string
+    {
+        return $this->getRootCategory()->slug;
+    }
+
+    /**
+     * Helper opsional untuk breadcrumb dari root ke kategori saat ini.
+     */
+    public function getBreadcrumbAttribute(): array
+    {
+        $trail = [];
+        $current = $this;
+        $visited = [$current->id];
+
+        while ($current) {
+            array_unshift($trail, [
+                'name' => $current->name,
+                'slug' => $current->slug,
+            ]);
+
+            if ($current->parent_id === null) {
+                break;
+            }
+
+            $parent = $current->relationLoaded('parent')
+                ? $current->getRelation('parent')
+                : $current->parent()->first();
+
+            if (! $parent || in_array($parent->id, $visited, true)) {
+                break;
+            }
+
+            $visited[] = $parent->id;
+            $current = $parent;
+        }
+
+        return $trail;
+    }
+
+    /**
      * Full breadcrumb path
      * Example:
      * Electronics > Phones > Smartphones
      */
-    public function getBreadcrumbAttribute()
+    public function getBreadcrumbAttributeTwo()
     {
         $items = [];
         $current = $this;

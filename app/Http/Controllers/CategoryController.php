@@ -99,9 +99,9 @@ class CategoryController extends Controller
         return false;
     }
 
-    public function show(Request $request, string $locale, string $categorySlug): Response
+    public function show(Request $request, string $categorySlug): Response
     {
-        app()->setLocale($locale);
+        $locale = app()->getLocale();
 
         $category = Category::query()
             ->active()
@@ -234,7 +234,7 @@ class CategoryController extends Controller
         $categoryNames = is_array($category->name) ? $category->name : [];
         $categoryTitle = $categoryNames[$locale] ?? $categoryNames['en'] ?? $category->slug;
 
-        return Inertia::render('Categories/Show', [
+        return Inertia::render('Front/Category/Show', [
             'locale' => $locale,
             'category' => [
                 'id' => $category->id,
@@ -246,7 +246,7 @@ class CategoryController extends Controller
                     'id' => $c->id,
                     'title' => $c->title,
                     'slug' => $c->slug,
-                    'url' => url("/{$locale}/{$c->slug}"),
+                    'url' => url("/{$c->slug}"),
                 ])->values(),
             ],
             'filterSchema' => $filterSchema,

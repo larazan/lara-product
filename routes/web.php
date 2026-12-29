@@ -40,6 +40,7 @@ use App\Http\Controllers\Admin\Product\ProductIngredientController;
 use App\Http\Controllers\Admin\Product\ProductInstructionController;
 use App\Http\Controllers\Admin\Product\ProductNutritionController;
 use App\Http\Controllers\Admin\Product\ProductSafetyInstructionController;
+use App\Http\Controllers\Admin\ProductManualController;
 
 // ADV
 use App\Http\Controllers\Admin\AdPackageController;
@@ -313,6 +314,13 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
         Route::delete('labels/{label}', [ProductLabelController::class, 'destroy'])->name('labels.destroy');
     });
 
+    // Manual
+    Route::post('/products/{product}/manuals', [ProductManualController::class, 'store'])
+        ->name('products.manuals.store');
+    Route::put('/products/{product}/manuals/{manual}', [ProductManualController::class, 'update'])
+        ->name('products.manuals.update');
+    Route::delete('/products/{product}/manuals/{manual}', [ProductManualController::class, 'destroy'])
+        ->name('products.manuals.destroy');
 
     // Product Scoring
     Route::get(

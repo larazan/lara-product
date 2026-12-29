@@ -222,6 +222,19 @@ class Product extends Model
             ->orderBy('sort_order');
     }
 
+    public function manuals(): HasMany
+    {
+        return $this->hasMany(ProductManual::class)
+            ->orderBy('sort_order')
+            ->orderBy('id');
+    }
+
+    public function activeManuals(): HasMany
+    {
+        return $this->manuals()
+            ->where('is_active', true);
+    }
+
     /*
     |--------------------------------------------------------------------------
     | VARIANT

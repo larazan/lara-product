@@ -235,15 +235,15 @@ watch(
 
                                 <span v-else class="h-6 w-6 shrink-0" />
 
-                                <span class="truncate text-sm
+                                <Link :href="route('categories.show', category.slug)" class="truncate text-sm
                                                    text-gray-700
                                                    dark:text-gray-200">
                                     {{ getName(category) }}
-                                </span>
+                                </Link>
                             </span>
 
                             <svg v-if="category.children?.length" class="h-4 w-4 shrink-0
-                                               text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                               text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path d="m9 18 6-6-6-6" stroke-width="2" stroke-linecap="round"
                                     stroke-linejoin="round" />
                             </svg>
@@ -261,7 +261,7 @@ watch(
 
         </div>
     </aside>
-    <div class="fixed inset-0 z-30 hidden bg-gray-300/50 dark:bg-gray-900/90" id="sidebarBackdrop"></div>
+    <div class="fixed inset-0 z-30 hidden bg-gray-800/30 dark:bg-gray-900/90" id="sidebarBackdrop"></div>
 </template>
 
 <style scoped>
