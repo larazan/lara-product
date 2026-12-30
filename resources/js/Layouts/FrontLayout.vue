@@ -11,7 +11,7 @@ import PageLoading from '@/Pages/Front/Components/PageLoading.vue';
 
 const page = usePage()
 
-const categories = computed(() => page.props.categories ?? [])
+const sideCategories = computed(() => page.props.sideCategories ?? [])
 
 // // initialize components based on data attribute selectors
 onMounted(() => {
@@ -92,7 +92,7 @@ onMounted(() => {
 <template>
     <div class="flex flex-col min-h-screen bg-white dark:bg-gray-900">
         <Navbar />
-        <Sidebar :categories="categories" />
+        <Sidebar :sideCategories="sideCategories" />
         <div class="flex pt-14 md:pt-14 overflow-hidden min-h-screen bg-gray-50 dark:bg-gray-900">
             <div id="main-content"
                 class="relative w-full h-full overflow-x-hidden overflow-y-auto bg-[#F6F7FB]  dark:bg-gray-900">

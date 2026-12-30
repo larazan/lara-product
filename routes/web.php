@@ -58,6 +58,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LikeController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SetLocaleController;
 
@@ -98,13 +99,15 @@ Route::delete('/notifications/{id}', [NotificationController::class, 'destroy'])
 Route::get('/search', [SearchController::class, 'index'])->name('search.index');
 Route::get('/search/suggest', [SearchController::class, 'suggest'])->name('search.suggest');
 
+Route::get('/product/{product}', [ProductController::class, 'show'])->name('product.show');
+
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 // Taruh di paling bawah agar tidak memblokir route statis di atasnya
 Route::get('/{category}', [CategoryController::class, 'show'])
-    ->where('category', '^(?!categories$|login$|register$|faqs$|about$|terms-and-conditions$|privacy-policy$|advertisement$|articles$|compare$|compare-search$|like$|notifications$|search$|dashboard$|locale$|contact$).+')
+    ->where('category', '^(?!categories$|login$|register$|faqs$|about$|terms-and-conditions$|privacy-policy$|advertisement$|articles$|compare$|compare-search$|like$|notifications$|search$|dashboard$|locale$|contact$|product$).+')
     ->name('categories.show');
 
 // Admin Dashboard

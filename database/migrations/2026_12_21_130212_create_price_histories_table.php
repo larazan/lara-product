@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('product_affiliate_price_histories', function (Blueprint $table) {
+        Schema::create('price_histories', function (Blueprint $table) {
             $table->id();
             $table->foreignId('product_affiliate_id')
                 ->constrained('product_affiliates')

@@ -4,7 +4,7 @@ import { Link, usePage } from '@inertiajs/vue3'
 import dayjs from 'dayjs'
 
 const props = defineProps({
-    categories: {
+    sideCategories: {
         type: Array,
         default: () => [],
     },
@@ -37,7 +37,7 @@ const currentCategory = computed(() =>
 )
 
 const currentCategories = computed(() =>
-    currentCategory.value?.children ?? props.categories
+    currentCategory.value?.children ?? props.sideCategories
 )
 
 const breadcrumbs = computed(() => history.value)
@@ -153,7 +153,7 @@ watch(
         class="fixed top-0 left-0 z-40 flex lg:hidden flex-col flex-shrink-0 hidden w-72 h-full pt-0 font-normal duration-300 lg:flex transition-width"
         aria-label="Sidebar">
         <div
-            class="relative flex flex-col flex-1 min-h-0 pt-0 bg-black border-r border-gray-200 dark:bg-gray-800 dark:border-gray-700">
+            class="relative flex flex-col flex-1 min-h-0 pt-0 bg-slate-950 border-r border-gray-200 dark:bg-gray-800 dark:border-gray-700">
             <div class="flex flex-col flex-1 pt-0 pb-1 overflow-y-auto">
                 <div class="flex justify-between py-4 px-3">
                     <Link :href="route('home')" class="flex items-center ml-2 md:mr-24">

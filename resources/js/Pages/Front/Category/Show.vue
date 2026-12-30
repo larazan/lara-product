@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue';
-import { Head, router } from '@inertiajs/vue3';
+import { Head, router, Link } from '@inertiajs/vue3';
 import FrontLayout from '@/Layouts/FrontLayout.vue';
 import DynamicCategoryFilters, { type FilterSchema } from '../Components/DynamicCategoryFilters.vue';
 
@@ -18,6 +18,12 @@ interface ProductItem {
     highlights: { label: string; value: string; unit: string | null }[];
 }
 
+export interface BreadcrumbItem {
+    name: string;
+    slug: string;
+    url?: string;
+}
+
 const props = defineProps<{
     locale: string;
     category: {
@@ -25,7 +31,7 @@ const props = defineProps<{
         title: string;
         slug: string;
         description: string | null;
-        breadcrumb: string;
+        breadcrumb: BreadcrumbItem[];
         subcategories: { id: number; title: string; slug: string; url: string }[];
     };
     filterSchema: FilterSchema;
@@ -44,6 +50,7 @@ const props = defineProps<{
         links: { url: string | null; label: string; active: boolean }[];
     };
 }>();
+
 
 const q = ref(props.filters.q ?? '');
 const sort = ref(props.filters.sort ?? 'score');
@@ -96,8 +103,27 @@ function resetAll() {
 
         <div class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
             <header class="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-                <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-                    <p class="text-xs text-slate-500">{{ category.breadcrumb }}</p>
+                <!-- <pre>{{ props.category.breadcrumb }}</pre> -->
+                <div class="mx-auto max-w-7xl px-4 py-2 sm:px-6 lg:px-8">
+                    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+                        <Link href="/" class="hover:text-teal-600 hover:underline">
+                            Home
+                        </Link>
+
+                        <template v-for="(item, index) in category.breadcrumb" :key="item.slug">
+                            <span class="text-slate-400">/</span>
+
+                            <span v-if="index === category.breadcrumb.length - 1" class="font-medium text-slate-700"
+                                aria-current="page">
+                                {{ item.name }}
+                            </span>
+
+                            <Link v-else :href="item.url || `/${item.slug}`"
+                                class="hover:text-teal-600 hover:underline">
+                                {{ item.name }}
+                            </Link>
+                        </template>
+                    </nav>
                     <div class="mt-2 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                         <div>
                             <h1 class="text-3xl font-bold tracking-tight">{{ category.title }}</h1>

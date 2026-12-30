@@ -1,5 +1,6 @@
 <script setup>
-import { Head, Link } from "@inertiajs/vue3";
+import { ref, watch } from "vue";
+import { Head, Link, usePage } from "@inertiajs/vue3";
 import FrontLayout from '@/Layouts/FrontLayout.vue';
 import { Swiper, SwiperSlide } from 'swiper/vue';
 import { Autoplay, Pagination } from 'swiper/modules';
@@ -15,6 +16,22 @@ defineProps({
     categories: { type: Array, default: () => [] },
     brands: { type: Array, default: () => [] },
 });
+
+const page = usePage()
+const selectedLocale = ref(page.props.locale);
+
+const getCatName = (category) => {
+    if (typeof category.name === 'string') {
+        return category.name
+    }
+
+    const locale = selectedLocale.value
+
+    return category.name?.[locale]
+        || category.name?.en
+        || category.name?.id
+        || ''
+}
 
 const heroBanners = [
     {
@@ -42,6 +59,10 @@ const features = [
 
 const params = route().params;
 
+watch(
+    () => page.props.locale,
+    val => selectedLocale.value = val
+)
 </script>
 
 <template>
@@ -82,10 +103,10 @@ const params = route().params;
                         class="flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white p-4 text-center transition hover:border-teal-500 hover:shadow-md">
                         <div
                             class="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-lg font-bold text-teal-700">
-                            {{ cat.name.charAt(0).toUpperCase() }}
+                            {{ getCatName(cat).charAt(0).toUpperCase() }}
                         </div>
                         <span class="line-clamp-1 text-xs font-semibold text-slate-700">
-                            {{ cat.name }}
+                            {{ getCatName(cat) }}
                         </span>
                     </Link>
                 </div>

@@ -1,6 +1,6 @@
 <script setup>
 import { watch, onMounted, onUnmounted } from 'vue';
-import PdfViewer from '@/Components/PdfViewer.vue';
+import PdfViewer from './PdfViewer.vue';
 
 const props = defineProps({
     show: {

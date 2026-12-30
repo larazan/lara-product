@@ -232,7 +232,9 @@ class CategoryController extends Controller
         $products = $query->paginate(24)->withQueryString();
 
         $categoryNames = is_array($category->name) ? $category->name : [];
-        $categoryTitle = $categoryNames[$locale] ?? $categoryNames['en'] ?? $category->slug;
+        $categoryTitle = $category->getTranslation('name', $locale, false)
+            ?: $category->getTranslation('name', 'en', false)
+            ?: $category->slug;
 
         return Inertia::render('Front/Category/Show', [
             'locale' => $locale,

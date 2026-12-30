@@ -58,7 +58,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <nav class="fixed z-30 w-full bg-black border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700">
+    <nav class="fixed z-30 w-full bg-slate-950 border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700">
         <div class="px-3 py-2 lg:px-5 lg:pl-3">
             <div class="flex items-center justify-between">
                 <div class="w-4/12 flex items-center justify-start">

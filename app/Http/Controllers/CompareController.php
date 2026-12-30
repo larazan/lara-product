@@ -145,7 +145,7 @@ class CompareController extends Controller
             'locale' => $locale,
             'category' => [
                 'id' => $category->id,
-                'title' => $category->title,
+                'title' => $category->name,
                 'slug' => $category->slug,
                 'url' => url("/{$locale}/{$category->slug}"),
             ],

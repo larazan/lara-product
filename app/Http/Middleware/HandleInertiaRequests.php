@@ -52,7 +52,7 @@ class HandleInertiaRequests extends Middleware
                 //     ? $request->user()->unreadNotifications()->take(10)->get()
                 //     : [],
             ],
-            'categories' => fn() => Cache::remember(
+            'sideCategories' => fn() => Cache::remember(
                 'navigation_categories',
                 now()->addHours(6),
                 function () {
